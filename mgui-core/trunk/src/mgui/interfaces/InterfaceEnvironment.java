@@ -1711,7 +1711,7 @@ public class InterfaceEnvironment implements Environment {
 	 * @return
 	 */
 	static boolean loadIOType(String params){
-		StringTokenizer tokens = new StringTokenizer(params);
+		StringTokenizer tokens = new StringTokenizer(params, " ");
 		String token = tokens.nextToken();
 		String name = "";
 		if (token == null) return false;
