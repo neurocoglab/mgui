@@ -20,7 +20,7 @@ Status: decisions D1–D7 confirmed 2026-12-03. Phase 0 is in progress (see the 
 - JOGL is **2.4.0-rc-20200306**, a 2020 release candidate, and Java3D is the unlabelled 1.7.0-era build. No code uses JOGL directly; it is only used through Java3D.
 - 9 jars are not imported by any code. Some are still needed at runtime, either by other jars or because they are loaded by name (the JDBC drivers). See the table in step 1.2.
 - **`mgui-security.jar` carries its own source.** The `.java` files sit next to the classes: 4 classes from 2014, used by 7 core files for data-source password encryption. A review found serious problems, including keys that are already public. See [security.md](security.md).
-- **`jung-fork-2.3.2.jar` is a fork of the JUNG graph library, origin unknown.** mgui-neuro's old Eclipse classpath pointed at a `/jung` source project. 18 core files use it.
+- **`jung-fork-2.3.2.jar` is a fork of the JUNG graph library; its source is [neurocoglab/jung](https://github.com/neurocoglab/jung).** mgui-neuro's old Eclipse classpath pointed at a `/jung` source project. 18 core files use it.
 - `camino.jar` (14 MB) bundles the Jama matrix library. Core uses only Jama from it (20 files). The Camino classes themselves are used only by neuro's Camino integration.
 - JAI is used for exactly one call, an image overlay in `VolumeFunctions`, which is easy to replace with Java2D.
 - The MINC/HDF5 code needs native libraries (`bin/amd64`, `bin/i586`: HDF 2.10.1, Windows/Linux/Intel macOS, no Apple Silicon).
@@ -79,7 +79,10 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
 
 ### 0.2 Recover missing sources
 - [x] **mgui-security:** the source is inside the jar itself. It won't be copied as is, because it holds hard-coded keys. It gets reworked instead: see [security.md](security.md).
-- [ ] **jung-fork-2.3.2:** the origin is still unknown. The jar's manifest is empty, and the jar was built on 2020-04-27. Vendor it for now (see 1.2) and plan the move to a maintained graph library later.
+- [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung).
+  - It is a fork of JUNG 2.0.1, under GPLv3, with 358 files and no build file.
+  - Every class in the jar has its source there.
+  - It will be imported as a module (1.2).
 - [x] **mgui-minc history:** not needed. The current files were imported into mgui-neuro (0.4).
 - [x] **Sample data:** you provide test files as needed (FreeSurfer, GIFTI, NIfTI, MINC). The 1.0.32 bundle's `data/` and `atlases/` folders are a start.
 
@@ -146,7 +149,7 @@ Notes on the table:
 | `jogl/` (2.4.0-rc, about 130 jars) | only through Java3D | Comes in through Java3D. Delete the folder. |
 | Jama (inside `camino.jar`, plus `Jama-1.0.2_2.jar`) | core 20 files | Central (`gov.nist.math:jama`) |
 | `camino.jar` | neuro (Camino integration) only | Not on Central? Vendor it, as a neuro-only dependency. |
-| `jung-fork-2.3.2.jar` | core 18 files | Vendor it, or build from source if found (0.2) |
+| `jung-fork-2.3.2.jar` | core 18 files | **Import [neurocoglab/jung](https://github.com/neurocoglab/jung) as a `jung` module, with its history.** Drop its `visualization/jai` package (6 files, which ModelGUI doesn't use), so JAI goes completely. Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
 | `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central? Vendor it. |
@@ -157,18 +160,28 @@ Notes on the table:
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Replace that call with Java2D** and drop JAI, which isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
-| `mgui-security.jar` | core 7 | **Not vendored:** it contains public keys and broken crypto. Replace it with the rework in [security.md](security.md), or remove it together with the data sources if they go out of scope. |
-| `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | Central, as *runtime* dependencies of mgui-exec |
+| `mgui-security.jar` | core 7 | **Removed** together with the data sources (1.2a). It is not vendored, because it contains public keys. |
+| `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Dropped** with the data sources (1.2a) |
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
 
 - [ ] Write `THIRD-PARTY.md`: each library, its version, licence and source. Check that the licences are compatible with GPLv3, especially Camino, SGT, OSP and jeplite.
+
+### 1.2a Remove the database data sources (decided 2026-12-03)
+- [ ] Remove the JDBC data-source subsystem:
+  - `mgui.datasources.*` and `mgui.interfaces.datasources.*`
+  - their init-file commands and menu entries
+  - the `data_sources/` assets
+  - `mgui-security`
+- [ ] Before deleting, check every other file that refers to these packages (about 100 files in all, including the packages themselves). Record what is lost in the CHANGELOG.
+- This is a deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers instead of carrying it forward.
 
 ### 1.3 Modules and build files
 ```
 mgui/                      ← repository root (the base folder)
 ├─ pom.xml                 parent: Java release, dependency versions, plugins
 ├─ mgui-core/              jar: src/main/java, src/main/resources (icons, *.p2d, …)
+├─ jung/                   jar: the JUNG 2.0.1 fork (neurocoglab/jung), imported with history
 ├─ mgui-neuro/             jar, depends on core (+ camino, HDF5 for MINC)
 ├─ mgui-exec/              launchers + runtime assets (init/, cmaps/, …); depends on core and neuro
 ├─ third-party/            vendored jars as a file-based Maven repository
@@ -220,14 +233,14 @@ mgui/                      ← repository root (the base folder)
 | Risk | Mitigation |
 |---|---|
 | Java3D 1.7.2 / JOGL 2.6.0 misbehaves on modern JDKs: HiDPI scaling on Windows, threading on macOS | This is the first task of 1.4. Fallback: temporarily stay on JDK 17 with the current JOGL. |
-| Old encrypted data-source passwords stop working after the security rework | Re-enter them once. The old keys are public, so those passwords are exposed anyway ([security.md](security.md)) |
+| Removing the data sources breaks a feature someone still uses | Decided 2026-12-03. The 1.0.32 release keeps the feature, and the CHANGELOG records the removal |
 | HDF5 natives are old (2.10.1) and missing for Apple Silicon | Switch to jHDF in 1.2. Fallback: MINC volumes are unavailable where the natives are missing. Later candidate: **jHDF** (`io.jhdf`), a pure-Java HDF5 reader that needs no native files. MINC2 is HDF5-based. |
 | Licence problems in vendored jars | Covered by `THIRD-PARTY.md` (1.2) before the first public pre-release |
 | Classes loaded by name that compile fine but are missing | The init-file check (1.3) |
 | git and OneDrive sync conflicts | Decision D2 |
 
 ## Suggested order of work
-1. ~~Your input on D1–D7 and 0.2~~ Done 2026-12-03. Still open: the JUNG fork's origin, and whether data sources stay in scope (rework or removal, [security.md](security.md)).
+1. ~~Your input on D1–D7 and 0.2~~ Done 2026-12-03. This includes the JUNG source and dropping the data sources.
 2. 0.1, then 0.3 and 0.4: the repository is created, history imported and cleaned up.
 3. 1.1 to 1.3: it builds with Maven from a clean clone.
 4. 1.4: it runs (spike first) and passes the smoke checklist.

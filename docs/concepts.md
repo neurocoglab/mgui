@@ -47,3 +47,8 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** A system must stay secure even when everything about it except the key is public.
 - **What it rules out.** Hiding keys inside the program ("security through obscurity") fails as soon as the program is shared. That is what happened to `mgui-security`.
 - **See also.** The rework principles in [security.md](security.md).
+
+### Keep the project's state in the repository
+- **What it is.** The plan, the decisions, the open questions and the working rules live in files in the repository (`docs/`, `CLAUDE.md`), not in anyone's head or in a chat history.
+- **Why.** Anyone can pick up where the work stopped by reading them: a collaborator, you in a year, or a fresh Claude session. If they can't, the docs have a gap worth fixing.
+- **What it changed.** The move to the new folder starts a new session that knows only what the repository says. That makes it a first test of the docs.

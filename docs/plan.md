@@ -20,7 +20,8 @@ Each phase leaves a working application behind it.
    - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
-   - Replace the `mgui-security` jar: rework the data-source credentials, or remove the data sources if they are out of scope ([security.md](security.md)).
+   - Remove the database data sources, and `mgui-security` with them ([security.md](security.md)).
+   - Import the JUNG fork (neurocoglab/jung) as a module.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Add a smoke test that the application starts.
@@ -41,9 +42,9 @@ Each phase leaves a working application behind it.
 ## Open decisions
 - [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
 - [x] **mgui-security source:** found inside the jar. It is to be reworked ([security.md](security.md)).
-- [ ] **jung-fork-2.3.2:** the origin is unknown, so the jar is vendored for now.
+- [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung). It will be imported as a module (phase 1.2).
 - [ ] **Scope:** which subsystems are still wanted?
-  - data sources (JDBC databases). This decides whether the credential code is reworked or removed ([security.md](security.md)).
+  - ~~data sources (JDBC databases)~~: **dropped** on 2026-12-03. They are removed in phase 1.2a, together with `mgui-security`.
   - dynamic models and neuron components
   - Camino integration
   - videos
@@ -59,3 +60,4 @@ Each phase leaves a working application behind it.
   - Applied the pending fixes and cleaned up, one commit each. The repository compiles with JDK 17.
   - Found the mgui-security source inside its jar. Its review is in [security.md](security.md).
   - Started [concepts.md](concepts.md).
+- 2026-12-03: Decided to drop the database data sources. Found the JUNG fork's source (neurocoglab/jung), which matches the jar class for class.

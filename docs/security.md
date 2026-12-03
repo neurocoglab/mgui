@@ -1,6 +1,6 @@
 # Security review: data-source credentials (`mgui-security`)
 
-Status: review and proposal, 2026-12-03. Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: review, 2026-12-03. **Decision: the data sources are dropped, so this code is removed** (see the end). Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
 
 ## What the code does today
 The source was never lost: `mgui-security.jar` (2014) holds its `.java` files next to the compiled classes.
@@ -51,7 +51,7 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
 - **Keep secrets out of the repository automatically:** `.gitignore`, plus secret scanning in CI (GitHub push protection or gitleaks).
 - **Keep dependencies current:** automated alerts (Dependabot) flag libraries with known vulnerabilities.
 
-## Proposed design (to confirm)
+## Proposed design (not needed now; kept for reference)
 - **A small `CredentialStore` interface in core:** get, store or forget the password for one data source. Two implementations:
   - `SessionCredentialStore` (default): asks for the password when connecting and remembers it in memory until the program exits.
   - `KeyringCredentialStore` (optional): saves it in the operating system's store, for example through the `java-keyring` library. Check that it is still maintained when this is built.
@@ -63,9 +63,7 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
   - the jar itself
 - **Upgrade the JDBC drivers** and turn on TLS by default.
 
-## When
-**This depends on the open scope question: are JDBC data sources still wanted?**
-- **If yes:** do the core of the rework in phase 1.2, in place of vendoring the jar. That core is `SessionCredentialStore` plus the deletions. It is a deliberate exception to "no behaviour change" in phase 1. The keyring option can follow in phase 3, when data sources are separated from the GUI.
-- **If no:** remove the data-source subsystem and this code together in phase 1.2.
-
-Either way, **the jar is not vendored**: committing it would publish the keys again.
+## Decision (2026-12-03)
+- **The database data sources are dropped.** The data-source subsystem and this code are removed together in phase 1.2a, and the JDBC drivers go with them.
+- The proposed design above stays here for reference, in case ModelGUI ever needs to handle credentials again. The principles apply to any secret it handles in future.
+- **The jar is not vendored.** Committing it would publish the keys again.
