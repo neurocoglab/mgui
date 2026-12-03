@@ -91,7 +91,7 @@ public class AttributeList extends AbstractInterfaceObject
 	
 	public ArrayList<Attribute<?>> getAsList(){
 		ArrayList<Attribute<?>> list = new ArrayList<Attribute<?>>(attributes.values());
-		Collections.sort(list);
+		list.sort(null);  // natural order (Attribute is Comparable); standard javac rejects Collections.sort on Attribute<?>
 		return list;
 	}
 	
@@ -133,7 +133,7 @@ public class AttributeList extends AbstractInterfaceObject
 		ArrayList<Attribute<?>> attributes = addCategory(category);
 		attributes.add(attribute);
 		attribute.addAttributeListener(this);
-		Collections.sort(attributes); //, attrComp);
+		attributes.sort(null); //, attrComp);
 	}
 	
 	public ArrayList<Attribute<?>> addCategory(String category){
