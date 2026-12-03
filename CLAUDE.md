@@ -18,3 +18,4 @@ ModelGUI is being revived and reorganized in phases.
 ## Building, until the Maven build lands (phase 1.3)
 - There is no build tool yet.
 - The sources compile with `javac --release 17 -encoding windows-1252` against the jars in the old `lib/` folder, which sits next to the old clones outside this repository.
+- Include `jung/` in the sources and leave `lib/jung-fork-2.3.2.jar` off the classpath, so the build uses the imported source.
