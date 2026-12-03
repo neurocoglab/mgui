@@ -86,3 +86,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
 - **Why not commit the jars.** A committed jar stays in every clone forever, even after it is deleted. It also hides which version you have and where it came from.
 - **What it changed.** The JUNG fork's repository held four jars. They were left out of its history when it was imported.
+
+### Libraries at the bottom, one application module on top
+- **What it is.** The modules of a multi-module build form layers.
+  - The library modules (jung, core, neuro) hold the code.
+  - One thin *application module* sits on top and depends on all of them. It turns them into a program: the entry point, the default configuration, the launchers and the release.
+- **Why.** Dependencies point one way, downward. Core never needs to know that neuro exists, so it can be built and tested on its own. Only the application module knows the whole application.
+- **What it decided here.** Absorbing mgui-exec into core was considered and turned down. The init files name 51 classes from neuro, so moving them into core would make core depend on neuro. mgui-exec stays as the application module, cut down to that job (1.3).
+- **A leak found on the way.** Core's `PipelineFork` loads an icon that only mgui-exec had: a dependency pointing upward. It worked only because the release puts every module on one classpath.
+  - Maven builds and tests each module with only the dependencies it declares, which makes leaks like this easier to catch.

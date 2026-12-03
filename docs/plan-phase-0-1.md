@@ -201,15 +201,21 @@ mgui/                      ← repository root (the base folder)
 ├─ mgui-core/              jar: src/main/java, src/main/resources (icons, *.p2d, …)
 ├─ jung/                   jar: the JUNG 2.0.1 fork (neurocoglab/jung), imported with history
 ├─ mgui-neuro/             jar, depends on core (+ camino, HDF5 for MINC)
-├─ mgui-exec/              launchers + runtime assets (init/, cmaps/, …); depends on core and neuro
+├─ mgui-exec/              the application: entry point, launchers, runtime assets (init/, cmaps/, …); depends on core and neuro
 ├─ third-party/            vendored jars as a file-based Maven repository
 └─ docs/
 ```
+- **mgui-exec stays, as the application module** (decided 2026-12-03). It sits on top of core and neuro and holds only what assembles the application: the entry point, the init files and assets, the launchers (1.4) and later an installer.
+  - It is not absorbed into core, because the init files name classes from both core (114) and neuro (51). In core, they would make core depend on neuro.
+- [ ] Slim mgui-exec down to that job:
+  - Delete the empty placeholder `mgui.resources.Resources`.
+  - Delete `mgui.build.Build`, which writes a `.bat` launcher, once the launcher scripts (1.4) replace it.
+  - Remove the icons that belong elsewhere, as below.
 - [ ] Move the sources into the standard Maven layout with `git mv`, in a separate commit, so history follows the files.
   - Non-Java files in the source tree (icons, `*.p2d` point shapes) become *resources* in the same package paths.
   - The code loads these through `getResource` (160 places), so they keep working.
   - mgui-exec's sources repeat 19 icons from core and neuro, all identical. Keep one copy of each, since two jars holding the same resource path is ambiguous.
-  - Four more icons exist only in mgui-exec. Core's `PipelineFork` loads one of them (`pipelines/pipeline_ns_20.png`), so it moves to core. Nothing loads the other three.
+  - Four more icons exist only in mgui-exec. Core's `PipelineFork` loads one of them (`pipelines/pipeline_ns_20.png`), so it moves to core. Nothing loads the other three, so they are deleted.
 - [ ] The parent POM sets:
   - `maven.compiler.release=21`
   - the encoding: verify what the sources are (likely Windows-1252 or Latin-1) and convert them to UTF-8 in one commit

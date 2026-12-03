@@ -32,6 +32,7 @@ Each phase leaves a working application behind it.
 3. **Decouple.**
    - Move logging to a standard API.
    - Replace the static globals with an explicit context.
+   - Let each module register its own file types and panels (Java's `ServiceLoader`), so the init file no longer lists neuro's classes.
    - Split file readers and writers from their dialogs.
 4. **Separate model and view.**
    - Introduce a renderer interface, implemented first by wrapping Java3D.
@@ -47,6 +48,7 @@ Each phase leaves a working application behind it.
 - [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
 - [x] **mgui-security source:** found inside the jar. It is to be reworked ([security.md](security.md)).
 - [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung). It will be imported as a module (phase 1.2).
+- [x] **mgui-exec:** kept as the thin application module on top of core and neuro, rather than absorbed into core (2026-12-03). See [1.3](plan-phase-0-1.md#13-modules-and-build-files) and [concepts.md](concepts.md).
 - [ ] **Scope:** which subsystems are still wanted?
   - ~~data sources (JDBC databases)~~: **dropped** on 2026-12-03. They are removed in phase 1.2a, together with `mgui-security`.
   - dynamic models and neuron components
@@ -76,3 +78,4 @@ Each phase leaves a working application behind it.
   - Imported the JUNG fork as `jung/`, with its history, without its jars and its JAI package. Everything compiles from source with JDK 17: 1,595 files, 0 errors.
   - Found that three of the four convex-hull methods return wrong meshes, with the causes (phase 2), and a second stored password in history ([security.md](security.md)).
 - 2026-12-03: Removed the second stored password (`mysql.driver`) from the whole history. 25 commits got new IDs; their files and dates are otherwise unchanged.
+- 2026-12-03: Decided to keep mgui-exec as the application module instead of absorbing it into core. Its slimming is part of 1.3.
