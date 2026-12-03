@@ -1,6 +1,6 @@
 # Detailed plan: phases 0 (housekeeping) and 1 (build and run)
 
-Status: decisions D1–D7 confirmed 2026-12-03. Phase 0 is in progress (see the checkboxes). Part of [plan.md](plan.md).
+Status: decisions D1–D7 confirmed 2026-12-03. Phase 0 is in progress: 0.3 and 0.4 are done, 0.1's tags and 0.5 remain. Part of [plan.md](plan.md).
 
 **Goal of these two phases:** one tidy repository that anyone can clone, build with one command and run on a current Java, *with no change in behaviour*. Refactoring starts in phase 2.
 
@@ -80,9 +80,10 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
 ### 0.2 Recover missing sources
 - [x] **mgui-security:** the source is inside the jar itself. It won't be copied as is, because it holds hard-coded keys. It gets reworked instead: see [security.md](security.md).
 - [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung).
-  - It is a fork of JUNG 2.0.1, under GPLv3, with 358 files and no build file.
-  - Every class in the jar has its source there.
-  - It will be imported as a module (1.2).
+  - It is a fork of JUNG 2.0.1, with 358 Java files and no build file.
+  - Licence: JUNG's own files keep their BSD licence header (320 of the 358). The fork's repository adds a GPLv3 `LICENSE`, but not the `license.txt` those headers refer to. `THIRD-PARTY.md` must include JUNG's licence text (0.5).
+  - The source matches the jar in all 524 classes. A member-by-member comparison found only compiler-generated differences.
+  - Imported as the `jung` module in phase 0 (0.3).
 - [x] **mgui-minc history:** not needed. The current files were imported into mgui-neuro (0.4).
 - [x] **Sample data:** you provide test files as needed (FreeSurfer, GIFTI, NIfTI, MINC). The 1.0.32 bundle's `data/` and `atlases/` folders are a start.
 
@@ -95,15 +96,27 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
   - Use `git filter-repo --to-subdirectory-filter <module>` on a fresh clone, then merge with `--allow-unrelated-histories`.
   - `git log --follow` keeps working on every file.
 - [x] Add the mgui-minc sources as a commit, into mgui-neuro (see 0.4).
+- [x] Import the JUNG fork into `jung/`, with its history, the same way.
+  - Left out of its history: `lib/` (four third-party jars) and the `.DS_Store` files. The repository holds no binaries.
+  - Every other file matches the fork's `master`.
+  - Dropped its `visualization/jai` package (9 files), which nothing uses. So JUNG no longer needs JAI.
+  - Everything compiles with JUNG from source, without `jung-fork-2.3.2.jar`.
 - [x] Add a `.gitignore` covering `target/`, the Eclipse files (`.classpath`, `.project`, `.settings/`), `bin/`, `logs/` and `*.bak*`.
 
 ### 0.4 Clean up
 Make each item its own commit, so any one can be reverted.
 - [x] Delete the 28 `.bak*` files (26 in core, 1 in exec, 1 in neuro), the 4 `.DS_Store` files and the leftover `trunk/.bzr` in core and exec. Also stop tracking a session log.
 - [x] Remove the generated javadoc (`doc/`) from version control. The build will generate it (1.3).
-- [ ] **Keep one copy of the runtime assets**, in mgui-exec.
-  - Diff the two `mgui.default.init` files first and merge any real differences.
-  - Also bring in core's init-line fix.
+- [x] **Keep one copy of the runtime assets**, in mgui-exec.
+  - There were three copies:
+    - mgui-exec's root, which is byte for byte what the 1.0.32 release shipped
+    - mgui-core's `src/`
+    - a stale 2020 copy in mgui-exec's `src/mgui/resources/init`
+  - The init files now hold core's newer content (Wavefront OBJ and `.smodz`, which the code supports) with the release's version line. The Linux file's run-together line is fixed. A developer's startup test load on macOS is dropped.
+  - Core's `default.shapes` was in an old format the parser rejects, so mgui-exec's copy stays.
+  - The stale copy held another stored `root` password. See [security.md](security.md).
+  - Running from an IDE now needs what the release launcher does: start in `mgui-exec`, with that folder on the classpath (1.4).
+  - Open: the 1.0.32 bundle has a few assets that were never committed (see [plan.md](plan.md#open-decisions)).
 - [x] **MINC in one place:** the volume classes joined mgui-neuro's existing `mgui.io.foreign.minc` package, next to the MINC surface and transform I/O.
   - MINC is now registered like any other format, and there is no separate mgui-minc module.
   - mgui-neuro now needs the HDF5 library (see 1.2).
@@ -112,14 +125,19 @@ Make each item its own commit, so any one can be reverted.
   - the init-line split
   - the tokenizer change
   - the `AttributeList` sort fix, which makes the code compile with standard `javac`
-- [ ] Remove the dead demo code:
-  - the `au.edu.unsw.cse` applet demos (`Applet3d`, `AppletHull`, `AnimationWidget`, `FakeAppletStub`), keeping the convex-hull algorithm itself
-  - `Texture3DTest`
+- [x] Remove the dead demo code, in three commits. The convex-hull package `au.edu.unsw.cse` went from 56 classes to 23.
+  - The 22 hull-package classes ModelGUI never reaches: the applets `AppletHull`, `AppletDepth`, `AppletPatch` and `FakeAppletStub`, four command-line demos, and what only they used.
+  - `Texture3DTest`.
+  - The hull classes' VRML export. It was all that tied them to the applet viewer, so `Applet3d`, `Viewer`, `AnimationWidget` and eight more classes could go with it.
+  - No code uses the Applet API or `Thread.stop` any more.
+  - The four hull methods return identical meshes before and after. That check found that three of them were already wrong; see phase 2 in [plan.md](plan.md).
 
 ### 0.5 Document
 - [ ] Root `README.md`: what ModelGUI is, the module map, and how to build and run. It starts small and grows in phase 1.
 - [ ] Start a `CHANGELOG.md`.
 - [ ] Bring `thirdparty.txt` into a `THIRD-PARTY.md` with each library's licence (see 1.2).
+  - Include JUNG's BSD licence text, which the fork's repository lacks.
+  - The convex-hull code (Tim Lambert, UNSW) has no licence on record. Find its terms.
 
 ---
 
@@ -149,7 +167,7 @@ Notes on the table:
 | `jogl/` (2.4.0-rc, about 130 jars) | only through Java3D | Comes in through Java3D. Delete the folder. |
 | Jama (inside `camino.jar`, plus `Jama-1.0.2_2.jar`) | core 20 files | Central (`gov.nist.math:jama`) |
 | `camino.jar` | neuro (Camino integration) only | Not on Central? Vendor it, as a neuro-only dependency. |
-| `jung-fork-2.3.2.jar` | core 18 files | **Import [neurocoglab/jung](https://github.com/neurocoglab/jung) as a `jung` module, with its history.** Drop its `visualization/jai` package (6 files, which ModelGUI doesn't use), so JAI goes completely. Replacing JUNG with a maintained graph library comes later. |
+| `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, colt and Java3D, because core uses `visualization3d`. Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
 | `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central? Vendor it. |
@@ -190,6 +208,7 @@ mgui/                      ← repository root (the base folder)
 - [ ] Move the sources into the standard Maven layout with `git mv`, in a separate commit, so history follows the files.
   - Non-Java files in the source tree (icons, `*.p2d` point shapes) become *resources* in the same package paths.
   - The code loads these through `getResource` (160 places), so they keep working.
+  - mgui-exec's sources repeat 19 icons from core and neuro, all identical. Keep one copy of each, since two jars holding the same resource path is ambiguous.
 - [ ] The parent POM sets:
   - `maven.compiler.release=21`
   - the encoding: verify what the sources are (likely Windows-1252 or Latin-1) and convert them to UTF-8 in one commit
@@ -203,6 +222,7 @@ mgui/                      ← repository root (the base folder)
   - JOGL on JDK 17+ needs extra JVM flags (`--add-exports`/`--add-opens` for `java.desktop` internals). JDK 24+ also wants `--enable-native-access=ALL-UNNAMED`.
   - Record the exact list in the launcher scripts.
 - [ ] Add a one-command run that uses mgui-exec's assets as the working directory, e.g. `mvnw -pl mgui-exec exec:exec`, or a `run` script that does the same.
+  - Also put that folder on the classpath, as the release launcher does with `.`. The init file is looked up on the classpath first, then in the working directory.
   - Moving the assets onto the classpath and into a per-user settings folder belongs to phase 3.
 - [ ] **Smoke checklist** (manual for now):
   1. The app starts and the main window and side panels appear.

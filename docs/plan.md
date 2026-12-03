@@ -1,6 +1,6 @@
 # Revision plan (living document)
 
-Status: 2026-12-03. The phase 0–1 decisions are confirmed and phase 0 is in progress. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: 2026-12-03. The phase 0–1 decisions are confirmed. Phase 0 is nearly done: the tags (0.1) and the first docs (0.5) remain. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
 The repository is `Documents\java\mgui`, outside OneDrive. Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
@@ -21,9 +21,13 @@ Each phase leaves a working application behind it.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
    - Remove the database data sources, and `mgui-security` with them ([security.md](security.md)).
-   - Import the JUNG fork (neurocoglab/jung) as a module.
+   - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
+   - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
+     - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
+     - Divide-and-conquer returns part of its result in nested lists, which `getFacesToMesh` skips.
+     - QuickHull's surviving triangles form a closed hull, but through only 21 of the 44 hull points. The algorithm itself is wrong.
    - Add a smoke test that the application starts.
 3. **Decouple.**
    - Move logging to a standard API.
@@ -50,6 +54,11 @@ Each phase leaves a working application behind it.
   - videos
   - the geology panel (already gone)
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
+- [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
+  - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
+  - `cmaps/regional_map.cmap` (2013) and `cmaps/seeds.cmap` (2015).
+  - The bundle also has `data/` and `atlases/`, which are sample data and stay outside the repository.
+- [ ] **Purge a second stored password from history before the first push?** See problem 2 in [security.md](security.md).
 
 ## Log
 - 2026-12-03: Created `mgui-revision/docs`. Wrote the architecture notes, the [assessment](assessment.md) and the [3D options](3d-options.md).
@@ -61,3 +70,8 @@ Each phase leaves a working application behind it.
   - Found the mgui-security source inside its jar. Its review is in [security.md](security.md).
   - Started [concepts.md](concepts.md).
 - 2026-12-03: Decided to drop the database data sources. Found the JUNG fork's source (neurocoglab/jung), which matches the jar class for class.
+- 2026-12-03: Finished the phase 0 cleanup.
+  - The runtime assets are kept once, in mgui-exec. There were three copies, and the init files were merged.
+  - The applet demos are gone, together with the hull classes' VRML export. No code uses the Applet API or `Thread.stop`.
+  - Imported the JUNG fork as `jung/`, with its history, without its jars and its JAI package. Everything compiles from source with JDK 17: 1,595 files, 0 errors.
+  - Found that three of the four convex-hull methods return wrong meshes, with the causes (phase 2), and a second stored password in history ([security.md](security.md)).

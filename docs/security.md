@@ -17,7 +17,9 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
    - The hard-coded keys sit in the class files, and in the `.java` files, inside `mgui-security.jar`. That jar ships in every 1.0.32 bundle.
    - The key file `data_sources/.dbkey` is committed to the public mgui-core and mgui-exec repositories and is in the bundles too.
    - So anyone can decrypt any password stored this way. The design relied on keeping the code secret, and a comment in `SecurityFunctions` says as much. That approach is called *security through obscurity*, and it fails as soon as the code is published.
-2. **A stored password is public.** mgui-exec's `trunk/src/mgui/resources/init/data_sources/cocomac.src` holds the encrypted password of a `root` account on a local MySQL database (CoCoMac). **If that password is used anywhere, change it.**
+2. **Two stored passwords are public.** Both are in mgui-exec's `trunk/src/mgui/resources/init/data_sources/`, and both are encrypted under the public key, so anyone can decrypt them. **If either password is used anywhere, change it.**
+   - `cocomac.src` holds the password of a `root` account on a local MySQL database (CoCoMac).
+   - `mysql.driver` (found 2026-12-03) holds another password for a `root` login. It names a driver class that no longer exists, so it is a leftover from before 2020.
 3. **Broken cipher.**
    - Single DES uses a 56-bit key and has been breakable by brute force since 1998.
    - It runs in ECB mode, where equal inputs give equal outputs and nothing detects tampering.
@@ -34,6 +36,7 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
 
 **Already done (2026-12-03).**
 - The key files and `cocomac.src` were removed from the *entire imported history* of the new repository, before anything was published.
+- `mysql.driver` was removed from the current files (commit 664cb81) but is **still in the history**. Recommended: purge it from the history the same way before the first push. Rewriting history changes the IDs of all later commits. That costs nothing while the repository is unpublished, but is disruptive afterwards.
 - `.gitignore` now blocks `*.dbkey`.
 - The old repositories and bundles still contain them. Removing the files can't take back what was already published, which is why problem 2 asks you to change the password.
 

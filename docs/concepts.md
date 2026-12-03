@@ -52,3 +52,33 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** The plan, the decisions, the open questions and the working rules live in files in the repository (`docs/`, `CLAUDE.md`), not in anyone's head or in a chat history.
 - **Why.** Anyone can pick up where the work stopped by reading them: a collaborator, you in a year, or a fresh Claude session. If they can't, the docs have a gap worth fixing.
 - **What it changed.** The move to the new folder starts a new session that knows only what the repository says. That makes it a first test of the docs.
+
+### One copy of everything ("single source of truth")
+- **What it is.** Each file or setting lives in exactly one place, and everything else refers to it.
+- **Why.** Copies drift apart, and then nobody knows which one counts.
+  - The init files existed three times, each slightly different.
+  - Which copy a run used depended on how it was started: an IDE run read core's copy through the classpath, and the release read mgui-exec's.
+  - Core's node-shapes file was in a format the parser no longer reads. Nobody noticed, because the other copy always won.
+- **What it changed.** The runtime assets live only in mgui-exec now.
+
+### Dead code: find it by reachability, confirm it with the compiler
+- **What it is.** Code is dead when nothing the program runs can reach it.
+  - Start from what the program actually uses (here, `ConvexHullFunctions` for the hull package).
+  - Follow every reference from there. Whatever you never reach is dead.
+- **Confirm it.** Delete it and compile. If the compile still succeeds, nothing referred to it.
+  - One gap: classes loaded by name, e.g. from the init files, are invisible to the compiler. They were searched for separately, and the init-file check (1.3) will automate that.
+- **Why remove it.** Dead code still has to compile on every new Java, and it misleads readers about what the program does.
+  - The applet demos tied the build to the Applet API, which current JDKs deprecate for removal.
+
+### Pin the behaviour before changing code ("characterisation tests")
+- **What it is.** Before changing code you don't fully know, record what it does now: run it on fixed inputs and keep the outputs. After the change, run it again and compare.
+  - The test doesn't claim the output is *right*, only that it hasn't changed. Another name is a "golden master" test.
+- **What it did here.** Removing the hull classes' VRML export meant editing them. A short program ran all four hull methods on three fixed sets of random points, before and after. The outputs were identical.
+- **The catch, and a bonus.** A characterisation test freezes the bugs as well.
+  - A check against an independent implementation (SciPy's Qhull) showed that three of the four methods were already wrong.
+  - Phase 2 turns checks like this into permanent tests with known right answers.
+
+### Libraries come from a package repository, not from the history
+- **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
+- **Why not commit the jars.** A committed jar stays in every clone forever, even after it is deleted. It also hides which version you have and where it came from.
+- **What it changed.** The JUNG fork's repository held four jars. They were left out of its history when it was imported.
