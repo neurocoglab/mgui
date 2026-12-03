@@ -2,7 +2,7 @@
 
 Status: 2026-12-03. The phase 0–1 decisions are confirmed. Phase 0 is nearly done: the tags (0.1) and the first docs (0.5) remain. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
-The repository is `Documents\java\mgui`, outside OneDrive. Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
+The repository is `Documents\java\mgui`, outside OneDrive. Its GitHub copy is [neurocoglab/mgui](https://github.com/neurocoglab/mgui), private until the first docs are in (0.5). Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
 ## Aim
 Gradually revive and reorganize ModelGUI, then overhaul the core code and return to active development.
@@ -79,3 +79,4 @@ Each phase leaves a working application behind it.
   - Found that three of the four convex-hull methods return wrong meshes, with the causes (phase 2), and a second stored password in history ([security.md](security.md)).
 - 2026-12-03: Removed the second stored password (`mysql.driver`) from the whole history. 25 commits got new IDs; their files and dates are otherwise unchanged.
 - 2026-12-03: Decided to keep mgui-exec as the application module instead of absorbing it into core. Its slimming is part of 1.3.
+- 2026-12-03: Made the imported tag `mgui-core-v1.0.32` an annotated tag. Created neurocoglab/mgui on GitHub, private until 0.5, and pushed `main` and the tag.

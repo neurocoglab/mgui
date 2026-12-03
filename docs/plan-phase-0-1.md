@@ -102,6 +102,7 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
   - Dropped its `visualization/jai` package (9 files), which nothing uses. So JUNG no longer needs JAI.
   - Everything compiles with JUNG from source, without `jung-fork-2.3.2.jar`.
 - [x] Add a `.gitignore` covering `target/`, the Eclipse files (`.classpath`, `.project`, `.settings/`), `bin/`, `logs/` and `*.bak*`.
+- [x] Create [neurocoglab/mgui](https://github.com/neurocoglab/mgui) on GitHub, **private** for now, and push `main` and the annotated tag `mgui-core-v1.0.32` (2026-12-03).
 
 ### 0.4 Clean up
 Make each item its own commit, so any one can be reverted.
@@ -138,6 +139,7 @@ Make each item its own commit, so any one can be reverted.
 - [ ] Bring `thirdparty.txt` into a `THIRD-PARTY.md` with each library's licence (see 1.2).
   - Include JUNG's BSD licence text, which the fork's repository lacks.
   - The convex-hull code (Tim Lambert, UNSW) has no licence on record. Find its terms.
+- [ ] Then make neurocoglab/mgui public. Until then a visitor would find no README or licence at the top, and GitHub's free secret scanning doesn't run on it.
 
 ---
 
