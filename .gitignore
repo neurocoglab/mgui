@@ -1,0 +1,27 @@
+# Build output (Maven, Eclipse, IntelliJ)
+target/
+bin/
+out/
+
+# IDE project files. Maven generates these; the tracked copies go in phase 1.3.
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Backup copies: version control keeps the history instead
+*.bak
+*.bak[0-9]*
+
+# Runtime output
+logs/
+*.log
+
+# Secrets: never commit keys or credentials
+.dbkey
+*.dbkey

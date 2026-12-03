@@ -1,0 +1,50 @@
+# Revision plan (living document)
+
+Status: broad strokes, 2026-12-03. Phases 0 and 1 are detailed in [plan-phase-0-1.md](plan-phase-0-1.md).
+
+## Aim
+Gradually revive and reorganize ModelGUI, then overhaul the core code and return to active development.
+
+## Direction (draft phases)
+Each phase leaves a working application behind it.
+
+0. **Housekeeping.**
+   - Set up one base folder (this one) and a decision on the repository layout.
+   - Commit the pending local fixes and remove the `.bak` files.
+   - Merge the duplicate MINC code into one place.
+1. **Build and run.**
+   - Create a Maven or Gradle multi-module build with a current LTS Java.
+   - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
+   - Make the application start and run on Windows, macOS and Linux.
+   - Add continuous integration that compiles the code.
+2. **Safety net.**
+   - Write tests for the geometry algorithms and the file readers, using sample data files.
+   - Add a smoke test that the application starts.
+3. **Decouple.**
+   - Move logging to a standard API.
+   - Replace the static globals with an explicit context.
+   - Split file readers and writers from their dialogs.
+4. **Separate model and view.**
+   - Introduce a renderer interface, implemented first by wrapping Java3D.
+   - Simplify the event and update model.
+   - This phase is where the open rendering bugs should be fixed.
+5. **New 3D backend.**
+   - Prototype the finalists (see [3d-options.md](3d-options.md)), decide, then migrate one window type at a time.
+6. **Modernize and develop.**
+   - Replace the ageing dependencies and refresh the UI (FlatLaf).
+   - Then build new features.
+
+## Open decisions
+- [ ] **Phases 0–1:** decisions D1–D7 (repository layout and location, build tool, Java version, versioning, library versions, GitHub). Each has a recommended default in [plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting).
+- [ ] **Missing sources:** `mgui-security.jar` and `jung-fork-2.3.2.jar` have no source in the repositories (see the plan, step 0.2).
+- [ ] **Scope:** which subsystems are still wanted?
+  - data sources (JDBC databases)
+  - dynamic models and neuron components
+  - Camino integration
+  - videos
+  - the geology panel (already gone)
+- [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
+
+## Log
+- 2026-12-03: Created `mgui-revision/docs`. Wrote the architecture notes, the [assessment](assessment.md) and the [3D options](3d-options.md).
+- 2026-12-03: Wrote the detailed plan for phases 0–1. A trial compile with JDK 17 needed only a two-line fix (`AttributeList`). Inventoried the 38 library jars and found that two of them have no source.
