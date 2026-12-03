@@ -18,6 +18,10 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Secrets never go into version control
 - **The rule.** Anything committed stays in the history forever, and pushing it publishes it.
 - **What the import did.** It removed the key files and a data-source file with a stored password from *all* history, which is cheap before the first push.
+- **A second one, found later.** It was removed the same way, after the import. Rewriting history is hard to undo, so it was checked before and after:
+  - A backup of the whole repository came first (`git bundle create … --all`).
+  - Afterwards, every rewritten commit was compared with its original. The files differed only by the removed one, and the authors and dates were unchanged.
+  - `git filter-repo` also updates commit IDs quoted in commit messages, so references between commits still point to the right place.
 - **The other half.** Once something has been published, deleting it doesn't take it back. You change ("rotate") the secret instead. See [security.md](security.md).
 - **Prevention.** `.gitignore` now blocks key files. Secret scanning in CI will catch the rest.
 

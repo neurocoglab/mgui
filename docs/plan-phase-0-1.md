@@ -114,7 +114,7 @@ Make each item its own commit, so any one can be reverted.
     - a stale 2020 copy in mgui-exec's `src/mgui/resources/init`
   - The init files now hold core's newer content (Wavefront OBJ and `.smodz`, which the code supports) with the release's version line. The Linux file's run-together line is fixed. A developer's startup test load on macOS is dropped.
   - Core's `default.shapes` was in an old format the parser rejects, so mgui-exec's copy stays.
-  - The stale copy held another stored `root` password. See [security.md](security.md).
+  - The stale copy held another stored `root` password. It is now removed from the whole history too. See [security.md](security.md).
   - Running from an IDE now needs what the release launcher does: start in `mgui-exec`, with that folder on the classpath (1.4).
   - Open: the 1.0.32 bundle has a few assets that were never committed (see [plan.md](plan.md#open-decisions)).
 - [x] **MINC in one place:** the volume classes joined mgui-neuro's existing `mgui.io.foreign.minc` package, next to the MINC surface and transform I/O.

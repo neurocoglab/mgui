@@ -58,7 +58,7 @@ Each phase leaves a working application behind it.
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
   - `cmaps/regional_map.cmap` (2013) and `cmaps/seeds.cmap` (2015).
   - The bundle also has `data/` and `atlases/`, which are sample data and stay outside the repository.
-- [ ] **Purge a second stored password from history before the first push?** See problem 2 in [security.md](security.md).
+- [x] **Purge a second stored password from history before the first push?** Yes: done on 2026-12-03. See problem 2 in [security.md](security.md).
 
 ## Log
 - 2026-12-03: Created `mgui-revision/docs`. Wrote the architecture notes, the [assessment](assessment.md) and the [3D options](3d-options.md).
@@ -75,3 +75,4 @@ Each phase leaves a working application behind it.
   - The applet demos are gone, together with the hull classes' VRML export. No code uses the Applet API or `Thread.stop`.
   - Imported the JUNG fork as `jung/`, with its history, without its jars and its JAI package. Everything compiles from source with JDK 17: 1,595 files, 0 errors.
   - Found that three of the four convex-hull methods return wrong meshes, with the causes (phase 2), and a second stored password in history ([security.md](security.md)).
+- 2026-12-03: Removed the second stored password (`mysql.driver`) from the whole history. 25 commits got new IDs; their files and dates are otherwise unchanged.
