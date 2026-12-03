@@ -109,3 +109,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - JOGL also needs `--add-opens` flags into the JDK (1.4).
 - **What it would give ModelGUI.** Core could hide its internals from neuro and from plugins. `ServiceLoader` registration (phase 3) is built into module declarations (`provides` and `uses`). `jlink` can build a slimmed-down Java runtime to bundle with the installer.
 - **When.** After phase 3 at the earliest, once the init-file registry has moved to `ServiceLoader` and the old libraries are replaced. Until then the classpath is fine, and Maven's per-module dependencies already catch most layering leaks.
+
+### Tags mark releases
+- **What it is.** A tag is a fixed name for one commit, such as `v1.0.32`. Unlike a branch, it never moves, so it always answers "which code was this release?".
+- **Two kinds.**
+  - A *lightweight* tag is only the name.
+  - An *annotated* tag is an object of its own. It records who made it, when, and a message, so it documents itself. `git describe` and most release tools only consider annotated tags by default, so releases get annotated ones.
+- **What it changed.** The tag imported from mgui-core was lightweight. It is now annotated, and its message records where it came from: the old repository, the old commit ID and the GitHub release.
+- **Tag names are a namespace.** The imported tag is called `mgui-core-v1.0.32`, because it marks a commit in core's own history, from before the modules were joined. Plain `v…` names stay free for releases of the whole repository, starting with 2.0.0-alpha.1 (1.6).
