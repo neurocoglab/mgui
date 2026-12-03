@@ -95,3 +95,17 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it decided here.** Absorbing mgui-exec into core was considered and turned down. The init files name 51 classes from neuro, so moving them into core would make core depend on neuro. mgui-exec stays as the application module, cut down to that job (1.3).
 - **A leak found on the way.** Core's `PipelineFork` loads an icon that only mgui-exec had: a dependency pointing upward. It worked only because the release puts every module on one classpath.
   - Maven builds and tests each module with only the dependencies it declares, which makes leaks like this easier to catch.
+
+### Java modules (JPMS), and why they wait
+- **What it is.** Since Java 9, a jar can carry a `module-info.java` that gives it a name and states two things:
+  - `requires`: which other modules it uses.
+  - `exports`: which of its packages others may use. Everything else is private to the module, even `public` classes.
+- **How it differs from the classpath.** The classpath is one big pile of classes, where anything can reach anything. The *module path* checks the declarations, at compile time and again at startup. A missing module stops the program at launch, instead of failing later with `ClassNotFoundException`.
+- **How it differs from Maven modules.** A Maven module is a unit of the *build*: it decides what is on the compile classpath. A JPMS module is a unit of the *runtime*: the JVM itself enforces the boundaries. Phase 1 brings the first. The second is optional and comes later, if at all.
+- **What it costs.**
+  - **Split packages are forbidden.** No package may appear in two modules. A check on 2026-12-03 found none between core, neuro and exec once 1.3 removes the duplicated icons. Folders of resources count as packages too.
+  - **Reflection must be allowed.** Code that loads classes by name, as the init file does, needs the target packages to be exported or `opens`'d.
+  - **Every library must be a module.** None of the 35 jars in the old `lib/` has a `module-info` or an `Automatic-Module-Name`. Several bundle copies of others (camino holds Jama, and jarchivelib holds commons-compress), and the HDF and POI jars split packages among themselves. Newer versions from Maven Central fix most of this.
+  - JOGL also needs `--add-opens` flags into the JDK (1.4).
+- **What it would give ModelGUI.** Core could hide its internals from neuro and from plugins. `ServiceLoader` registration (phase 3) is built into module declarations (`provides` and `uses`). `jlink` can build a slimmed-down Java runtime to bundle with the installer.
+- **When.** After phase 3 at the earliest, once the init-file registry has moved to `ServiceLoader` and the old libraries are replaced. Until then the classpath is fine, and Maven's per-module dependencies already catch most layering leaks.
