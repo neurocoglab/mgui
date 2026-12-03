@@ -88,7 +88,4 @@ public class Point3dObject3d extends Point3d implements Object3d{
     T.transform(this);
   }
 
-  public void toVRML(VRMLState state){
-    site.toVRML(state);
-  }
 }

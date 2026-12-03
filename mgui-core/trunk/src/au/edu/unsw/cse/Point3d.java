@@ -92,10 +92,6 @@ public String toString(){
     }
   }
 
-  public String toVRML() {
-    return (float)(x())+" "+(float)(y())+" "+(float)(z());
-  }
-
   public Point3d add(Point3d x){
     Point3d a = new Point3d();
     for (int i=0;i<3;i++){

@@ -39,8 +39,6 @@ public interface Object3d{
   public abstract void render(View3d v);
 
   public abstract void transform(Matrix3D T);
-  /** turn into VRML */
-  public abstract void toVRML(VRMLState v);
   public abstract String id();
 
 }

@@ -147,20 +147,6 @@ public void setWindow(double wx,double wy,double wwidth,double wheight){
   }
 
 
-  /** get a colour for VRML objects */
-  public String getVRMLColor(int i){
-    Color c = getColor(i);
-    if (c==null){
-      return null;
-    } else if (c.getRed()==0&&c.getGreen()==0&&c.getBlue()==0){
-      return "1 1 1";
-    } else {
-      return (c.getRed()/255.0)+" "+
-	(c.getGreen()/255.0)+" "+
-	(c.getBlue()/255.0);
-    }      
-  }
-
   /** set a default colour for objects */
   public int setDefaultColor(int i){
     int save = defaultColor;

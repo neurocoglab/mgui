@@ -127,56 +127,5 @@ public String toString(){
     return centre.toString();
   }
 
-  @Override
-public String vrmlPROTOName() {
-    return "Site3d";
-  }
 
-  @Override
-public String vrmlPROTOExtraFields() {
-    return 
-      super.vrmlPROTOExtraFields()+
-      "  field SFVec3f point 0 0 0 \n"+
-      "  field MFColor color 1 1 1 \n";
-  }
-
-  @Override
-public String[] vrmlPROTOMaterials() {
-    String[] result = super.vrmlPROTOMaterials();
-    for (int i=0; i < result.length; i++){
-      result[i] += "point IS point\n";
-    }
-    result[0] += "color IS color\n";
-    result[1] += "color 1 0 0\n";
-    result[2] += "color 1 1 0\n";
-    result[3] += "color 0 1 1\n";
-    return result;
-  }
-
-  @Override
-public String vrmlPROTOINBody() {
-    return
-      "Transform{\n"+
-      "translation IS point\n"+
-      "children [\n"+
-      "Shape {\n"+
-      "	appearance Appearance {\n"+
-      "	  material IS material\n"+
-      "	}\n"+
-      " geometry  Sphere {radius 0.02}"+
-      "	}\n"+
-      "	]\n"+
-      "}\n";
-  }
-
-  @Override
-public String toVRMLBody(VRMLState v) {
-    StringBuffer s = new StringBuffer();
-    String vcol = v.getVRMLColor(-1);
-    if (vcol!=null) {
-      s.append("color "+vcol+"\n");
-    }
-    s.append("point "+centre.toVRML()+"\n");
-    return s.toString();
-  }
 }

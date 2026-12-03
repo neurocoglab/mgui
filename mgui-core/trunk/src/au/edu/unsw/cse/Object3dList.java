@@ -169,19 +169,6 @@ public void transform(Matrix3D T){
     }
   }
 
-  @Override
-public void toVRML(VRMLState v){
-    int save=-1;
-    if (defaultColor!=-1) {
-      save = v.setDefaultColor(defaultColor);
-    }
-    for (int i = elementCount-1; i>= 0; i--){
-      elementData[i].toVRML(v);
-    }
-    if (defaultColor!=-1) {
-      v.setDefaultColor(save);
-    }
-  }
 }
 
 

@@ -189,18 +189,4 @@ public String toString(){
     return new View3dInfo(w,v,dinverse,wx,wy,wwidth,wheight);
   }
 
-  public String toVRML(String description){
-    double d;
-    if (dinverse==0.0){
-      d = 100;
-    } else {
-      d = 1/dinverse;
-    }
-    return "Viewpoint{\n"+
-      "orientation "+Quaternion.fromRotMatrix(u,v,w).conjugate().toVRML()+"\n"+
-      "position "+w.scale(d).toVRML()+"\n"+
-      "fieldOfView "+(float)(2*Math.atan(0.5*wwidth/d))+"\n"+
-      "description \""+description+"\"\n"+
-      "}\n";
-  }
 }
