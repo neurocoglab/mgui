@@ -221,6 +221,9 @@ mgui/                      ← repository root (the base folder)
   - the encoding: verify what the sources are (likely Windows-1252 or Latin-1) and convert them to UTF-8 in one commit
   - `-Xlint` warnings reported but not failing the build
   - surefire (JUnit 5) and the javadoc plugin
+- [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.
+  - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has.
+  - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk.
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
 
