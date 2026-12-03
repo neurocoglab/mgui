@@ -209,6 +209,7 @@ mgui/                      ← repository root (the base folder)
   - Non-Java files in the source tree (icons, `*.p2d` point shapes) become *resources* in the same package paths.
   - The code loads these through `getResource` (160 places), so they keep working.
   - mgui-exec's sources repeat 19 icons from core and neuro, all identical. Keep one copy of each, since two jars holding the same resource path is ambiguous.
+  - Four more icons exist only in mgui-exec. Core's `PipelineFork` loads one of them (`pipelines/pipeline_ns_20.png`), so it moves to core. Nothing loads the other three.
 - [ ] The parent POM sets:
   - `maven.compiler.release=21`
   - the encoding: verify what the sources are (likely Windows-1252 or Latin-1) and convert them to UTF-8 in one commit
