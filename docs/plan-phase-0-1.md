@@ -1,6 +1,6 @@
 # Detailed plan: phases 0 (housekeeping) and 1 (build and run)
 
-Status: proposal, 2026-12-03. Part of [plan.md](plan.md).
+Status: decisions D1–D7 confirmed 2026-12-03. Phase 0 is in progress (see the checkboxes). Part of [plan.md](plan.md).
 
 **Goal of these two phases:** one tidy repository that anyone can clone, build with one command and run on a current Java, *with no change in behaviour*. Refactoring starts in phase 2.
 
@@ -19,7 +19,7 @@ Status: proposal, 2026-12-03. Part of [plan.md](plan.md).
 **Libraries (`lib/`, 38 jars plus the `java3d/` and `jogl/` folders).**
 - JOGL is **2.4.0-rc-20200306**, a 2020 release candidate, and Java3D is the unlabelled 1.7.0-era build. No code uses JOGL directly; it is only used through Java3D.
 - 9 jars are not imported by any code. Some are still needed at runtime, either by other jars or because they are loaded by name (the JDBC drivers). See the table in step 1.2.
-- **`mgui-security.jar`: no source anywhere.** It holds 3 classes (`StringEncrypter`, its `EncryptionException` and `SecureDataSourceFunctions`) used by 7 core files for data-source password encryption.
+- **`mgui-security.jar` carries its own source.** The `.java` files sit next to the classes: 4 classes from 2014, used by 7 core files for data-source password encryption. A review found serious problems, including keys that are already public. See [security.md](security.md).
 - **`jung-fork-2.3.2.jar` is a fork of the JUNG graph library, origin unknown.** mgui-neuro's old Eclipse classpath pointed at a `/jung` source project. 18 core files use it.
 - `camino.jar` (14 MB) bundles the Jama matrix library. Core uses only Jama from it (20 files). The Camino classes themselves are used only by neuro's Camino integration.
 - JAI is used for exactly one call, an image overlay in `VolumeFunctions`, which is easy to replace with Java2D.
@@ -41,12 +41,12 @@ Status: proposal, 2026-12-03. Part of [plan.md](plan.md).
 
 ## Decisions to confirm before starting
 
-Each has a recommended default. Change any you disagree with.
+All seven were confirmed as recommended on 2026-12-03. The repository lives at `Documents\java\mgui`, a local folder outside OneDrive.
 
 | # | Decision | Recommended | Why |
 |---|---|---|---|
 | D1 | Repository layout | **One new multi-module repository**, with the full git history of mgui-core, mgui-exec and mgui-neuro imported, plus the mgui-minc sources | During the overhaul, changes to core ripple into neuro. One repository lets them land together, with one build and one CI. |
-| D2 | Where the repository lives | The repository *is* the base folder. Keep the working copy at a local, non-synced path (e.g. `C:\Users\atypi\dev\mgui-revision`), with GitHub as the backup, and move `docs/` into the repository. | git and OneDrive can conflict. If you'd rather stay in OneDrive, it is workable on a single machine. |
+| D2 | Where the repository lives | The repository *is* the base folder. Keep the working copy at a local, non-synced path (confirmed: `Documents\java\mgui`), with GitHub as the backup, and move `docs/` into the repository. | git and OneDrive can conflict. If you'd rather stay in OneDrive, it is workable on a single machine. |
 | D3 | Build tool | **Maven**, with the Maven wrapper (`mvnw`) committed | It is declarative and conventional, Eclipse imports it natively, and nothing needs installing because the wrapper downloads Maven. |
 | D4 | Java version | **Java 21 LTS** as the target, with CI also run on 25 LTS | Java3D and JOGL are widely used on 21. Moving to 25 later is trivial. JDK 17, already installed, works for the first steps. |
 | D5 | Version and naming | `2.0.0-SNAPSHOT`. **Keep the `mgui.*` package names** for now. | 2.0 signals the reorganization. Renaming packages would touch every file for no functional gain, so it is deferred. |
@@ -60,57 +60,52 @@ Each has a recommended default. Change any you disagree with.
 **Done when:** one repository holds all the modules with their history. Every local change and missing source is accounted for, and the junk is gone.
 
 ### 0.1 Secure the current state
-- [ ] Decide what to do with each pending local change:
+- [x] Decide what to do with each pending local change. The old working copies in OneDrive are untouched, so nothing is lost.
 
-  | Repository | Change | Proposal |
+  | Repository | Change | Outcome |
   |---|---|---|
-  | core | init-file line split | keep |
-  | core | `StringTokenizer(params, " ")` | keep |
-  | core | deleted `.DS_Store` files | keep |
-  | core | `.project` | drop |
-  | exec | experimental init edit (`?`, `#`) | discard unless you remember why it was made |
-  | exec | session logs | not versioned |
-  | neuro | `.classpath` / `.gitignore` | drop: Maven generates these |
-  | neuro | untracked MINC files | move to the mgui-minc module (0.4) |
+  | core | init-file line split | kept, as its own commit |
+  | core | `StringTokenizer(params, " ")` | kept, as its own commit. No init line uses tabs, so it changes nothing today |
+  | core | deleted `.DS_Store` files | done in the cleanup (0.4) |
+  | core | `.project` | dropped |
+  | exec | experimental init edit (`?`, `#`) | discarded. It was a debugging edit for the same run-together line |
+  | exec | session logs | not versioned; `logs/` is ignored |
+  | neuro | `.classpath` / `.gitignore` | dropped |
+  | neuro | untracked MINC files | added to mgui-neuro's MINC package (0.4) |
 
-- [ ] Tag the current `master` of each old repository as `legacy-final`.
+- [ ] Tag the current `master` of each old repository as `legacy-final`. This is done when they are archived (D7).
   - The core repository could additionally get `v1.0.33`, matching the javadoc.
   - Pushing the tags is an outward-facing step and waits for your go-ahead.
 
-### 0.2 Recover missing sources (needs your input)
-- [ ] **mgui-security:**
-  - Do you have the source somewhere: another machine, a Launchpad branch, or a private repository?
-  - If not, decompile the jar (your own code; 12 class files) with a decompiler such as Vineflower or CFR, review it and add it as source.
-  - Note: the key handling (`setDataSourceKey` in the init file) and the cipher should be reviewed in a later phase. This is likely old-style encryption.
-- [ ] **jung-fork-2.3.2:**
-  - Is this your fork, and is the source available?
-  - If not, vendor the jar for now (see 1.2) and plan the move to a maintained graph library later.
-- [ ] **mgui-minc history:**
-  - The Launchpad Bazaar branch may hold history.
-  - If it matters, convert it with Breezy (`pip install breezy`, then `brz fast-export`).
-  - Otherwise, import the current files only: 3 classes and 2 `main()`-style test programs.
-- [ ] **Sample data** for testing. The wiki's sample-data download is offline.
-  - The 1.0.32 bundle has `data/` and `atlases/` folders.
-  - Do you have other test data: FreeSurfer, GIFTI, NIfTI, MINC?
+### 0.2 Recover missing sources
+- [x] **mgui-security:** the source is inside the jar itself. It won't be copied as is, because it holds hard-coded keys. It gets reworked instead: see [security.md](security.md).
+- [ ] **jung-fork-2.3.2:** the origin is still unknown. The jar's manifest is empty, and the jar was built on 2020-04-27. Vendor it for now (see 1.2) and plan the move to a maintained graph library later.
+- [x] **mgui-minc history:** not needed. The current files were imported into mgui-neuro (0.4).
+- [x] **Sample data:** you provide test files as needed (FreeSurfer, GIFTI, NIfTI, MINC). The 1.0.32 bundle's `data/` and `atlases/` folders are a start.
 
 ### 0.3 Create the repository
-- [ ] Create the repository at the agreed location (D2) and move `docs/` into it.
-- [ ] Import each old repository's history into its own subfolder.
+- [x] Create the repository at the agreed location (D2) and move `docs/` into it.
+- [x] Import each old repository's history into its own subfolder.
+  - Done: 74 commits. Every file matches the old repository's `master`, except the removed credential files.
+  - The key files (`.dbkey`) and a data-source file holding a stored password were removed from the imported history.
+  - Core's `v1.0.32` tag became `mgui-core-v1.0.32`.
   - Use `git filter-repo --to-subdirectory-filter <module>` on a fresh clone, then merge with `--allow-unrelated-histories`.
   - `git log --follow` keeps working on every file.
-- [ ] Add the mgui-minc sources as a commit, or as converted history (0.2).
-- [ ] Add a `.gitignore` covering `target/`, the Eclipse files (`.classpath`, `.project`, `.settings/`), `bin/`, `logs/` and `*.bak*`.
+- [x] Add the mgui-minc sources as a commit, into mgui-neuro (see 0.4).
+- [x] Add a `.gitignore` covering `target/`, the Eclipse files (`.classpath`, `.project`, `.settings/`), `bin/`, `logs/` and `*.bak*`.
 
 ### 0.4 Clean up
 Make each item its own commit, so any one can be reverted.
-- [ ] Delete the `.bak*` files (26 in core, 1 in neuro), `.DS_Store` and exec's leftover `trunk/.bzr`.
-- [ ] Remove the generated javadoc (`doc/`) from version control. The build will generate it (1.3).
+- [x] Delete the 28 `.bak*` files (26 in core, 1 in exec, 1 in neuro), the 4 `.DS_Store` files and the leftover `trunk/.bzr` in core and exec. Also stop tracking a session log.
+- [x] Remove the generated javadoc (`doc/`) from version control. The build will generate it (1.3).
 - [ ] **Keep one copy of the runtime assets**, in mgui-exec.
   - Diff the two `mgui.default.init` files first and merge any real differences.
   - Also bring in core's init-line fix.
-- [ ] **MINC in one place:** put the volume classes in the mgui-minc module only and remove the untracked copies from neuro.
-  - The MINC classes depend only on core, so mgui-minc depends on core plus HDF5.
-- [ ] Apply the known fixes:
+- [x] **MINC in one place:** the volume classes joined mgui-neuro's existing `mgui.io.foreign.minc` package, next to the MINC surface and transform I/O.
+  - MINC is now registered like any other format, and there is no separate mgui-minc module.
+  - mgui-neuro now needs the HDF5 library (see 1.2).
+  - The two test programs wait in `mgui-neuro/trunk/test/`.
+- [x] Apply the known fixes, each as its own commit. The repository now compiles with JDK 17's `javac`: 1,282 files, 0 errors.
   - the init-line split
   - the tokenizer change
   - the `AttributeList` sort fix, which makes the code compile with standard `javac`
@@ -160,9 +155,9 @@ Notes on the table:
 | `colt`, `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Replace that call with Java2D** and drop JAI, which isn't on Central and is discontinued. |
-| `jhdf*` (HDF 2.10.1, plus native files) | mgui-minc and neuro's MINC readers | Vendor it, within the mgui-minc module only. Natives are shipped per platform. |
-| `mgui-minc.jar` | — | Replaced by the mgui-minc module |
-| `mgui-security.jar` | core 7 | Replaced by recovered source (0.2) |
+| `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
+| `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
+| `mgui-security.jar` | core 7 | **Not vendored:** it contains public keys and broken crypto. Replace it with the rework in [security.md](security.md), or remove it together with the data sources if they go out of scope. |
 | `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | Central, as *runtime* dependencies of mgui-exec |
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
@@ -174,9 +169,8 @@ Notes on the table:
 mgui/                      ← repository root (the base folder)
 ├─ pom.xml                 parent: Java release, dependency versions, plugins
 ├─ mgui-core/              jar: src/main/java, src/main/resources (icons, *.p2d, …)
-├─ mgui-neuro/             jar, depends on core (+ camino)
-├─ mgui-minc/              jar, depends on core (+ HDF5, natives); optional
-├─ mgui-exec/              launchers + runtime assets (init/, cmaps/, …); depends on core and neuro (minc optional)
+├─ mgui-neuro/             jar, depends on core (+ camino, HDF5 for MINC)
+├─ mgui-exec/              launchers + runtime assets (init/, cmaps/, …); depends on core and neuro
 ├─ third-party/            vendored jars as a file-based Maven repository
 └─ docs/
 ```
@@ -204,7 +198,7 @@ mgui/                      ← repository root (the base folder)
   4. Change a colour or transparency attribute; both windows update.
   5. Load vertex data and apply a colour map.
   6. Save the workspace, restart and load it again.
-  7. Optional: load a MINC volume (the HDF5 natives load).
+  7. Load a MINC volume. This checks the HDF5 library.
 - [ ] Run the checklist on Windows, then on macOS (Apple Silicon is the most likely to have problems) and Linux.
 
 ### 1.5 Continuous integration
@@ -226,14 +220,14 @@ mgui/                      ← repository root (the base folder)
 | Risk | Mitigation |
 |---|---|
 | Java3D 1.7.2 / JOGL 2.6.0 misbehaves on modern JDKs: HiDPI scaling on Windows, threading on macOS | This is the first task of 1.4. Fallback: temporarily stay on JDK 17 with the current JOGL. |
-| mgui-security source can't be found | Decompile it (12 classes, your own code) |
-| HDF5 natives are old (2.10.1) and missing for Apple Silicon | Keep mgui-minc optional. Later candidate: **jHDF** (`io.jhdf`), a pure-Java HDF5 reader that needs no native files. MINC2 is HDF5-based. |
+| Old encrypted data-source passwords stop working after the security rework | Re-enter them once. The old keys are public, so those passwords are exposed anyway ([security.md](security.md)) |
+| HDF5 natives are old (2.10.1) and missing for Apple Silicon | Switch to jHDF in 1.2. Fallback: MINC volumes are unavailable where the natives are missing. Later candidate: **jHDF** (`io.jhdf`), a pure-Java HDF5 reader that needs no native files. MINC2 is HDF5-based. |
 | Licence problems in vendored jars | Covered by `THIRD-PARTY.md` (1.2) before the first public pre-release |
 | Classes loaded by name that compile fine but are missing | The init-file check (1.3) |
 | git and OneDrive sync conflicts | Decision D2 |
 
 ## Suggested order of work
-1. **Your input:** the decisions D1–D7, and the 0.2 questions (security source, JUNG fork, minc history, sample data).
+1. ~~Your input on D1–D7 and 0.2~~ Done 2026-12-03. Still open: the JUNG fork's origin, and whether data sources stay in scope (rework or removal, [security.md](security.md)).
 2. 0.1, then 0.3 and 0.4: the repository is created, history imported and cleaned up.
 3. 1.1 to 1.3: it builds with Maven from a clean clone.
 4. 1.4: it runs (spike first) and passes the smoke checklist.

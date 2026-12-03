@@ -1,6 +1,8 @@
 # Revision plan (living document)
 
-Status: broad strokes, 2026-12-03. Phases 0 and 1 are detailed in [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: 2026-12-03. The phase 0–1 decisions are confirmed and phase 0 is in progress. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
+
+The repository is `Documents\java\mgui`, outside OneDrive. Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
 ## Aim
 Gradually revive and reorganize ModelGUI, then overhaul the core code and return to active development.
@@ -11,12 +13,14 @@ Each phase leaves a working application behind it.
 0. **Housekeeping.**
    - Set up one base folder (this one) and a decision on the repository layout.
    - Commit the pending local fixes and remove the `.bak` files.
-   - Merge the duplicate MINC code into one place.
+   - Absorb mgui-minc into mgui-neuro's MINC package.
+   - Review `mgui-security` ([security.md](security.md)).
 1. **Build and run.**
    - Create a Maven or Gradle multi-module build with a current LTS Java.
    - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
+   - Replace the `mgui-security` jar: rework the data-source credentials, or remove the data sources if they are out of scope ([security.md](security.md)).
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Add a smoke test that the application starts.
@@ -35,10 +39,11 @@ Each phase leaves a working application behind it.
    - Then build new features.
 
 ## Open decisions
-- [ ] **Phases 0–1:** decisions D1–D7 (repository layout and location, build tool, Java version, versioning, library versions, GitHub). Each has a recommended default in [plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting).
-- [ ] **Missing sources:** `mgui-security.jar` and `jung-fork-2.3.2.jar` have no source in the repositories (see the plan, step 0.2).
+- [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
+- [x] **mgui-security source:** found inside the jar. It is to be reworked ([security.md](security.md)).
+- [ ] **jung-fork-2.3.2:** the origin is unknown, so the jar is vendored for now.
 - [ ] **Scope:** which subsystems are still wanted?
-  - data sources (JDBC databases)
+  - data sources (JDBC databases). This decides whether the credential code is reworked or removed ([security.md](security.md)).
   - dynamic models and neuron components
   - Camino integration
   - videos
@@ -48,3 +53,9 @@ Each phase leaves a working application behind it.
 ## Log
 - 2026-12-03: Created `mgui-revision/docs`. Wrote the architecture notes, the [assessment](assessment.md) and the [3D options](3d-options.md).
 - 2026-12-03: Wrote the detailed plan for phases 0–1. A trial compile with JDK 17 needed only a two-line fix (`AttributeList`). Inventoried the 38 library jars and found that two of them have no source.
+- 2026-12-03: D1–D7 were confirmed. Created the repository at `Documents\java\mgui` and moved the docs into it.
+  - Imported the full history of core, exec and neuro, minus the credential files.
+  - Absorbed mgui-minc into mgui-neuro.
+  - Applied the pending fixes and cleaned up, one commit each. The repository compiles with JDK 17.
+  - Found the mgui-security source inside its jar. Its review is in [security.md](security.md).
+  - Started [concepts.md](concepts.md).
