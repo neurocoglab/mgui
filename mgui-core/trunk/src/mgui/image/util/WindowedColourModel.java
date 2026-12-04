@@ -22,6 +22,7 @@ package mgui.image.util;
 import java.awt.Color;
 import java.awt.Transparency;
 import java.awt.color.ColorSpace;
+import java.awt.image.BandedSampleModel;
 import java.awt.image.ColorModel;
 import java.awt.image.DataBuffer;
 import java.awt.image.DataBufferByte;
@@ -41,7 +42,6 @@ import mgui.interfaces.ProgressUpdater;
 import mgui.interfaces.maps.ColourMap;
 import mgui.interfaces.maps.ContinuousColourMap;
 import mgui.interfaces.maps.DiscreteColourMap;
-import mgui.interfaces.shapes.util.GridSampleModel;
 import mgui.interfaces.xml.XMLFunctions;
 import mgui.interfaces.xml.XMLObject;
 import mgui.io.standard.xml.XMLOutputOptions;
@@ -335,7 +335,7 @@ public class WindowedColourModel extends ColorModel implements Cloneable,
 	@Override
 	public SampleModel createCompatibleSampleModel(int w, int h) {
 		
-		return new GridSampleModel(transferType, w, h, 1);
+		return new BandedSampleModel(transferType, w, h, 1);
 		
 	}
 	
