@@ -25,6 +25,7 @@ None of this was used by the application:
 - `Texture3DTest`, a Java 3D sample program
 - the JUNG graph library's JAI-based visualisation package
 - five JUNG classes that needed the Colt library: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI no longer needs Colt.
+- the code for the `.vol` volume format of Sun's Java 3D VolRend demo. No menu or command reached it.
 
 ### Security
 - **If you stored a database password in ModelGUI 1.0.32 or earlier, change it.** Data-source passwords were encrypted with a key that was published with the program, so anyone with the program could decrypt them. Details: [docs/security.md](docs/security.md).

@@ -190,7 +190,8 @@ Notes on the table:
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
 
 - [ ] Complete [THIRD-PARTY.md](../THIRD-PARTY.md): confirm each library's version and source, and resolve its open licence questions. Code whose terms don't allow GPLv3 is replaced or rewritten.
-  - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain; the one about Sun's example licence waits for the move away from Java 3D.
+  - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
+  - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:

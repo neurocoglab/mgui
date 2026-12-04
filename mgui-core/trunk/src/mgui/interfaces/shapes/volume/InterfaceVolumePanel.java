@@ -104,8 +104,6 @@ import mgui.interfaces.attributes.InterfaceAttributePanel;
 import mgui.interfaces.gui.InterfaceComboBox;
 import mgui.interfaces.gui.InterfaceComboBox.RenderMode;
 import mgui.interfaces.gui.InterfaceProgressBar;
-import mgui.interfaces.io.VolumeFileWriteDialog;
-import mgui.interfaces.io.VolumeFileWriteOptions;
 import mgui.interfaces.layouts.CategoryLayout;
 import mgui.interfaces.layouts.CategoryLayoutConstraints;
 import mgui.interfaces.layouts.CategoryTitle;
@@ -448,10 +446,6 @@ public class InterfaceVolumePanel extends InterfacePanel implements InterfaceIOP
 	
 	public VolumeMaskOptions_old maskOptions = new VolumeMaskOptions_old();
 	VolumeMaskDialog maskDialog;
-	
-	//Dialogs
-	//VolFileReadDialog volFileReadDialog;
-	VolumeFileWriteDialog volumeFileWriteDialog;
 	
 	//constants
 	//final String CMD_VOL_FILE = "Data Vol File";
@@ -3042,16 +3036,6 @@ public class InterfaceVolumePanel extends InterfacePanel implements InterfaceIOP
 			return;
 		}
 				
-		// WRITE this volume to disk
-		if (e.getActionCommand().equals("Write")){
-			if (currentVolume == null) return;
-			VolumeFileWriteOptions writeOptions = new VolumeFileWriteOptions();
-			writeOptions.volume = this.currentVolume.getGrid();
-			
-			volumeFileWriteDialog.updateDialog(writeOptions);
-			volumeFileWriteDialog.setVisible(true);
-		}
-		
 		// CREATE button has been pressed; create new volume and make it current
 		if (e.getActionCommand().equals("Create") && chkSetNone.isSelected()){
 			

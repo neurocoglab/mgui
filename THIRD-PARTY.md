@@ -12,8 +12,7 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | Java 3D mouse behaviours, inside JUNG | `jung/src/edu/uci/ics/jung/visualization3d/control/` (8 files) | Sun Microsystems, 2006 | BSD, in each file |
 | 3D convex hull | `mgui-core/trunk/src/au/edu/unsw/cse/` (23 files) | Tim Lambert, University of New South Wales | **Open:** no licence on record (1) |
 | `Matrix3D`, inside the hull code | as above | Sun Microsystems, 1994–1996 | Permissive: "Permission to use, copy, modify, and distribute this software … for NON-COMMERCIAL or COMMERCIAL purposes and without fee is hereby granted" |
-| Volume file reader, from Sun's Java 3D VolRend example | `mgui-core/trunk/src/mgui/io/foreign/vol/` (10 files) | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
-| `LocalToWindow`, `ScreenSizeCalculator` | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
+| `LocalToWindow`, `ScreenSizeCalculator`, from Sun's Java 3D VolRend example | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
 | `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/trunk/src/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
 | Part of `PostRenderingCanvas3D` | `mgui-core/trunk/src/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
 | `StrokeSample`, from JCommon | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
@@ -51,11 +50,11 @@ Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04 (see [Res
 1. **The convex-hull code.** Tim Lambert wrote it at UNSW. `mgui-core/thirdparty.txt` credited him, but no licence was recorded, and his pages at `cse.unsw.edu.au/~lambert/java/3d/` are no longer readable. The 23 files also carry ModelGUI's 2020 GPL header, which doesn't reflect their origin.
    - Find his terms (web archives, or ask him), and correct the headers.
    - Without terms, replace the code. Phase 2 tests the hull anyway, because three of its four methods are wrong ([plan](docs/plan.md)).
-2. **Sun's Java 3D example licence** (12 files). **Deferred** (2026-12-04) until ModelGUI moves away from Java 3D.
+2. **Sun's Java 3D example licence** (2 files). **Deferred** (2026-12-04) until ModelGUI moves away from Java 3D.
    - The licence allows use, change and redistribution, but adds two conditions the GPL doesn't allow: the code may not be used "in a manner which is disparaging to Sun", and the user "represents and warrants that it will not use or redistribute the Software" for aircraft control or nuclear facilities.
    - It still applies. Sun's copyrights passed to Oracle in 2010, which doesn't end a licence. Sun re-released the Java 3D examples under BSD in 2007 ([java3d-examples](https://github.com/philjord/java3d-examples)), but VolRend isn't among them.
-   - `LocalToWindow` and `ScreenSizeCalculator` are Java 3D window helpers, used by one selection tool. They go with Java 3D.
-   - The other 10 files read the `.vol` volume format of Sun's VolRend demo, through `VolumeFileInterface`; three of them also use Java 3D. Whether to keep the `.vol` format is decided with the move.
+   - `LocalToWindow` and `ScreenSizeCalculator` are Java 3D window helpers, used by one selection tool. They go with Java 3D. Their Sun version stamps date from the same day as VolRend's other files.
+   - It covered 10 more files, which read VolRend's `.vol` format. They are removed (see [Resolved licence questions](#resolved-licence-questions)).
 3. **JEP Lite.** SourceForge lists it under GPL version 2, without "or later". Code under GPL 2 only can't be combined with GPLv3 code. Check its source headers; if it is GPL 2 only, replace it (4 files in core use it).
 4. **The Scientific Graphics Toolkit (SGT).** No licence was found; its NOAA pages are gone. Find its terms, or replace it (10 files in core).
 
@@ -67,3 +66,6 @@ Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04 (see [Res
 - **Colt** (2026-12-04). Its jar also holds the `hep.aida` packages, whose licence (the LGPL) adds an exception excluding military use: a restriction the GPL doesn't allow.
   - Only five JUNG classes used Colt: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. Nothing used them, so they are deleted.
   - ModelGUI's own code had one Colt import, referenced only in a comment. It is removed too, and everything compiles without Colt.
+- **The `.vol` volume format** (2026-12-04). Ten of the files under Sun's example licence (question 2) read the `.vol` format of Sun's VolRend demo.
+  - None of that code was reachable: the reader was reached only through `VolumeFileInterface`, which nothing used, and the volume panel never created the dialog that offered `.vol` for saving.
+  - The maintainer judged the format irrelevant to ModelGUI's uses, so it was dropped rather than replaced. The 10 files are removed, along with ModelGUI's own `.vol` classes and the unused dialog.
