@@ -13,7 +13,14 @@ ModelGUI is being revived and reorganized in phases.
 - **Phases 0–1 change no behaviour.** Refactoring starts in phase 2. Exceptions (security) are called out in the plan.
 - **One purpose per commit**, so each can be reverted on its own.
 - **Never commit secrets:** keys, passwords, or data-source files with credentials. See [docs/security.md](docs/security.md).
-- **Ask first** before pushing, creating GitHub repositories, or tagging and archiving the old `neurocoglab/mgui-*` repositories.
+- **Work through branches and pull requests,** as [CONTRIBUTING.md](CONTRIBUTING.md) describes. Never commit to `main` or push it.
+  - Pushing your own branch and opening its pull request is part of the workflow.
+  - **Never merge a pull request.** The maintainer reviews and merges.
+- **Ask first** before any other outward-facing step:
+  - changing GitHub settings, or making the repository public
+  - pushing tags, or deleting remote branches
+  - creating GitHub repositories
+  - tagging and archiving the old `neurocoglab/mgui-*` repositories
 
 ## Building, until the Maven build lands (phase 1.3)
 - There is no build tool yet.
