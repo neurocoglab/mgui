@@ -14,7 +14,7 @@ mgui-core   (1,077 files, 230k lines: everything else)
 
 - **The code layering is clean.** No class in core imports a class from neuro. Neuro extends core by subclassing core types and by registering itself in the init file (§3).
 - **The configuration is not cleanly layered.** Core's `mgui.default.init` names 51 classes that exist only in mgui-neuro. It is effectively the configuration for the full application, not for core alone.
-- **No split packages in the code.** Core and neuro add packages under the same prefixes (core has `mgui.io.foreign.vol`, neuro has `mgui.io.foreign.amira`), but no package name appears in both, so a later move to Java modules (JPMS) needs no renaming. (Corrected 2026-12-03: this line first said they were split.) Duplicated icon folders shared by exec, core and neuro do overlap. Step 1.3 removes them.
+- **No split packages in the code.** Core and neuro add packages under the same prefixes (core has `mgui.io.foreign.wavefront`, neuro has `mgui.io.foreign.amira`), but no package name appears in both, so a later move to Java modules (JPMS) needs no renaming. (Corrected 2026-12-03: this line first said they were split.) Duplicated icon folders shared by exec, core and neuro do overlap. Step 1.3 removes them.
 - **No build tool.** Each module is an Eclipse project that relies on per-machine "user libraries" (java3d, jogl, mgui-lib) and JDK 1.8.0_202. `mgui.build.Build` only writes launcher scripts (`java -cp jar/* mgui.interfaces.exec.MguiStart`). Releases were assembled by hand.
 - **No automated tests.** There are no JUnit files. mgui-minc has two ad-hoc test classes.
 
