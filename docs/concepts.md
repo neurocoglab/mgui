@@ -53,7 +53,8 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **See also.** The rework principles in [security.md](security.md).
 
 ### Keep the project's state in the repository
-- **What it is.** The plan, the decisions, the open questions and the working rules live in files in the repository (`docs/`, `CLAUDE.md`), not in anyone's head or in a chat history.
+- **What it is.** The plan, the decisions, the open questions and the working rules live in files in the repository (`docs/`, `CONTRIBUTING.md`), not in anyone's head or in a chat history.
+  - `CLAUDE.md`, the instructions for Claude Code, is the exception: it stays local to each machine and is not committed (2026-12-04).
 - **Why.** Anyone can pick up where the work stopped by reading them: a collaborator, you in a year, or a fresh Claude session. If they can't, the docs have a gap worth fixing.
 - **What it changed.** The move to the new folder starts a new session that knows only what the repository says. That makes it a first test of the docs.
 

@@ -25,3 +25,8 @@ logs/
 # Secrets: never commit keys or credentials
 .dbkey
 *.dbkey
+
+# Claude Code's instructions and settings stay local to each machine
+CLAUDE.md
+CLAUDE.local.md
+.claude/
