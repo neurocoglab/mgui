@@ -134,12 +134,13 @@ Make each item its own commit, so any one can be reverted.
   - The four hull methods return identical meshes before and after. That check found that three of them were already wrong; see phase 2 in [plan.md](plan.md).
 
 ### 0.5 Document
-- [ ] Root `README.md`: what ModelGUI is, the module map, and how to build and run. It starts small and grows in phase 1.
-- [ ] Start a `CHANGELOG.md`.
-- [ ] Bring `thirdparty.txt` into a `THIRD-PARTY.md` with each library's licence (see 1.2).
-  - Include JUNG's BSD licence text, which the fork's repository lacks.
-  - The convex-hull code (Tim Lambert, UNSW) has no licence on record. Find its terms.
-- [ ] Add a `SECURITY.md` that says how to report a vulnerability privately.
+- [x] Root `README.md`: what ModelGUI is, the module map, where to get the last release, and how to compile. It grows in phase 1.
+- [x] Start a `CHANGELOG.md`. It begins at 1.0.32 and lists what users would notice since, including the advice to change stored database passwords.
+- [x] `THIRD-PARTY.md` replaces `thirdparty.txt`. It lists the code by others in the repository and the libraries, each with its licence.
+  - JUNG's BSD licence is now `jung/license.txt`, the file its headers point to.
+  - The review found more code by others than `thirdparty.txt` credited, and six open licence questions: the hull code (no licence on record), 12 files under Sun's old example licence, a Kodak file most likely adapted from the JDK, Colt's `hep.aida`, JEP Lite (GPL 2 only?) and SGT (no licence found). They are resolved in 1.2.
+- [x] Keep one copy of the GPL text, as `LICENSE` at the top. There were seven.
+- [x] Add a `SECURITY.md` that says how to report a vulnerability privately.
 - [ ] Then make neurocoglab/mgui public. Until then a visitor would find no README or licence at the top, and GitHub's free secret scanning doesn't run on it.
   - Straight afterwards, turn on secret scanning, push protection and private vulnerability reporting, and update [github.md](github.md).
 
@@ -187,7 +188,7 @@ Notes on the table:
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
 
-- [ ] Write `THIRD-PARTY.md`: each library, its version, licence and source. Check that the licences are compatible with GPLv3, especially Camino, SGT, OSP and jeplite.
+- [ ] Complete [THIRD-PARTY.md](../THIRD-PARTY.md): confirm each library's version and source, and resolve its open licence questions. Code whose terms don't allow GPLv3 is replaced or rewritten.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:

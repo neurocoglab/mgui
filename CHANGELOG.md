@@ -1,0 +1,37 @@
+# Changelog
+
+Notable changes to ModelGUI, for the people who use it. The details of every change are in the git history.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). From 2.0.0 on, version numbers follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)). Its first two phases are meant to change no behaviour; the exceptions are listed here.
+
+### Added
+- Wavefront OBJ surfaces can be loaded and saved. The code existed, but the 1.0.32 init files didn't register it.
+- Shape models can also be saved and loaded as `.smodz`.
+- Twelve colour maps: BuGn, BuPu, OrRd, OrRd_trans, Pastel2, PuBu, RdBu, YlGnBu, YlOrBr, YlOrRd, bleg and red_inv_trans2 (2024).
+
+### Changed
+- On macOS, the NIfTI volume dialogs list `.nii` before `.hdr`, and saving no longer offers `.hdr`. Windows and Linux are unchanged.
+
+### Fixed
+- A bug in the surface input dialog (2024).
+
+### Removed
+None of this was used by the application:
+- the applet demos in the convex-hull code, and that code's VRML export
+- `Texture3DTest`, a Java 3D sample program
+- the JUNG graph library's JAI-based visualisation package
+
+### Security
+- **If you stored a database password in ModelGUI 1.0.32 or earlier, change it.** Data-source passwords were encrypted with a key that was published with the program, so anyone with the program could decrypt them. Details: [docs/security.md](docs/security.md).
+- The key files, and two stored passwords, are removed from the repository and its history.
+
+## [1.0.32] - 2022-02-15
+
+The last release before the revision, as published on GitHub. Its notes give the release date as 11/1/2021. It needs Java 8 to 11. It is tagged here as `mgui-core-v1.0.32`. Earlier releases have no changelog.
+
+[Unreleased]: https://github.com/neurocoglab/mgui/compare/mgui-core-v1.0.32...main
+[1.0.32]: https://github.com/neurocoglab/mgui-core/releases/tag/v1.0.32

@@ -1,6 +1,6 @@
 # Revision plan (living document)
 
-Status: 2026-12-03. The phase 0–1 decisions are confirmed. Phase 0 is nearly done: the tags (0.1) and the first docs (0.5) remain. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: 2026-12-04. The phase 0–1 decisions are confirmed. Phase 0 is nearly done: the first public docs (0.5) are in review, and the tags (0.1) wait until the old repositories are archived. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
 The repository is `Documents\java\mgui`, outside OneDrive. Its GitHub copy is [neurocoglab/mgui](https://github.com/neurocoglab/mgui), private until the first docs are in (0.5). Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
@@ -83,3 +83,4 @@ Each phase leaves a working application behind it.
 - 2026-12-03: Made the imported tag `mgui-core-v1.0.32` an annotated tag. Created neurocoglab/mgui on GitHub, private until 0.5, and pushed `main` and the tag.
 - 2026-12-04: Changes now go through branches and pull requests ([CONTRIBUTING.md](../CONTRIBUTING.md)). Secured the GitHub repository: rulesets for `main` and the tags, merge commits only, locked-down Actions, Dependabot alerts ([github.md](github.md)).
   - The project has no budget, so no paid GitHub add-ons. Secret scanning waits for the repository to be public (0.5).
+- 2026-12-04: Wrote the first public docs (0.5): README, CHANGELOG, THIRD-PARTY.md and SECURITY.md, with one LICENSE at the top. The licence review found six open questions, listed in [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions) and resolved in 1.2.

@@ -131,3 +131,22 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it protects.** A force push to `main` can erase history for everyone. A moved tag would make "which code was 1.0.32?" unanswerable. The rulesets make both impossible, even by accident, and even for an admin.
 - **Least privilege for automation.** CI workflows run code, so they get only what they need: a read-only token, and only GitHub's own actions, each pinned to a commit ID.
   - Pinning matters because a tag such as `@v4` can be moved. In March 2025, attackers moved the tags of the widely used `tj-actions/changed-files` action to malicious code. Every workflow that used it by tag printed its secrets into its logs, which are public for public repositories.
+
+### Licences, and code by others
+- **What a licence is.** The permission to copy, change and share code. Code without one is "all rights reserved": nobody may redistribute it, however freely it was once handed around.
+- **ModelGUI's licence is the GPL, version 3 or later.** Anyone may use, change and share ModelGUI, but what they distribute must stay under the GPL, with its source. This is called *copyleft*.
+- **Compatibility.** Code combined with GPL code must allow at least what the GPL allows, and demand nothing more.
+  - Permissive licences fit: BSD, MIT, Apache 2.0, public domain, and the LGPL.
+  - Extra conditions don't: "no military use", "don't disparage the author", "promise not to use it in nuclear facilities". Nor does "GPL version 2 only", because the two versions' conditions differ.
+- **Notices.** Permissive licences ask for one thing: keep the copyright notice and the licence text with the code. That is why `jung/license.txt` and [THIRD-PARTY.md](../THIRD-PARTY.md) exist.
+- **What the review found.** The repository holds more code by others than was credited, and some of it carried ModelGUI's own header. A header records who owns the code, so it must never be replaced. Six open questions go to phase 1.2.
+
+### A changelog for people, a history for developers
+- **What it is.** `CHANGELOG.md` lists, per release, what changed for the people who *use* ModelGUI: Added, Changed, Fixed, Removed, Security. The git history records every change for the people who *work on* it.
+- **Why both.** Someone deciding whether to upgrade wants "what changes for me?", not two hundred commit messages.
+- **How it is kept.** Each pull request that users would notice adds a line under "Unreleased". A release renames that section to its version number.
+- **Version numbers.** From 2.0.0, MAJOR.MINOR.PATCH ([Semantic Versioning](https://semver.org)): the major number rises when something stops working the old way, the minor for new features, the patch for fixes.
+
+### Report security problems privately
+- **What it is.** `SECURITY.md` asks people to report a vulnerability privately, not in a public issue. The maintainer fixes it, and only then is it published, as a security advisory. This is called *coordinated disclosure*.
+- **Why.** A public report tells attackers about the problem before users can install the fix.
