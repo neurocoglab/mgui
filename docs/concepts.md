@@ -64,6 +64,9 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - Which copy a run used depended on how it was started: an IDE run read core's copy through the classpath, and the release read mgui-exec's.
   - Core's node-shapes file was in a format the parser no longer reads. Nobody noticed, because the other copy always won.
 - **What it changed.** The runtime assets live only in mgui-exec now.
+- **The same goes for code.** Use a library's class; don't copy it into your own code.
+  - A copy misses the original's later fixes. ModelGUI's `GridSampleModel` was a copy of the JDK's `BandedSampleModel`; since it was made, the JDK's version gained stricter bounds checks and a fix to the size of the buffers it creates.
+  - A copy also needs a licence that allows copying. Using the JDK is allowed; copying its source isn't. So `GridSampleModel` is gone, and the JDK's class is used.
 
 ### Dead code: find it by reachability, confirm it with the compiler
 - **What it is.** Code is dead when nothing the program runs can reach it.
@@ -81,6 +84,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **The catch, and a bonus.** A characterisation test freezes the bugs as well.
   - A check against an independent implementation (SciPy's Qhull) showed that three of the four methods were already wrong.
   - Phase 2 turns checks like this into permanent tests with known right answers.
+- **When old and new can run side by side.** Give both the same inputs and compare every output: an *equivalence test*.
+  - Replacing `GridSampleModel` with the JDK's `BandedSampleModel` was checked this way. A short program ran both on random data, through every read and write method, for every data type, and compared the images `WindowedColourModel` makes with each.
+  - About 380,000 comparisons found identical images. The only differences were in calls ModelGUI never makes: an empty region starting exactly at the edge, where the JDK's class throws an exception.
+- **Test the test.** A test that finds no differences proves nothing unless it *could* find one.
+  - So plant a known fault and check that the test catches it. This is the idea behind *mutation testing*, which tools can automate.
+  - Here, masking a single pixel in the old version showed up as 26 differences.
 
 ### Libraries come from a package repository, not from the history
 - **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
@@ -124,6 +133,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **With one maintainer.** The review is you checking the work, much of it Claude's, before it lands. From phase 1.5, CI also builds and tests every pull request on three operating systems before you merge.
 - **How it is merged here.** With a merge commit, so the branch's single-purpose commits arrive unchanged. The reasons are in [github.md](github.md#merging).
 - **The steps** are in [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+### Stacked pull requests
+- **What it is.** A pull request whose branch starts from another open pull request's branch, not from `main`. Its base is that branch, so it shows only its own commits.
+- **Why.** Work can go on while the first one waits for review, and the second can build on what the first adds.
+- **The order matters.** Merge the first one first. GitHub then deletes its branch and moves the second one's base to `main`. Because merges here keep the commits' IDs, the second still shows only its own commits.
+- **Here.** The pull request that removed `GridSampleModel` and Colt updates THIRD-PARTY.md, which the 0.5 pull request adds, so it is stacked on that one.
 
 ### Let the server enforce the rules
 - **What it is.** GitHub *rulesets* apply rules to branches and tags on the server, whoever pushes. A rule that lives only in a document relies on everyone remembering it, every time.
