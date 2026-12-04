@@ -47,6 +47,7 @@ For a private repository, the Team plan can buy the first two as add-ons. Prices
 - GitHub Code Security (code scanning): $30 a month per active committer.
 - An active committer is anyone whose commits were pushed in the last 90 days. Today that is only the maintainer.
 - Buying either also needs the organisation's metered billing switched on. It is locked at present, which is why GitHub refused to turn on secret scanning.
+- **Decided 2026-12-04: nothing is bought.** The project has no budget, so these features wait for the repository to go public, and CI stays within the free allowance.
 
 ## Actions minutes
 - In a private repository, workflows use the Team plan's included compute: $18 worth a month, about 3,000 minutes on Linux.

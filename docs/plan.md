@@ -82,3 +82,4 @@ Each phase leaves a working application behind it.
 - 2026-12-03: Decided to keep mgui-exec as the application module instead of absorbing it into core. Its slimming is part of 1.3.
 - 2026-12-03: Made the imported tag `mgui-core-v1.0.32` an annotated tag. Created neurocoglab/mgui on GitHub, private until 0.5, and pushed `main` and the tag.
 - 2026-12-04: Changes now go through branches and pull requests ([CONTRIBUTING.md](../CONTRIBUTING.md)). Secured the GitHub repository: rulesets for `main` and the tags, merge commits only, locked-down Actions, Dependabot alerts ([github.md](github.md)).
+  - The project has no budget, so no paid GitHub add-ons. Secret scanning waits for the repository to be public (0.5).
