@@ -20,11 +20,11 @@ mgui-neuro builds on mgui-core, and mgui-exec puts the two together into the app
 
 The last release is **1.0.32** (2021): [download it from GitHub](https://github.com/neurocoglab/mgui-core/releases/tag/v1.0.32). It needs Java 8 to 11; newer versions of Java can't run it. Its README explains how to start it.
 
-Phase 1 makes ModelGUI build and run on a current Java (21), on Windows, macOS and Linux.
+Phase 1 makes ModelGUI build and run on OpenJDK 21, on Windows, macOS and Linux.
 
 ## Building from source
 
-There is no build tool yet; the Maven build arrives in phase 1.3. Until then, the sources compile with standard `javac`, from JDK 17 on:
+There is no build tool yet; the Maven build arrives in phase 1.3. Until then, the sources compile with `javac` from an OpenJDK build, version 17 or later, such as [Eclipse Temurin](https://adoptium.net):
 
 1. Take the jars from the 1.0.32 release's `lib/` folder, including its `java3d/` and `jogl/` subfolders. Leave out `jung-fork-2.3.2.jar`: the `jung/` module replaces it.
 2. List every `.java` file in the repository except those in `test/` folders, in `sources.txt`.

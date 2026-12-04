@@ -16,7 +16,7 @@ Each phase leaves a working application behind it.
    - Absorb mgui-minc into mgui-neuro's MINC package.
    - Review `mgui-security` ([security.md](security.md)).
 1. **Build and run.**
-   - Create a Maven or Gradle multi-module build with a current LTS Java.
+   - Create a Maven or Gradle multi-module build with a current LTS OpenJDK.
    - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
@@ -87,3 +87,5 @@ Each phase leaves a working application behind it.
 - 2026-12-04: Resolved two of the licence questions by removing code. `WindowedColourModel` uses the JDK's `BandedSampleModel` instead of a copy of it, and the five JUNG classes that needed Colt are gone, so Colt is no longer needed.
   - A comparison test ran the copy and the JDK's class side by side: about 380,000 checks over every data type, and the images `WindowedColourModel` makes. The images were identical. The only differences were in calls ModelGUI never makes.
 - 2026-12-04: Decided to drop the `.vol` volume format of Sun's VolRend demo, and removed its code. None of it was reachable: the reader was reached only through an unused class, and the volume panel never created the dialog that offered `.vol` for saving. Two files under Sun's example licence remain; they go with Java 3D.
+- 2026-12-04: The target JDK is OpenJDK (e.g. Eclipse Temurin), not Oracle's builds. Recorded in D4, the README and THIRD-PARTY.md.
+  - The trial compiles and the `GridSampleModel` test ran on Oracle JDK 17.0.12. Its code is OpenJDK's: the classes the test relied on are identical to OpenJDK 17.0.12's, except for their licence headers.
