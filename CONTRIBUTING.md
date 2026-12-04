@@ -14,6 +14,8 @@ ModelGUI is being revived and reorganised in phases. The plan is in [docs/plan.m
 2. **Commit in small steps.** Each commit has one purpose, so it can be reverted on its own.
    - The subject line says what the commit does, in the imperative and in under 72 characters: "Remove the applet demos". The body says why.
    - Moves and renames (`git mv`) get a commit of their own, with no edits, so that `git log --follow` can trace the files.
+   - If the change is something users would notice, add a line under "Unreleased" in [CHANGELOG.md](CHANGELOG.md).
+   - Code by others needs its licence checked first, and an entry in [THIRD-PARTY.md](THIRD-PARTY.md). Keep its copyright notice as it is.
 3. **Open a pull request** against `main`:
    ```
    git push -u origin <type>/<topic>
