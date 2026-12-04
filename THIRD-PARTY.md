@@ -16,7 +16,6 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | `LocalToWindow`, `ScreenSizeCalculator` | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
 | `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/trunk/src/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
 | Part of `PostRenderingCanvas3D` | `mgui-core/trunk/src/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
-| `GridSampleModel`, a copy of the JDK's `BandedSampleModel` | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Oracle (Sun), and Eastman Kodak Company, 1997 | **Open:** not ours to copy (3) |
 | `StrokeSample`, from JCommon | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
 
 ## Libraries
@@ -31,12 +30,10 @@ The versions are those of the 1.0.32 release. None of these jars is in the repos
 | Jama | 1.0.2 | Public domain (NIST) | Yes |
 | Camino (`camino.jar`) | not recorded | Artistic License 2.0, University College London. Intended for research use, not clinical use. | Yes |
 | collections-generic | 4.01 | Apache 2.0 | Yes |
-| Colt (`cern.*`) | not recorded | Permissive (CERN) | Yes |
-| Colt (`hep.aida.*`, in the same jar) | not recorded | LGPL, with an exception excluding military use | **Open** (4); Colt can go |
 | Foxtrot | 4.0 | BSD | Yes |
 | Open Source Physics (`osp.jar`) | not recorded | GPL 2 or later | Yes |
-| JEP Lite (`jeplite.jar`) | not recorded | GPL 2 | **Open** (5) |
-| Scientific Graphics Toolkit, NOAA PMEL (`sgt_v30.jar`) | 3.0 | not found | **Open** (6) |
+| JEP Lite (`jeplite.jar`) | not recorded | GPL 2 | **Open** (3) |
+| Scientific Graphics Toolkit, NOAA PMEL (`sgt_v30.jar`) | 3.0 | not found | **Open** (4) |
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.2, 3.2 | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML | 3.10.1 | Apache 2.0 | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
@@ -45,7 +42,7 @@ The versions are those of the 1.0.32 release. None of these jars is in the repos
 | HDF Java (`jhdf*.jar`), for MINC volumes | 2.10.1 | BSD-style, The HDF Group (text not yet checked) | Yes. Phase 1.2 replaces it with jHDF. |
 | Java Advanced Imaging (`jai_core`, `jai_codec`) | 1.1.3 | Sun's Java Distribution Licence; not open source | No: phase 1.2 replaces its one use with Java 2D |
 
-Not listed, because phase 1 drops them: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04 (see [Resolved licence questions](#resolved-licence-questions)), and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
 **For releases (phase 1.6):** the release zip must include each library's licence, and the `NOTICE` files of the Apache-licensed libraries.
 
@@ -59,11 +56,14 @@ Not listed, because phase 1 drops them: the database drivers (MySQL, PostgreSQL)
    - It still applies. Sun's copyrights passed to Oracle in 2010, which doesn't end a licence. Sun re-released the Java 3D examples under BSD in 2007 ([java3d-examples](https://github.com/philjord/java3d-examples)), but VolRend isn't among them.
    - `LocalToWindow` and `ScreenSizeCalculator` are Java 3D window helpers, used by one selection tool. They go with Java 3D.
    - The other 10 files read the `.vol` volume format of Sun's VolRend demo, through `VolumeFileInterface`; three of them also use Java 3D. Whether to keep the `.vol` format is decided with the move.
-3. **`GridSampleModel`.** It is the JDK's own `java.awt.image.BandedSampleModel`, copied from an older Java: 367 of its 413 lines of code are identical, and the JDK file carries the same Kodak notice. The Classpath exception of OpenJDK's licence covers linking to the JDK, not copying its source.
-   - The copy adds a pixel mask, but no code ever sets it, so it behaves exactly like `BandedSampleModel`.
-   - Its one use, in `WindowedColourModel`, can create a `BandedSampleModel` instead, and the file can be deleted.
-4. **Colt's `hep.aida` packages.** ModelGUI doesn't use them, but they ship in the same jar, and excluding military use is a restriction the GPL doesn't allow. ModelGUI can drop Colt altogether:
-   - ModelGUI's own code doesn't use it. Its one import is referenced only in a comment, in data-source code that 1.2a removes.
-   - Only five JUNG classes use it: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI uses none of them, and nothing else uses them either. Deleting them removes the need for Colt.
-5. **JEP Lite.** SourceForge lists it under GPL version 2, without "or later". Code under GPL 2 only can't be combined with GPLv3 code. Check its source headers; if it is GPL 2 only, replace it (4 files in core use it).
-6. **The Scientific Graphics Toolkit (SGT).** No licence was found; its NOAA pages are gone. Find its terms, or replace it (10 files in core).
+3. **JEP Lite.** SourceForge lists it under GPL version 2, without "or later". Code under GPL 2 only can't be combined with GPLv3 code. Check its source headers; if it is GPL 2 only, replace it (4 files in core use it).
+4. **The Scientific Graphics Toolkit (SGT).** No licence was found; its NOAA pages are gone. Find its terms, or replace it (10 files in core).
+
+## Resolved licence questions
+
+- **`GridSampleModel`** (2026-12-04). It was the JDK's own `java.awt.image.BandedSampleModel`, copied from an older Java: 367 of its 413 lines of code were identical, and the JDK file carries the same Kodak notice. The Classpath exception of OpenJDK's licence covers linking to the JDK, not copying its source.
+  - The copy added a pixel mask, but no code ever set it.
+  - `WindowedColourModel`, its one user, now creates the JDK's `BandedSampleModel`, and the copy is deleted. A comparison of the two found identical images.
+- **Colt** (2026-12-04). Its jar also holds the `hep.aida` packages, whose licence (the LGPL) adds an exception excluding military use: a restriction the GPL doesn't allow.
+  - Only five JUNG classes used Colt: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. Nothing used them, so they are deleted.
+  - ModelGUI's own code had one Colt import, referenced only in a comment. It is removed too, and everything compiles without Colt.

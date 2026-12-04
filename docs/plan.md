@@ -84,3 +84,5 @@ Each phase leaves a working application behind it.
 - 2026-12-04: Changes now go through branches and pull requests ([CONTRIBUTING.md](../CONTRIBUTING.md)). Secured the GitHub repository: rulesets for `main` and the tags, merge commits only, locked-down Actions, Dependabot alerts ([github.md](github.md)).
   - The project has no budget, so no paid GitHub add-ons. Secret scanning waits for the repository to be public (0.5).
 - 2026-12-04: Wrote the first public docs (0.5): README, CHANGELOG, THIRD-PARTY.md and SECURITY.md, with one LICENSE at the top. The licence review found six open questions, listed in [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions) and resolved in 1.2.
+- 2026-12-04: Resolved two of the licence questions by removing code. `WindowedColourModel` uses the JDK's `BandedSampleModel` instead of a copy of it, and the five JUNG classes that needed Colt are gone, so Colt is no longer needed.
+  - A comparison test ran the copy and the JDK's class side by side: about 380,000 checks over every data type, and the images `WindowedColourModel` makes. The images were identical. The only differences were in calls ModelGUI never makes.

@@ -172,13 +172,13 @@ Notes on the table:
 | `jogl/` (2.4.0-rc, about 130 jars) | only through Java3D | Comes in through Java3D. Delete the folder. |
 | Jama (inside `camino.jar`, plus `Jama-1.0.2_2.jar`) | core 20 files | Central (`gov.nist.math:jama`) |
 | `camino.jar` | neuro (Camino integration) only | Not on Central? Vendor it, as a neuro-only dependency. |
-| `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, colt and Java3D, because core uses `visualization3d`. Replacing JUNG with a maintained graph library comes later. |
+| `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, and Java3D because core uses `visualization3d`. The five classes that needed Colt are gone (2026-12-04). Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
 | `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central? Vendor it. |
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central? Vendor it. |
 | `jeplite.jar` | core 4 | Not on Central? Vendor it. |
-| `colt`, `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
+| `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Replace that call with Java2D** and drop JAI, which isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
@@ -186,9 +186,11 @@ Notes on the table:
 | `mgui-security.jar` | core 7 | **Removed** together with the data sources (1.2a). It is not vendored, because it contains public keys. |
 | `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Dropped** with the data sources (1.2a) |
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
+| `colt` | nothing, since 2026-12-04 | Drop. Its only users were five JUNG classes that nothing used; they are gone, because part of Colt's jar has a licence the GPL doesn't allow. |
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
 
 - [ ] Complete [THIRD-PARTY.md](../THIRD-PARTY.md): confirm each library's version and source, and resolve its open licence questions. Code whose terms don't allow GPLv3 is replaced or rewritten.
+  - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain; the one about Sun's example licence waits for the move away from Java 3D.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:
