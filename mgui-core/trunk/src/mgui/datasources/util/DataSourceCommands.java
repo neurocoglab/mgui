@@ -26,7 +26,6 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
-import cern.colt.Arrays;
 
 import mgui.command.CommandInstance;
 import mgui.datasources.security.SecureDataSourceFunctions;
