@@ -24,6 +24,7 @@ None of this was used by the application:
 - the applet demos in the convex-hull code, and that code's VRML export
 - `Texture3DTest`, a Java 3D sample program
 - the JUNG graph library's JAI-based visualisation package
+- five JUNG classes that needed the Colt library: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI no longer needs Colt.
 
 ### Security
 - **If you stored a database password in ModelGUI 1.0.32 or earlier, change it.** Data-source passwords were encrypted with a key that was published with the program, so anyone with the program could decrypt them. Details: [docs/security.md](docs/security.md).
