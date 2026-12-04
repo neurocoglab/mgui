@@ -1,0 +1,43 @@
+# Contributing to ModelGUI
+
+ModelGUI is being revived and reorganised in phases. The plan is in [docs/plan.md](docs/plan.md).
+
+## How a change gets in
+1. **Start a branch** from an up-to-date `main`:
+   ```
+   git switch main
+   git pull
+   git switch -c <type>/<topic>
+   ```
+   - Types: `docs/`, `build/`, `fix/`, `refactor/`, `test/`, and `setup/` for the repository and its tooling.
+   - One topic per branch.
+2. **Commit in small steps.** Each commit has one purpose, so it can be reverted on its own.
+   - The subject line says what the commit does, in the imperative and in under 72 characters: "Remove the applet demos". The body says why.
+   - Moves and renames (`git mv`) get a commit of their own, with no edits, so that `git log --follow` can trace the files.
+3. **Open a pull request** against `main`:
+   ```
+   git push -u origin <type>/<topic>
+   gh pr create
+   ```
+   - The description says what changes, why, and how it was checked.
+   - In phases 0–1 nothing may change behaviour, so also say how that was verified.
+4. **The maintainer reviews and merges.**
+   - A merge commit joins the branch to `main`. The branch's commits keep their IDs, and `git log --first-parent main` lists one entry per pull request.
+   - GitHub then deletes the branch. Locally:
+     ```
+     git switch main
+     git pull
+     git branch -d <type>/<topic>
+     ```
+
+## What GitHub enforces
+- `main` changes only through pull requests: no direct pushes, no force pushes, no deletion.
+- Every review conversation must be resolved before merging.
+- Tags can't be moved or deleted.
+- From phase 1.5, the CI checks must pass before merging.
+
+The settings, and the reasons for them, are in [docs/github.md](docs/github.md).
+
+## Never commit secrets
+Keys, passwords, tokens, or files that hold them. See [docs/security.md](docs/security.md).
+If one gets into a commit, deleting it again isn't enough: tell the maintainer, because the secret has to be changed.

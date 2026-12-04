@@ -117,3 +117,16 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - An *annotated* tag is an object of its own. It records who made it, when, and a message, so it documents itself. `git describe` and most release tools only consider annotated tags by default, so releases get annotated ones.
 - **What it changed.** The tag imported from mgui-core was lightweight. It is now annotated, and its message records where it came from: the old repository, the old commit ID and the GitHub release.
 - **Tag names are a namespace.** The imported tag is called `mgui-core-v1.0.32`, because it marks a commit in core's own history, from before the modules were joined. Plain `v…` names stay free for releases of the whole repository, starting with 2.0.0-alpha.1 (1.6).
+
+### Branches and pull requests
+- **What it is.** Every change is made on a short-lived branch and reaches `main` through a *pull request*: a request to merge the branch. It shows the diff, says what changes and why, and collects review comments.
+- **Why.** `main` only receives changes someone has looked at. Mistakes are caught on the branch, where they cost nothing. The discussion stays next to the commits it led to.
+- **With one maintainer.** The review is you checking the work, much of it Claude's, before it lands. From phase 1.5, CI also builds and tests every pull request on three operating systems before you merge.
+- **How it is merged here.** With a merge commit, so the branch's single-purpose commits arrive unchanged. The reasons are in [github.md](github.md#merging).
+- **The steps** are in [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+### Let the server enforce the rules
+- **What it is.** GitHub *rulesets* apply rules to branches and tags on the server, whoever pushes. A rule that lives only in a document relies on everyone remembering it, every time.
+- **What it protects.** A force push to `main` can erase history for everyone. A moved tag would make "which code was 1.0.32?" unanswerable. The rulesets make both impossible, even by accident, and even for an admin.
+- **Least privilege for automation.** CI workflows run code, so they get only what they need: a read-only token, and only GitHub's own actions, each pinned to a commit ID.
+  - Pinning matters because a tag such as `@v4` can be moved. In March 2025, attackers moved the tags of the widely used `tj-actions/changed-files` action to malicious code. Every workflow that used it by tag printed its secrets into its logs, which are public for public repositories.

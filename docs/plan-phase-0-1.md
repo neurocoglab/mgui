@@ -139,7 +139,9 @@ Make each item its own commit, so any one can be reverted.
 - [ ] Bring `thirdparty.txt` into a `THIRD-PARTY.md` with each library's licence (see 1.2).
   - Include JUNG's BSD licence text, which the fork's repository lacks.
   - The convex-hull code (Tim Lambert, UNSW) has no licence on record. Find its terms.
+- [ ] Add a `SECURITY.md` that says how to report a vulnerability privately.
 - [ ] Then make neurocoglab/mgui public. Until then a visitor would find no README or licence at the top, and GitHub's free secret scanning doesn't run on it.
+  - Straight afterwards, turn on secret scanning, push protection and private vulnerability reporting, and update [github.md](github.md).
 
 ---
 
@@ -226,6 +228,7 @@ mgui/                      ← repository root (the base folder)
 - [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.
   - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has.
   - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk.
+- [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md)).
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
 
@@ -250,6 +253,10 @@ mgui/                      ← repository root (the base folder)
 - [ ] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with JDK 21 and 25.
   - CI machines have no screen, so CI compiles and runs the non-GUI tests only.
   - A Linux startup smoke test under a virtual display (`xvfb`) can come later.
+  - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
+  - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)).
+- [ ] Run a secret scan (gitleaks) on every pull request, until GitHub's own scanning is on (0.5).
+- [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass.
 - [ ] Add a build-status badge to the README.
 
 ### 1.6 Packaging (minimal)

@@ -55,6 +55,7 @@ Each phase leaves a working application behind it.
   - Camino integration
   - videos
   - the geology panel (already gone)
+- [ ] **Require two-factor authentication in neurocoglab?** It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
@@ -80,3 +81,5 @@ Each phase leaves a working application behind it.
 - 2026-12-03: Removed the second stored password (`mysql.driver`) from the whole history. 25 commits got new IDs; their files and dates are otherwise unchanged.
 - 2026-12-03: Decided to keep mgui-exec as the application module instead of absorbing it into core. Its slimming is part of 1.3.
 - 2026-12-03: Made the imported tag `mgui-core-v1.0.32` an annotated tag. Created neurocoglab/mgui on GitHub, private until 0.5, and pushed `main` and the tag.
+- 2026-12-04: Changes now go through branches and pull requests ([CONTRIBUTING.md](../CONTRIBUTING.md)). Secured the GitHub repository: rulesets for `main` and the tags, merge commits only, locked-down Actions, Dependabot alerts ([github.md](github.md)).
+  - The project has no budget, so no paid GitHub add-ons. Secret scanning waits for the repository to be public (0.5).
