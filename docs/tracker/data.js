@@ -96,7 +96,7 @@ window.TRACKER_DATA = {
     { id: "0.5-1", phase: 0, section: "0.5", title: "README, CHANGELOG, THIRD-PARTY.md, SECURITY.md and one LICENSE", status: "done", doneOn: "2026-12-04", pr: 3, ref: "plan-phase-0-1.md#05-document" },
     { id: "0.5-2", phase: 0, section: "0.5", title: "Record OpenJDK, not Oracle's JDK, as the target (D4)", status: "progress", pr: 6, effort: 0.25, left: 0.1,
       notes: "Written; waiting for your review.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
-    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "progress", effort: 1, left: 0.25,
+    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "progress", pr: 21, effort: 1, left: 0.25,
       notes: "Written; waiting for your review.", ref: "plan.md#timetable" },
     { id: "0.5-3", phase: 0, section: "0.5", type: "ask", title: "Make neurocoglab/mgui public", status: "done", doneOn: "2026-12-08", needs: ["0.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#05-document" },
     { id: "0.5-4", phase: 0, section: "0.5", type: "ask", title: "Turn on secret scanning, push protection and private vulnerability reporting", status: "done", doneOn: "2026-12-08", pr: 7, needs: ["0.5-3"], effort: 0.25,
@@ -194,7 +194,8 @@ window.TRACKER_DATA = {
     // ---------- Phase 4: separate model and view ----------
     { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10, ref: "plan.md#direction-draft-phases" },
     { id: "4-2", phase: 4, section: "4", title: "Simplify the event and update model", status: "open", needs: ["3-2"], effort: 8, ref: "plan.md#direction-draft-phases" },
-    { id: "4-3", phase: 4, section: "4", title: "Fix the open rendering bugs", status: "open", needs: ["4-1", "4-2"], effort: 5, ref: "plan.md#direction-draft-phases" },
+    { id: "4-3", phase: 4, section: "4", title: "Fix the open rendering bugs", status: "open", needs: ["4-1", "4-2"], effort: 5,
+      notes: "Most of the issues moved from the old repositories (#8 to #20) are rendering bugs.", ref: "plan.md#direction-draft-phases" },
 
     // ---------- Phase 5: new 3D backend ----------
     { id: "5-1", phase: 5, section: "5", title: "Prototype the finalists", status: "open", needs: ["4-1"], effort: 8, ref: "3d-options.md" },
