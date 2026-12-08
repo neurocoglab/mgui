@@ -8,6 +8,10 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** mgui-core, mgui-neuro and mgui-exec now live in one git repository, each in its own folder.
 - **Why.** A change to core that breaks neuro can be fixed in the *same commit*. With separate repositories you'd make one change in each and hope someone pairs them up correctly.
 - **What else it gives.** One build, one CI run and one issue tracker. The modules still stay separate as code: phase 1 gives each its own Maven module with declared dependencies, so core still can't import neuro.
+- **Programs built on core, too.** That is why VolumeViewer, a viewer written on mgui-core, is proposed as a module here (2026-12-08).
+  - Built elsewhere, it would break unnoticed whenever phases 3 and 4 change core's API.
+  - Built here, every change to core has to keep it compiling, and CI checks that.
+  - Once core's API settles, it can move out again and use published versions of core.
 
 ### History is documentation
 - **What it is.** `git log` and `git blame` answer "why is this line like this?" long after everyone has forgotten. So the import *kept* every commit.
@@ -97,6 +101,20 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
 - **Why not commit the jars.** A committed jar stays in every clone forever, even after it is deleted. It also hides which version you have and where it came from.
 - **What it changed.** The JUNG fork's repository held four jars. They were left out of its history when it was imported.
+
+### Maven, not Gradle
+- **What a build tool does.** It compiles the modules in order, downloads their libraries from Maven Central, runs the tests and packages the result. Maven and Gradle both do all of this. They share the folder layout (`src/main/java`) and the libraries, and both have a wrapper script, so nothing needs installing.
+- **How they differ.**
+  - Maven's `pom.xml` *declares* what the project is, and a fixed sequence of steps builds it.
+  - Gradle's build file is a *program* that says how to build. It is more flexible, and faster on big projects, through incremental builds and a build cache.
+  - Maven 3 has been current since 2010, and old builds keep working. Each major Gradle version removes deprecated features, so a Gradle build needs regular upkeep.
+- **Why Maven here** (D3, reconfirmed on 2026-12-08 with the [features under consideration](plan.md#features-under-consideration) in mind).
+  - ModelGUI went untouched from 2022 to 2026. Its build has to survive gaps like that.
+  - It needs no custom build logic. Command-line utilities, web access, pipelines, plugins and VolumeViewer add modules and libraries, which is what Maven does best.
+  - How plugins are found is a run-time question (`ServiceLoader`, phase 3). It works the same with either tool.
+  - Plugin authors can use either tool, because both read the libraries ModelGUI would publish to Maven Central.
+  - The repository allows only GitHub-owned Actions. Maven needs only `actions/setup-java`. Gradle's recommended setup uses Gradle's own actions, one of them to check the committed `gradle-wrapper.jar`.
+- **When to reconsider.** At phase 6, if installers for several applications on three platforms turn out clumsy in Maven: Gradle's `jpackage` plugins are more polished. Switching then means rewriting the build files only.
 
 ### Libraries at the bottom, one application module on top
 - **What it is.** The modules of a multi-module build form layers.

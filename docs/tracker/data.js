@@ -188,10 +188,10 @@ window.TRACKER_DATA = {
     { id: "2-7", phase: 2, section: "2", title: "Smoke test that the app starts, in CI under a virtual display", status: "open", needs: ["2-1", "1.5-1"], effort: 1, ref: "plan.md#direction-draft-phases" },
 
     // ---------- Phase 3: decouple ----------
-    { id: "3-1", phase: 3, section: "3", title: "Move logging to a standard API", status: "open", needs: ["2-7"], effort: 2, ref: "plan.md#direction-draft-phases" },
-    { id: "3-2", phase: 3, section: "3", title: "Replace the static globals with an explicit context", status: "open", needs: ["2-5", "2-6", "2-7"], effort: 8,
+    { id: "3-1", phase: 3, section: "3", title: "Move logging to a standard API", status: "open", needs: ["2-7", "dec-volumeviewer"], effort: 2, ref: "plan.md#direction-draft-phases" },
+    { id: "3-2", phase: 3, section: "3", title: "Replace the static globals with an explicit context", status: "open", needs: ["2-5", "2-6", "2-7", "dec-volumeviewer"], effort: 8,
       notes: "The biggest step of phase 3: most classes reach for the globals.", ref: "plan.md#direction-draft-phases" },
-    { id: "3-3", phase: 3, section: "3", title: "Each module registers its own file types and panels (`ServiceLoader`)", status: "open", needs: ["3-2", "1.3-7"], effort: 4,
+    { id: "3-3", phase: 3, section: "3", title: "Each module registers its own file types and panels (`ServiceLoader`)", status: "open", needs: ["3-2", "1.3-7", "dec-features"], effort: 4,
       notes: "The init file then no longer names neuro's classes.", ref: "plan.md#direction-draft-phases" },
     { id: "3-4", phase: 3, section: "3", title: "Split the file readers and writers from their dialogs", status: "open", needs: ["2-6"], effort: 5, ref: "plan.md#direction-draft-phases" },
 
@@ -203,6 +203,10 @@ window.TRACKER_DATA = {
 
     // ---------- Phase 5: new 3D backend ----------
     { id: "5-1", phase: 5, section: "5", title: "Prototype the finalists", status: "open", needs: ["4-1"], effort: 8, ref: "3d-options.md" },
+    { id: "dec-volumeviewer", phase: 2, section: "dec", type: "decision", title: "Bring VolumeViewer into this repository as a module, before phase 3?", status: "open", effort: 0.1,
+      notes: "Proposed: yes, so that refactoring core keeps it compiling. Open: where its code lives now.", ref: "plan.md#features-under-consideration" },
+    { id: "dec-features", phase: 3, section: "dec", type: "decision", title: "Which considered features go ahead, in which phase, and which as plugins?", status: "open", effort: 0.25,
+      notes: "Command-line utilities; web functionality (fetch and push data, atlases, assets); pipeline and project support; plugins for custom configurations. Needed before 3-3 designs how modules register their parts.", ref: "plan.md#features-under-consideration" },
     { id: "dec-3d", phase: 5, section: "dec", type: "decision", title: "Choose the 3D library", status: "open", needs: ["5-1"], effort: 0.5, ref: "3d-options.md" },
     { id: "5-3", phase: 5, section: "5", title: "Migrate to the new backend, one window type at a time", status: "open", needs: ["dec-3d"], effort: 20,
       notes: "Also settles licence question 2: the last two files under Sun's example licence go with Java 3D.", ref: "plan.md#direction-draft-phases" },
@@ -212,6 +216,6 @@ window.TRACKER_DATA = {
       notes: "POI 3.10.1, JUNG, Jama, SGT and the rest. Each is a one-line change in the POM, plus its fixes.", ref: "plan.md#direction-draft-phases" },
     { id: "6-2", phase: 6, section: "6", title: "Refresh the UI with FlatLaf", status: "open", effort: 4, ref: "plan.md#direction-draft-phases" },
     { id: "6-3", phase: 6, section: "6", title: "Native installers with a bundled OpenJDK runtime (`jpackage`)", status: "open", needs: ["1.6-1"], effort: 3, ref: "plan-phase-0-1.md#16-packaging-minimal" },
-    { id: "6-4", phase: 6, section: "6", title: "New features", status: "open", effort: null, notes: "Open-ended, so not scheduled.", ref: "plan.md#direction-draft-phases" },
+    { id: "6-4", phase: 6, section: "6", title: "New features", status: "open", effort: null, notes: "Open-ended, so not scheduled. The candidates are in plan.md.", ref: "plan.md#features-under-consideration" },
   ],
 };

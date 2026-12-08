@@ -18,7 +18,7 @@ Each phase leaves a working application behind it.
    - Absorb mgui-minc into mgui-neuro's MINC package.
    - Review `mgui-security` ([security.md](security.md)).
 1. **Build and run.**
-   - Create a Maven or Gradle multi-module build with a current LTS OpenJDK.
+   - Create a Maven multi-module build with a current LTS OpenJDK (D3; why Maven: [concepts.md](concepts.md#maven-not-gradle)).
    - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
@@ -44,7 +44,22 @@ Each phase leaves a working application behind it.
    - Prototype the finalists (see [3d-options.md](3d-options.md)), decide, then migrate one window type at a time.
 6. **Modernize and develop.**
    - Replace the ageing dependencies and refresh the UI (FlatLaf).
-   - Then build new features.
+   - Then build new features: see [Features under consideration](#features-under-consideration).
+
+## Features under consideration
+Noted on 2026-12-08; none is scheduled yet. Several could be plugins, so that users can put together their own configuration.
+- **Command-line utilities**, for work without the GUI.
+- **Web functionality:** fetch and push data, atlases and other assets.
+- **Pipeline and project support.** Core's `mgui.pipelines` is a starting point.
+- **Plugins** for custom configurations. They build on phase 3, where each module registers its own parts through `ServiceLoader`.
+- **VolumeViewer:** a simplified neuroimage viewer, already written on mgui-core, with mgui as its framework.
+  - Proposed: bring it into this repository as a module before phase 3. Then every change to core has to keep it compiling, as [D1](plan-phase-0-1.md#decisions-to-confirm-before-starting) does for neuro ([concepts.md](concepts.md#one-repository-for-several-modules-a-monorepo)).
+  - Open: where its code lives now.
+
+What they mean for the plan:
+- **The build:** they add modules and libraries, but no custom build logic, so Maven still fits (D3, reconfirmed: see [concepts.md](concepts.md#maven-not-gradle)). Reconsider at phase 6 if installers for several applications turn out clumsy.
+- **Phases 3 and 4** make core usable as a framework, by VolumeViewer and by plugins. Their designs should allow for both.
+- **Web functionality** will handle logins and tokens, so it follows the principles in [security.md](security.md#principles-for-modelguis-security).
 
 ## Timetable
 Suggested 2026-12-08. The action items, their status, dependencies and estimates are in the [tracker](tracker/index.html). It is online at https://neurocoglab.github.io/mgui/tracker/, or open `docs/tracker/index.html` from a clone in a browser. It projects the dates below from the estimates, and shows when the projection drifts from the targets.
@@ -87,6 +102,8 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - videos
   - the geology panel (already gone)
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
+- [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
+- [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Open: where its code lives now.
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
@@ -127,3 +144,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-08: Marked the security review's problems moot (the maintainer): `mgui-security` was experimental and never protected real credentials, so the published passwords need no change. Its principles are the basis for ModelGUI's security from here on ([security.md](security.md#the-problems-are-moot-2026-12-08)).
 - 2026-12-08: Installed Eclipse Temurin 21.0.13.1 with winget (1.1). It is now the default JDK, and the sources compile with it, 0 errors. Oracle JDK 17 stays installed for now, but is off the `PATH`.
 - 2026-12-08: Postponed the decision on requiring two-factor authentication in neurocoglab (the maintainer). The tracker shows it as blocked, outside the timetable.
+- 2026-12-08: Recorded the [features under consideration](#features-under-consideration), VolumeViewer among them, with two open decisions. Maven stays the build tool (D3), reconfirmed with them in mind ([concepts.md](concepts.md#maven-not-gradle)).
