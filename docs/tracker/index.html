@@ -463,9 +463,9 @@ tr.detail > td { padding: 0 8px 14px 34px; background: var(--hover); border-top:
       m.lastTask = last ? last.id : (ts[ts.length - 1] && ts[ts.length - 1].id);
       m.late = 0;
       if (m.te != null && m.target) {
-        const end = addMonths(monthOf(m.target), 1);
-        const over = (dateAt(m.te) - end) / WEEK_MS;
-        m.late = over > 0 ? Math.ceil(over) : 0;
+        // judged by the projected week, as shown: at 1–2 days a week, the day within it means nothing
+        const end = addMonths(monthOf(m.target), 1), mon = parseISO(addDays(START_MON, 7 * weekIdx(m.te, true)));
+        m.late = mon >= end ? Math.floor((mon - end) / WEEK_MS) + 1 : 0;
       }
     });
   }
