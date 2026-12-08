@@ -215,7 +215,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **The idea.** A published address ends up in places you can't edit: papers, emails, bookmarks, old READMEs. When content moves, the old address should still lead to it. Tim Berners-Lee's note "Cool URIs don't change" (1998) made the case.
 - **How.** Keep the name and change only what serves it. A domain you own can point anywhere, so `resources.modelgui.org` can move to a new host and forward its old paths, and nothing that links to it needs to change.
 - **The risk it avoids.** A dead link is the mild failure. The worse one is a domain that lapses: whoever registers it next controls every old link, and every program that still fetches from it.
-- **Here.** `resources.modelgui.org` still points at a host that is gone. The maintainer, who owns `modelgui.org`, will point it at a new one, under the same name ([plan.md](plan.md#open-decisions)).
+- **Here.** `resources.modelgui.org` pointed at a host that was gone. On 2026-12-09 the maintainer, who owns `modelgui.org`, pointed it at a new server under the same name. Its old paths work again as their files come back ([plan.md](plan.md#open-decisions)).
 
 ### Report security problems privately
 - **What it is.** `SECURITY.md` asks people to report a vulnerability privately, not in a public issue. The maintainer fixes it, and only then is it published, as a security advisory. This is called *coordinated disclosure*.

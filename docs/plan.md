@@ -106,7 +106,9 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
 - [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
-- [ ] **Where do the files of `resources.modelgui.org` go?** The subdomain still exists, but points to a host that no longer serves it. The maintainer will point it at a new one.
+- [ ] **Where do the files of `resources.modelgui.org` go?**
+  - **Its host is settled** (2026-12-09): the maintainer's own server, from a folder of its own, over HTTPS with a Let's Encrypt certificate. Old addresses keep their paths, and HTTP redirects to HTTPS.
+  - In place so far: the old release archives, in `release-latest/`. Still missing: the Javadoc and the sample data.
   - From the wiki's links, it held:
     - the Javadoc
     - the latest release (`release-latest/`) and the sample data (`mgui-sample-data-1.0.1.zip`)
@@ -116,7 +118,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
     - **Releases:** GitHub Releases (1.6-2). Their `releases/latest` address always points to the newest one.
     - **Sample data:** an asset of a GitHub release, which keeps it out of the git history.
     - **Javadoc:** this repository's GitHub Pages, published by CI once the build makes it (1.3-6).
-    - **The subdomain:** a small GitHub Pages site of its own, linking to all of the above, and forwarding the old paths (`/javadoc/`, `/release-latest/`) to their new places ([concepts.md](concepts.md#keep-old-addresses-working)). It could also become the stable address for what the planned web functionality fetches, such as atlases. Large files would stay release assets, which it links to.
+    - **The subdomain** links to them, wherever they live, and keeps the old paths working ([concepts.md](concepts.md#keep-old-addresses-working)). It could also become the stable address for what the planned web functionality fetches, such as atlases.
 - [ ] **The wiki** (`www.modelgui.org`) is old, and the maintainer will retire it soon. Its broken images don't need fixing.
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
@@ -160,3 +162,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-08: Postponed the decision on requiring two-factor authentication in neurocoglab (the maintainer). The tracker shows it as blocked, outside the timetable.
 - 2026-12-08: Recorded the [features under consideration](#features-under-consideration), VolumeViewer among them, with two open decisions. Maven stays the build tool (D3), reconfirmed with them in mind ([concepts.md](concepts.md#maven-not-gradle)).
 - 2026-12-08: `resources.modelgui.org` points at a host that is gone; the maintainer will reconfigure it. Where its files go is an [open decision](#open-decisions). The wiki at `www.modelgui.org` is to be retired.
+- 2026-12-09: `resources.modelgui.org` runs again, on the maintainer's own server, over HTTPS. The old release archives are back; the Javadoc and the sample data are still to come.
