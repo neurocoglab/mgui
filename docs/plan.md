@@ -54,7 +54,9 @@ Noted on 2026-12-08; none is scheduled yet. Several could be plugins, so that us
 - **Plugins** for custom configurations. They build on phase 3, where each module registers its own parts through `ServiceLoader`.
 - **VolumeViewer:** a simplified neuroimage viewer, already written on mgui-core, with mgui as its framework.
   - Proposed: bring it into this repository as a module before phase 3. Then every change to core has to keep it compiling, as [D1](plan-phase-0-1.md#decisions-to-confirm-before-starting) does for neuro ([concepts.md](concepts.md#one-repository-for-several-modules-a-monorepo)).
-  - Open: where its code lives now.
+  - **Its source is missing** (2026-12-08): it isn't in any repository, on GitHub, or in the old working copies. The maintainer is checking an external drive.
+  - Fallback: the 1.0.32 release has it compiled, in `mgui-core-neuro-1.0.31.jar`: 172 classes in `mgui.interfaces.volumeviewer`, built on 2020-11-10 for Java 8. They keep their line numbers and variable names, so decompiling them would recover readable code, though not its comments.
+  - What the classes show: a 2D Swing viewer that uses core only. It uses neither neuro nor Java 3D, so it doesn't depend on the 1.4 spike. It already fetches data from NeuroVault and ANIMA, which the web functionality could build on. Those clients use plain `http://` and `org.json`, and no jar in the 1.0.32 bundle provides `org.json`, so they probably failed there.
 
 What they mean for the plan:
 - **The build:** they add modules and libraries, but no custom build logic, so Maven still fits (D3, reconfirmed: see [concepts.md](concepts.md#maven-not-gradle)). Reconsider at phase 6 if installers for several applications turn out clumsy.
@@ -103,7 +105,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - the geology panel (already gone)
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
-- [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Open: where its code lives now.
+- [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
