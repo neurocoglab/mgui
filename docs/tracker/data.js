@@ -14,8 +14,9 @@
 //   needs    ids of the tasks that must be done first
 //   effort   estimated working days (yours, including review); null = open-ended, not scheduled
 //   left     days still to go on a task in progress (default: its effort)
-//   spent    days it actually took, once done. Done tasks with both effort and spent show how
-//            good the estimates are, which tells you what buffer to use.
+//   spent    days it actually took, once done (a day is 8 working hours). Done tasks with
+//            both effort and spent show how good the estimates are, which tells you what
+//            buffer to use.
 //   prio     lower is scheduled sooner among tasks that are ready (default 0)
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
@@ -96,8 +97,8 @@ window.TRACKER_DATA = {
     { id: "0.5-1", phase: 0, section: "0.5", title: "README, CHANGELOG, THIRD-PARTY.md, SECURITY.md and one LICENSE", status: "done", doneOn: "2026-12-04", pr: 3, ref: "plan-phase-0-1.md#05-document" },
     { id: "0.5-2", phase: 0, section: "0.5", title: "Record OpenJDK, not Oracle's JDK, as the target (D4)", status: "progress", pr: 6, effort: 0.25, left: 0.1,
       notes: "Written; waiting for your review.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
-    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "progress", pr: 21, effort: 1, left: 0.25,
-      notes: "Written; waiting for your review.", ref: "plan.md#timetable" },
+    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "done", doneOn: "2026-12-08", pr: 21, effort: 1, spent: 0.14,
+      notes: "Built and reviewed in 67 minutes (15:03 to 16:10).", ref: "plan.md#timetable" },
     { id: "0.5-3", phase: 0, section: "0.5", type: "ask", title: "Make neurocoglab/mgui public", status: "done", doneOn: "2026-12-08", needs: ["0.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#05-document" },
     { id: "0.5-4", phase: 0, section: "0.5", type: "ask", title: "Turn on secret scanning, push protection and private vulnerability reporting", status: "done", doneOn: "2026-12-08", pr: 7, needs: ["0.5-3"], effort: 0.25,
       notes: "Non-provider patterns and validity checks are on too. The first scan of the whole history found no secrets.", ref: "github.md#security-features-on-since-2026-12-08" },
