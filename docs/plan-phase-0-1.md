@@ -164,6 +164,7 @@ Make each item its own commit, so any one can be reverted.
   - Done on 2026-12-08: Temurin 21.0.13.1, through winget (`EclipseAdoptium.Temurin.21.JDK`). Its installer also set `JAVA_HOME` and put it first on the `PATH`, so it is the default.
   - The sources compile with it as with JDK 17: 1,573 files, 0 errors. Its `javac` writes 16 fewer class files, without changing behaviour (see [concepts.md](concepts.md#same-source-different-bytecode)).
 - [ ] Remove Oracle JDK 17.0.12. It has had no security fixes since October 2024, so replace it rather than keep it.
+  - Kept installed for now (2026-12-08). Its entry on the system `PATH` is removed, so Temurin 21's is the only one.
 - [ ] Commit the Maven wrapper (`mvnw`, `mvnw.cmd`), so Maven never needs installing.
 - [ ] Check that the project imports cleanly in Eclipse (m2e) and in VS Code (the Java extension pack reads Maven).
 
