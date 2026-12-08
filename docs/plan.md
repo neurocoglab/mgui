@@ -2,7 +2,7 @@
 
 Status: 2026-12-08. The phase 0–1 decisions are confirmed. Phase 0 is done: the repository is public, with its security features on, and the old repositories are archived. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
-The action items, their status and the timetable are in the [tracker](tracker/index.html) (see [Timetable](#timetable)).
+The action items, their status and the timetable are in the [tracker](tracker/index.html), online at https://neurocoglab.github.io/mgui/tracker/ (see [Timetable](#timetable)).
 
 The repository is `Documents\java\mgui`, outside OneDrive. Its GitHub copy is [neurocoglab/mgui](https://github.com/neurocoglab/mgui), public since 2026-12-08. Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
@@ -47,7 +47,7 @@ Each phase leaves a working application behind it.
    - Then build new features.
 
 ## Timetable
-Suggested 2026-12-08. The action items, their status, dependencies and estimates are in the [tracker](tracker/index.html). Open `docs/tracker/index.html` from a clone in a browser: it projects the dates below from the estimates, and shows when the projection drifts from the targets.
+Suggested 2026-12-08. The action items, their status, dependencies and estimates are in the [tracker](tracker/index.html). It is online at https://neurocoglab.github.io/mgui/tracker/, or open `docs/tracker/index.html` from a clone in a browser. It projects the dates below from the estimates, and shows when the projection drifts from the targets.
 
 **Assumptions.**
 - Work happens on 1 to 2 days a week. The targets assume 1.5.
@@ -123,3 +123,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-08: Added the [tracker](tracker/index.html): 77 action items with their status, dependencies and estimates, from the plans, security.md, github.md and THIRD-PARTY.md. Added a [timetable](#timetable) for 1 to 2 days a week: phase 1 done about May 2027, phase 5 about November 2028.
 - 2026-12-08: Made the repository public (the maintainer). Turned on secret scanning, with non-provider patterns and validity checks, push protection and private vulnerability reporting ([github.md](github.md)). Code scanning (CodeQL) is not on yet.
 - 2026-12-08: Retired the old repositories (the maintainer): mgui-core, mgui-neuro, mgui-exec and the JUNG fork. Their 13 open issues moved here (#8 to #20), each README points here, each last code commit is tagged `legacy-final`, and all four are archived. D7 now says "right after going public" instead of "once the new one builds".
+- 2026-12-08: Turned on GitHub Pages for the `docs` folder: the tracker is online at https://neurocoglab.github.io/mgui/tracker/ ([github.md](github.md#github-pages-on-since-2026-12-08)).
