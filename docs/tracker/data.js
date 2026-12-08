@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-08",
+  asOf: "2026-12-09",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -169,6 +169,10 @@ window.TRACKER_DATA = {
     { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets"], effort: 1.5,
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
+    { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "progress", effort: 0.25, left: 0.15,
+      notes: "The old release archives are back, in `release-latest/`. Still missing: the Javadoc and the sample data. The wiki's images aren't needed, as the wiki is to be retired. The Internet Archive has only the wiki logo.", ref: "plan.md#open-decisions" },
+    { id: "1.6-4", phase: 1, section: "1.6", type: "you", title: "Point `resources.modelgui.org` at its new host", status: "done", doneOn: "2026-12-09", effort: 0.1,
+      notes: "The maintainer's own server, from a folder of its own, with HTTPS (Let's Encrypt). HTTP redirects to HTTPS, keeping the path.", ref: "plan.md#open-decisions" },
     { id: "1.6-2", phase: 1, section: "1.6", type: "ask", title: "Publish 2.0.0-alpha.1: a GitHub pre-release with the zip", status: "open",
       needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-7", "1.2-8", "1.2-9"], effort: 0.25,
       notes: "The licence questions are settled first. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
@@ -207,6 +211,8 @@ window.TRACKER_DATA = {
       notes: "Proposed: yes, so that refactoring core keeps it compiling. Its source is missing: the maintainer is checking an external drive. Fallback: decompile the 172 classes in the 1.0.32 jar, which keep line numbers and variable names.", ref: "plan.md#features-under-consideration" },
     { id: "dec-features", phase: 3, section: "dec", type: "decision", title: "Which considered features go ahead, in which phase, and which as plugins?", status: "open", effort: 0.25,
       notes: "Command-line utilities; web functionality (fetch and push data, atlases, assets); pipeline and project support; plugins for custom configurations. Needed before 3-3 designs how modules register their parts.", ref: "plan.md#features-under-consideration" },
+    { id: "dec-resources", phase: 1, section: "dec", type: "decision", title: "Where do new releases, the sample data and the Javadoc go?", status: "open", effort: 0.25,
+      notes: "The subdomain's host is settled: the maintainer's server (1.6-4). Proposed: releases and sample data on GitHub Releases; the Javadoc on GitHub Pages, from CI; `resources.modelgui.org` links to them.", ref: "plan.md#open-decisions" },
     { id: "dec-3d", phase: 5, section: "dec", type: "decision", title: "Choose the 3D library", status: "open", needs: ["5-1"], effort: 0.5, ref: "3d-options.md" },
     { id: "5-3", phase: 5, section: "5", title: "Migrate to the new backend, one window type at a time", status: "open", needs: ["dec-3d"], effort: 20,
       notes: "Also settles licence question 2: the last two files under Sun's example licence go with Java 3D.", ref: "plan.md#direction-draft-phases" },
