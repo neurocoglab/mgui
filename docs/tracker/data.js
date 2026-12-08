@@ -104,8 +104,9 @@ window.TRACKER_DATA = {
       notes: "Non-provider patterns and validity checks are on too. The first scan of the whole history found no secrets.", ref: "github.md#security-features-on-since-2026-12-08" },
 
     // ---------- Open decisions ----------
-    { id: "dec-2fa", phase: 0, section: "dec", type: "decision", title: "Require two-factor authentication in neurocoglab?", status: "open", effort: 0.25,
-      notes: "It protects every repository in the organisation, but GitHub removes members who haven't set it up: warn the 8 other members first.", ref: "github.md" },
+    { id: "dec-2fa", phase: 0, section: "dec", type: "decision", title: "Require two-factor authentication in neurocoglab?", status: "blocked", effort: null,
+      blockedBy: "the maintainer to take it up again (postponed on 2026-12-08)",
+      notes: "Postponed on 2026-12-08; about 0.25 days when taken up. It protects every repository in the organisation, but GitHub removes members who haven't set it up: warn the 8 other members first.", ref: "github.md" },
     { id: "dec-scope", phase: 1, section: "dec", type: "decision", title: "Which subsystems stay: dynamic models and neuron components, Camino integration, videos?", status: "open", effort: 0.25,
       notes: "Decides whether `camino.jar` is vendored (1.2) and which file readers get tests (phase 2).", ref: "plan.md#open-decisions" },
     { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the data sources are removed (1.2a)?", status: "open", effort: 0.1,
