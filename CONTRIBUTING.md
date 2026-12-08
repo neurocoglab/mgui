@@ -37,10 +37,12 @@ ModelGUI is being revived and reorganised in phases. The plan is in [docs/plan.m
 - `main` changes only through pull requests: no direct pushes, no force pushes, no deletion.
 - Every review conversation must be resolved before merging.
 - Tags can't be moved or deleted.
+- A push that contains a recognised secret, such as a key or a token, is refused (push protection).
 - From phase 1.5, the CI checks must pass before merging.
 
 The settings, and the reasons for them, are in [docs/github.md](docs/github.md).
 
 ## Never commit secrets
 Keys, passwords, tokens, or files that hold them. See [docs/security.md](docs/security.md).
+GitHub refuses pushes that contain a secret it recognises, but it can't recognise every secret, so the rule still matters.
 If one gets into a commit, deleting it again isn't enough: tell the maintainer, because the secret has to be changed.

@@ -36,24 +36,21 @@ No workflows yet; CI arrives in phase 1.5.
 - **Alerts and security updates are on.** They start to work once the build files exist (1.3), because Dependabot learns the libraries from them.
 - **Version updates** need a `.github/dependabot.yml` covering Maven and GitHub Actions (1.3 and 1.5).
 
-## Waiting for the repository to go public (0.5)
-These are free for public repositories.
-- **Secret scanning and push protection:** GitHub checks every push for keys and passwords, and blocks the push if it finds one. Until then, CI runs gitleaks (1.5).
-- **Code scanning (CodeQL):** static analysis that flags security bugs in the code.
-- **Private vulnerability reporting:** lets people report a security problem without making it public. `SECURITY.md` will point to it. It exists for public repositories only.
+## Security features (on since 2026-12-08)
+The repository went public on 2026-12-08, which makes these free.
+- **Secret scanning:** GitHub checks the whole history, and every new push, for keys, tokens and passwords, and raises an alert on the Security tab. Its first scan of the full history found none.
+  - **Non-provider patterns** are on too. They catch generic secrets, such as private keys and passwords in connection strings, beyond the token formats of known services. The key files ModelGUI once committed were of this kind.
+  - **Validity checks** are on: for a token it finds, GitHub asks the issuer whether it still works, so a live secret stands out.
+- **Push protection:** a push that contains a recognised secret is refused. The person pushing can override it by giving a reason, and that raises an alert.
+- **Private vulnerability reporting:** people report a security problem on the Security tab without making it public, as `SECURITY.md` asks.
+- **Not on yet: code scanning (CodeQL),** static analysis that flags security bugs in the code. It is free for public repositories too.
 
-For a private repository, the Team plan can buy the first two as add-ons. Prices as of December 2026:
-- GitHub Secret Protection (secret scanning and push protection): $19 a month per active committer.
-- GitHub Code Security (code scanning): $30 a month per active committer.
-- An active committer is anyone whose commits were pushed in the last 90 days. Today that is only the maintainer.
-- Buying either also needs the organisation's metered billing switched on. It is locked at present, which is why GitHub refused to turn on secret scanning.
-- **Decided 2026-12-04: nothing is bought.** The project has no budget, so these features wait for the repository to go public, and CI stays within the free allowance.
+While the repository was private, secret scanning and code scanning would have been paid add-ons (GitHub Secret Protection, $19, and GitHub Code Security, $30, a month per active committer, as of December 2026). **Decided 2026-12-04: nothing is bought**, so they waited for the repository to go public.
 
 ## Actions minutes
 - In a private repository, workflows use the Team plan's included compute: $18 worth a month, about 3,000 minutes on Linux.
 - Windows minutes cost about 1.7 times as much as Linux minutes, and macOS minutes about 10 times. (Per minute: Linux $0.006, Windows $0.010, macOS $0.062, as of December 2026.)
-- Standard runners are free for public repositories.
-- So the full CI matrix (1.5) fits the repository once it is public. While it is private, run only Linux on each pull request.
+- Standard runners are free for public repositories, so the full CI matrix of 1.5 (Windows, macOS and Linux) costs nothing now.
 
 ## Turned off
 - The wiki and Projects: the docs live in the repository.
