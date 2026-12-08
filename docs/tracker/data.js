@@ -76,10 +76,10 @@ window.TRACKER_DATA = {
   tasks: [
     // ---------- Phase 0: housekeeping ----------
     { id: "0.1-1", phase: 0, section: "0.1", title: "Decide what to do with each pending local change", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
-    { id: "0.1-2", phase: 0, section: "0.1", type: "ask", title: "Archive the three old repositories: a pointer in each README, a `legacy-final` tag, then archive (D7)", status: "open", needs: ["0.1-3", "1.3-3"], effort: 0.5,
-      notes: "D7 says: once the new repository builds. Core could also get `v1.0.33`, matching its javadoc. Pushing tags and archiving wait for your go-ahead.", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
-    { id: "0.1-3", phase: 0, section: "0.1", type: "ask", title: "Move the 13 open issues from the old repositories to neurocoglab/mgui", status: "open", needs: ["0.5-3"], effort: 0.5,
-      notes: "Close the ones that no longer apply. Do it before archiving: an archived repository is read-only. Waits for the repository to be public, so the issues stay visible to the people who filed them.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
+    { id: "0.1-2", phase: 0, section: "0.1", type: "ask", title: "Archive the old repositories: a pointer in each README, a `legacy-final` tag, then archive (D7)", status: "done", doneOn: "2026-12-08", needs: ["0.1-3"], effort: 0.5,
+      notes: "The JUNG fork too. Done right after going public, not once the new repository builds: D7 changed. No `v1.0.33` for core.", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
+    { id: "0.1-3", phase: 0, section: "0.1", type: "ask", title: "Move the 13 open issues from the old repositories to neurocoglab/mgui", status: "done", doneOn: "2026-12-08", needs: ["0.5-3"], effort: 0.5,
+      notes: "All 13 moved, without closing any first: now #8 to #20.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
     { id: "0.1-4", phase: 0, section: "0.1", type: "you", title: "Change the two published passwords wherever they are still used", status: "open", effort: 0.1,
       notes: "The CoCoMac `root` password and the one in `mysql.driver`. Both can be decrypted by anyone; see problem 2 in security.md.", ref: "security.md#problems-most-serious-first" },
     { id: "0.2-1", phase: 0, section: "0.2", title: "Find the missing sources: mgui-security (inside its jar), the JUNG fork, mgui-minc", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#02-recover-missing-sources" },

@@ -53,7 +53,7 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
 | D4 | Java version | **OpenJDK 21 LTS** as the target, e.g. Eclipse Temurin, with CI also run on 25 LTS. Not Oracle's JDK builds (confirmed 2026-12-04). | Java3D and JOGL are widely used on 21. Moving to 25 later is trivial. JDK 17, already installed, works for the first steps. OpenJDK builds are free for any use, and may be bundled with ModelGUI; Oracle's terms are not ([concepts](concepts.md#openjdk-not-oracles-jdk)). |
 | D5 | Version and naming | `2.0.0-SNAPSHOT`. **Keep the `mgui.*` package names** for now. | 2.0 signals the reorganization. Renaming packages would touch every file for no functional gain, so it is deferred. |
 | D6 | Library versions in phase 1 | **The same versions as today** wherever they are on Maven Central, then upgrade one at a time in later phases. Exception: Java3D and JOGL must move to 1.7.2 and 2.6.0. | Keeps "it builds" separate from "it behaves differently". |
-| D7 | GitHub | Create a new repository, e.g. `neurocoglab/mgui`. Archive the three old repositories, with a pointer in their READMEs, once the new one builds. | The old history stays readable, and there is one place for issues. The 13 open issues would move over. |
+| D7 | GitHub | Create a new repository, e.g. `neurocoglab/mgui`. Archive the three old repositories, with a pointer in their READMEs, right after the new one goes public (changed 2026-12-08 from "once the new one builds"). | The old history stays readable, and there is one place for issues. The 13 open issues would move over. Waiting for the build gained nothing: the old repositories don't build on current Java either. |
 
 ---
 
@@ -75,9 +75,12 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
   | neuro | `.classpath` / `.gitignore` | dropped |
   | neuro | untracked MINC files | added to mgui-neuro's MINC package (0.4) |
 
-- [ ] Tag the current `master` of each old repository as `legacy-final`. This is done when they are archived (D7).
-  - The core repository could additionally get `v1.0.33`, matching the javadoc.
-  - Pushing the tags is an outward-facing step and waits for your go-ahead.
+- [x] Retire the old repositories (D7), done 2026-12-08: mgui-core, mgui-neuro, mgui-exec, and the JUNG fork too.
+  - Their 13 open issues, all in mgui-core, moved to neurocoglab/mgui (now #8 to #20).
+  - Each README points here.
+  - Each last code commit is tagged `legacy-final`, with the matching commit in neurocoglab/mgui named in the tag's message.
+  - All four are archived.
+  - No `v1.0.33` for core: there never was such a release, and a version tag would suggest one.
 
 ### 0.2 Recover missing sources
 - [x] **mgui-security:** the source is inside the jar itself. It won't be copied as is, because it holds hard-coded keys. It gets reworked instead: see [security.md](security.md).
