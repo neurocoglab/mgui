@@ -212,3 +212,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - The timetable gives a range, at 1 and at 2 days a week, not a single date.
   - The rough estimates, phases 3 to 5, are estimated again when each phase gets its detailed plan.
 - **Checking them.** When a task is done, record the days it took (`spent`) next to its estimate. After a few tasks, the tracker shows the ratio. A ratio of 1.4 means the buffer should be +40%. Measured this way, the timetable gets more accurate as the work goes on.
+
+### A baseline stays put; the projection moves
+- **What it is.** The timetable has two sets of dates.
+  - The *baseline* is the plan as agreed: the milestone targets set on 2026-12-08, at 1.5 days a week with a 25% buffer.
+  - The *projection* is the tracker's current estimate. It is worked out again from what is done and what is left each time the page opens.
+- **Why keep them apart.** The gap between them is the news. A milestone projected after its target is slipping; one projected before it is ahead. If the targets moved with the projection, every milestone would always look on track, and the drift would be hidden.
+- **When the baseline does change.** When the plan changes, not when the estimates do: a change of scope (a subsystem dropped, a phase split), or of the time available (a different number of days a week). The plan's log then records the old and the new targets.
+- **What it decided here.** The last phase 0 tasks were done on 2026-12-08, and phases 2 and 3 were then projected a month ahead of their targets. The targets were kept: being ahead is what the tracker should show.
