@@ -86,7 +86,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - Camino integration
   - videos
   - the geology panel (already gone)
-- [ ] **Require two-factor authentication in neurocoglab?** It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
+- [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
@@ -126,3 +126,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-08: Turned on GitHub Pages for the `docs` folder: the tracker is online at https://neurocoglab.github.io/mgui/tracker/ ([github.md](github.md#github-pages-on-since-2026-12-08)).
 - 2026-12-08: Marked the security review's problems moot (the maintainer): `mgui-security` was experimental and never protected real credentials, so the published passwords need no change. Its principles are the basis for ModelGUI's security from here on ([security.md](security.md#the-problems-are-moot-2026-12-08)).
 - 2026-12-08: Installed Eclipse Temurin 21.0.13.1 with winget (1.1). It is now the default JDK, and the sources compile with it, 0 errors. Oracle JDK 17 stays installed for now, but is off the `PATH`.
+- 2026-12-08: Postponed the decision on requiring two-factor authentication in neurocoglab (the maintainer). The tracker shows it as blocked, outside the timetable.
