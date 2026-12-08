@@ -77,7 +77,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 
 ## Open decisions
 - [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
-- [x] **mgui-security source:** found inside the jar. It is to be reworked ([security.md](security.md)).
+- [x] **mgui-security source:** found inside the jar. It is removed with the data sources (1.2a), and its problems are moot: it was experimental ([security.md](security.md#the-problems-are-moot-2026-12-08)).
 - [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung). It will be imported as a module (phase 1.2).
 - [x] **mgui-exec:** kept as the thin application module on top of core and neuro, rather than absorbed into core (2026-12-03). See [1.3](plan-phase-0-1.md#13-modules-and-build-files) and [concepts.md](concepts.md).
 - [ ] **Scope:** which subsystems are still wanted?
@@ -124,3 +124,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-08: Made the repository public (the maintainer). Turned on secret scanning, with non-provider patterns and validity checks, push protection and private vulnerability reporting ([github.md](github.md)). Code scanning (CodeQL) is not on yet.
 - 2026-12-08: Retired the old repositories (the maintainer): mgui-core, mgui-neuro, mgui-exec and the JUNG fork. Their 13 open issues moved here (#8 to #20), each README points here, each last code commit is tagged `legacy-final`, and all four are archived. D7 now says "right after going public" instead of "once the new one builds".
 - 2026-12-08: Turned on GitHub Pages for the `docs` folder: the tracker is online at https://neurocoglab.github.io/mgui/tracker/ ([github.md](github.md#github-pages-on-since-2026-12-08)).
+- 2026-12-08: Marked the security review's problems moot (the maintainer): `mgui-security` was experimental and never protected real credentials, so the published passwords need no change. Its principles are the basis for ModelGUI's security from here on ([security.md](security.md#the-problems-are-moot-2026-12-08)).
