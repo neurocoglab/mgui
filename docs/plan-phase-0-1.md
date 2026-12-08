@@ -2,6 +2,8 @@
 
 Status: decisions D1–D7 confirmed 2026-12-03. Phase 0 is in progress: 0.3 and 0.4 are done, 0.1's tags and 0.5 remain. Part of [plan.md](plan.md).
 
+Each task below is also in the [tracker](tracker/index.html), with its status, what it needs first, an estimate and a projected week. When a task's status changes, change both.
+
 **Goal of these two phases:** one tidy repository that anyone can clone, build with one command and run on a current Java, *with no change in behaviour*. Refactoring starts in phase 2.
 
 ---
