@@ -140,7 +140,7 @@ Make each item its own commit, so any one can be reverted.
 
 ### 0.5 Document
 - [x] Root `README.md`: what ModelGUI is, the module map, where to get the last release, and how to compile. It grows in phase 1.
-- [x] Start a `CHANGELOG.md`. It begins at 1.0.32 and lists what users would notice since, including the advice to change stored database passwords.
+- [x] Start a `CHANGELOG.md`. It begins at 1.0.32 and lists what users would notice since, including a note on stored database passwords.
 - [x] `THIRD-PARTY.md` replaces `thirdparty.txt`. It lists the code by others in the repository and the libraries, each with its licence.
   - JUNG's BSD licence is now `jung/license.txt`, the file its headers point to.
   - The review found more code by others than `thirdparty.txt` credited, and six open licence questions: the hull code (no licence on record), 12 files under Sun's old example licence, a Kodak file most likely adapted from the JDK, Colt's `hep.aida`, JEP Lite (GPL 2 only?) and SGT (no licence found). They are resolved in 1.2.

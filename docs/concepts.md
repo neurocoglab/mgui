@@ -23,6 +23,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - Afterwards, every rewritten commit was compared with its original. The files differed only by the removed one, and the authors and dates were unchanged.
   - `git filter-repo` also updates commit IDs quoted in commit messages, so references between commits still point to the right place.
 - **The other half.** Once something has been published, deleting it doesn't take it back. You change ("rotate") the secret instead. See [security.md](security.md).
+- **Weigh what the secret protects.** A leak matters as much as what the secret unlocks. ModelGUI's published passwords came from an experiment and unlocked nothing real, so on 2026-12-08 they were marked moot rather than rotated. Rotation is for secrets that still guard something.
 - **Prevention.** `.gitignore` blocks key files. Since the repository went public, GitHub's secret scanning checks every push and the whole history, and push protection refuses a push that contains a recognised secret. Its first scan found nothing, which confirms the purge.
 
 ### One purpose per commit

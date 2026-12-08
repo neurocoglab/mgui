@@ -28,7 +28,7 @@ None of this was used by the application:
 - the code for the `.vol` volume format of Sun's Java 3D VolRend demo. No menu or command reached it.
 
 ### Security
-- **If you stored a database password in ModelGUI 1.0.32 or earlier, change it.** Data-source passwords were encrypted with a key that was published with the program, so anyone with the program could decrypt them. Details: [docs/security.md](docs/security.md).
+- Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).
 - The key files, and two stored passwords, are removed from the repository and its history.
 
 ## [1.0.32] - 2022-02-15

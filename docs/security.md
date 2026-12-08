@@ -1,6 +1,11 @@
 # Security review: data-source credentials (`mgui-security`)
 
-Status: review, 2026-12-03. **Decision: the data sources are dropped, so this code is removed** (see the end). Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: review, 2026-12-03. **Decision: the data sources are dropped, so this code is removed** (see the end). **Since 2026-12-08 its problems are moot**: see the next section. Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
+
+## The problems are moot (2026-12-08)
+- **`mgui-security` was experimental.** The maintainer confirms that it was never used to protect real credentials. Its published keys and passwords unlock nothing that matters.
+- **So nothing needs doing.** No password needs changing, and nothing published needs taking back. The data-source code still goes in phase 1.2a, as decided.
+- **The review stays as a record** of what to avoid. Its [principles](#principles-for-modelguis-security) are the basis for ModelGUI's security from here on.
 
 ## What the code does today
 The source was never lost: `mgui-security.jar` (2014) holds its `.java` files next to the compiled classes.
@@ -13,11 +18,12 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
 | `GenerateDataSourceKey` | Command-line tool that writes a random key file | Run by hand |
 
 ## Problems, most serious first
+They would be serious for real credentials. Here they are moot ([see above](#the-problems-are-moot-2026-12-08)), but they show what to avoid.
 1. **The keys are public.**
    - The hard-coded keys sit in the class files, and in the `.java` files, inside `mgui-security.jar`. That jar ships in every 1.0.32 bundle.
    - The key file `data_sources/.dbkey` is committed to the public mgui-core and mgui-exec repositories and is in the bundles too.
    - So anyone can decrypt any password stored this way. The design relied on keeping the code secret, and a comment in `SecurityFunctions` says as much. That approach is called *security through obscurity*, and it fails as soon as the code is published.
-2. **Two stored passwords are public.** Both are in mgui-exec's `trunk/src/mgui/resources/init/data_sources/`, and both are encrypted under the public key, so anyone can decrypt them. **If either password is used anywhere, change it.**
+2. **Two stored passwords are public.** Both are in mgui-exec's `trunk/src/mgui/resources/init/data_sources/`, and both are encrypted under the public key, so anyone can decrypt them. Neither protected anything real.
    - `cocomac.src` holds the password of a `root` account on a local MySQL database (CoCoMac).
    - `mysql.driver` (found 2026-12-03) held another password for a `root` login. It names a driver class that no longer exists, so it is a leftover from before 2020. The maintainer thinks it was a throwaway test password.
 3. **Broken cipher.**
@@ -39,9 +45,10 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
   - The first two went during the import.
   - `mysql.driver` was found later and removed with `git filter-repo`. That gave new IDs to mgui-exec's own commits and to every commit after its import, 25 of 96. Each rewritten commit was compared with its original: the files differ only by `mysql.driver`, and the authors and dates are unchanged.
 - `.gitignore` now blocks `*.dbkey`.
-- The old repositories and bundles still contain them. Removing the files can't take back what was already published, which is why problem 2 asks you to change the password.
+- The old repositories and bundles still contain them. Removing the files can't take back what was already published. Here that needs no action, because the passwords protected nothing real.
 
-## Principles for the rework
+## Principles for ModelGUI's security
+They come from the problems above, and apply to any secret ModelGUI handles from here on.
 - **Assume the attacker has the code** (Kerckhoffs's principle). Only the keys may be secret, and keys never live in the code or the repository.
 - **Don't store a secret you don't need.** A password that is never written to disk can't leak from disk.
 - **Use the platform's protected store.** Windows Credential Manager, the macOS Keychain and the Linux Secret Service are already protected by the user's login.
