@@ -1,0 +1,213 @@
+// The revision's action items: status, dependencies and effort. index.html reads this file
+// (and rereads it every 20 s, so an open page picks up edits).
+//
+// One task per row. Fields:
+//   id       unique: <section>-<n> (1.4-2), or dec-<topic> for an open decision
+//   phase    0–6, as in plan.md;  section  one of `sections` below
+//   title    what gets done, in a line;  notes  anything worth knowing (backticks and **bold** work)
+//   type     task (the default) | decision | ask (an outward-facing step that needs your go-ahead,
+//            see CLAUDE.md) | you (hands-on: only you can do it, e.g. test on your Mac)
+//   status   open | progress | blocked | done
+//            An open task whose needs aren't all done shows as "blocked" by them; don't set
+//            blocked for that. Set blocked only for something outside the list, and say what
+//            in `blockedBy`.
+//   needs    ids of the tasks that must be done first
+//   effort   estimated working days (yours, including review); null = open-ended, not scheduled
+//   left     days still to go on a task in progress (default: its effort)
+//   spent    days it actually took, once done. Done tasks with both effort and spent show how
+//            good the estimates are, which tells you what buffer to use.
+//   prio     lower is scheduled sooner among tasks that are ready (default 0)
+//   doneOn   when it was finished (ISO date);  pr  its pull request number
+//   ref      the plan section it comes from: a path under docs/, with an optional #anchor
+window.TRACKER_DATA = {
+  asOf: "2026-12-08",
+  repo: "https://github.com/neurocoglab/mgui",
+
+  // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
+  capacity: {
+    daysPerWeek: 1.5,
+    buffer: 0.25,       // added to every estimate: estimates are usually optimistic
+    // Weeks with less time. A break covers every week whose Monday to Friday it touches.
+    // Dates are YYYY-MM-DD, or MM-DD for a break that comes back every year.
+    breaks: [
+      { from: "2026-12-07", to: "2026-12-18", daysPerWeek: 0.5, what: "Other deadlines" },
+      { from: "12-21", to: "01-03", daysPerWeek: 0, what: "Christmas and New Year" },
+      { from: "07-27", to: "08-14", daysPerWeek: 0, what: "Summer, three weeks (a guess: change it to yours)" },
+    ],
+  },
+
+  phases: ["Housekeeping", "Build and run", "Safety net", "Decouple", "Separate model and view", "New 3D backend", "Modernize and develop"],
+
+  // In the order the timetable shows them
+  sections: [
+    ["0.1", "Secure the current state"],
+    ["0.2", "Recover missing sources"],
+    ["0.3", "Create the repository"],
+    ["0.4", "Clean up"],
+    ["0.5", "Document"],
+    ["dec", "Open decisions"],
+    ["1.1", "Toolchain"],
+    ["1.2", "Dependencies"],
+    ["1.2a", "Remove the data sources"],
+    ["1.3", "Modules and build files"],
+    ["1.4", "Make it run"],
+    ["1.5", "Continuous integration"],
+    ["1.6", "Packaging"],
+    ["2", "Safety net"],
+    ["3", "Decouple"],
+    ["4", "Separate model and view"],
+    ["5", "New 3D backend"],
+    ["6", "Modernize and develop"],
+  ],
+
+  // Milestones: done when every task in `needs` is done. `target` is the month the timetable in
+  // plan.md aims for; the page compares it with the projection.
+  milestones: [
+    { id: "M0", what: "The repository is public, with secret scanning on", needs: ["0.5-3", "0.5-4"], target: "2026-12" },
+    { id: "M1", what: "It builds with Maven from a clean clone", needs: ["1.3-3"], target: "2027-03" },
+    { id: "M2", what: "It runs on Windows with one command", needs: ["1.4-3"], target: "2027-04" },
+    { id: "M3", what: "Phase 1 done: 2.0.0-alpha.1 pre-release", needs: ["1.6-2"], target: "2027-05" },
+    { id: "M4", what: "Phase 2 done: tests for the geometry and the file readers", needs: ["2-3", "2-4", "2-5", "2-6", "2-7"], target: "2027-08" },
+    { id: "M5", what: "Phase 3 done: decoupled", needs: ["3-1", "3-2", "3-3", "3-4"], target: "2027-12" },
+    { id: "M6", what: "Phase 4 done: model and view separated", needs: ["4-1", "4-2", "4-3"], target: "2028-05" },
+    { id: "M7", what: "Phase 5 done: on the new 3D backend", needs: ["5-1", "dec-3d", "5-3"], target: "2028-11" },
+  ],
+
+  tasks: [
+    // ---------- Phase 0: housekeeping ----------
+    { id: "0.1-1", phase: 0, section: "0.1", title: "Decide what to do with each pending local change", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
+    { id: "0.1-2", phase: 0, section: "0.1", type: "ask", title: "Archive the three old repositories: a pointer in each README, a `legacy-final` tag, then archive (D7)", status: "open", needs: ["0.1-3", "1.3-3"], effort: 0.5,
+      notes: "D7 says: once the new repository builds. Core could also get `v1.0.33`, matching its javadoc. Pushing tags and archiving wait for your go-ahead.", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
+    { id: "0.1-3", phase: 0, section: "0.1", type: "ask", title: "Move the 13 open issues from the old repositories to neurocoglab/mgui", status: "open", needs: ["0.5-3"], effort: 0.5,
+      notes: "Close the ones that no longer apply. Do it before archiving: an archived repository is read-only. Waits for the repository to be public, so the issues stay visible to the people who filed them.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
+    { id: "0.1-4", phase: 0, section: "0.1", type: "you", title: "Change the two published passwords wherever they are still used", status: "open", effort: 0.1,
+      notes: "The CoCoMac `root` password and the one in `mysql.driver`. Both can be decrypted by anyone; see problem 2 in security.md.", ref: "security.md#problems-most-serious-first" },
+    { id: "0.2-1", phase: 0, section: "0.2", title: "Find the missing sources: mgui-security (inside its jar), the JUNG fork, mgui-minc", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#02-recover-missing-sources" },
+    { id: "0.3-1", phase: 0, section: "0.3", title: "Create the repository and import the history of core, exec and neuro", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#03-create-the-repository" },
+    { id: "0.3-2", phase: 0, section: "0.3", title: "Import the JUNG fork as `jung/`, with its history", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#03-create-the-repository" },
+    { id: "0.3-3", phase: 0, section: "0.3", title: "Remove the second stored password from the whole history", status: "done", doneOn: "2026-12-03", ref: "security.md" },
+    { id: "0.3-4", phase: 0, section: "0.3", title: "Create neurocoglab/mgui (private); push `main` and the tag", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#03-create-the-repository" },
+    { id: "0.3-5", phase: 0, section: "0.3", title: "Work through branches and pull requests; rulesets, locked-down Actions, Dependabot alerts", status: "done", doneOn: "2026-12-04", pr: 1, ref: "github.md" },
+    { id: "0.4-1", phase: 0, section: "0.4", title: "Delete the backups, `.DS_Store` files, Bazaar leftovers and generated javadoc", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#04-clean-up" },
+    { id: "0.4-2", phase: 0, section: "0.4", title: "Keep one copy of the runtime assets, in mgui-exec", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#04-clean-up" },
+    { id: "0.4-3", phase: 0, section: "0.4", title: "Move the MINC classes into mgui-neuro", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#04-clean-up" },
+    { id: "0.4-4", phase: 0, section: "0.4", title: "Apply the known fixes: it compiles with JDK 17's `javac`", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#04-clean-up" },
+    { id: "0.4-5", phase: 0, section: "0.4", title: "Remove the dead demo code: the applets, `Texture3DTest`, the VRML export", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#04-clean-up" },
+    { id: "0.5-1", phase: 0, section: "0.5", title: "README, CHANGELOG, THIRD-PARTY.md, SECURITY.md and one LICENSE", status: "done", doneOn: "2026-12-04", pr: 3, ref: "plan-phase-0-1.md#05-document" },
+    { id: "0.5-2", phase: 0, section: "0.5", title: "Record OpenJDK, not Oracle's JDK, as the target (D4)", status: "progress", pr: 6, effort: 0.25, left: 0.1,
+      notes: "Written; waiting for your review.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
+    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "progress", effort: 1, left: 0.25,
+      notes: "Written; waiting for your review.", ref: "plan.md#timetable" },
+    { id: "0.5-3", phase: 0, section: "0.5", type: "ask", title: "Make neurocoglab/mgui public", status: "open", needs: ["0.5-1"], effort: 0.1,
+      notes: "The first docs are in. Until it is public, GitHub's free secret scanning doesn't run and CI minutes are limited.", ref: "plan-phase-0-1.md#05-document" },
+    { id: "0.5-4", phase: 0, section: "0.5", type: "ask", title: "Turn on secret scanning, push protection and private vulnerability reporting", status: "open", needs: ["0.5-3"], effort: 0.25, prio: -1,
+      notes: "Straight after going public. Then point SECURITY.md at private reporting, and update github.md.", ref: "github.md#waiting-for-the-repository-to-go-public-05" },
+
+    // ---------- Open decisions ----------
+    { id: "dec-2fa", phase: 0, section: "dec", type: "decision", title: "Require two-factor authentication in neurocoglab?", status: "open", effort: 0.25,
+      notes: "It protects every repository in the organisation, but GitHub removes members who haven't set it up: warn the 8 other members first.", ref: "github.md" },
+    { id: "dec-scope", phase: 1, section: "dec", type: "decision", title: "Which subsystems stay: dynamic models and neuron components, Camino integration, videos?", status: "open", effort: 0.25,
+      notes: "Decides whether `camino.jar` is vendored (1.2) and which file readers get tests (phase 2).", ref: "plan.md#open-decisions" },
+    { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "open", effort: 0.25,
+      notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
+
+    // ---------- Phase 1: build and run ----------
+    { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin), and remove Oracle JDK 17", status: "open", effort: 0.25,
+      notes: "Oracle JDK 17.0.12 has had no security fixes since October 2024.", ref: "plan-phase-0-1.md#11-toolchain" },
+    { id: "1.1-2", phase: 1, section: "1.1", title: "Commit the Maven wrapper (`mvnw`, `mvnw.cmd`)", status: "open", effort: 0.25, ref: "plan-phase-0-1.md#11-toolchain" },
+    { id: "1.1-3", phase: 1, section: "1.1", type: "you", title: "Check that the project imports cleanly in Eclipse and in VS Code", status: "open", needs: ["1.3-3"], effort: 0.5, ref: "plan-phase-0-1.md#11-toolchain" },
+    { id: "1.2-1", phase: 1, section: "1.2", title: "Replace `GridSampleModel` with the JDK's class, and drop Colt", status: "done", doneOn: "2026-12-04", pr: 4, ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-2", phase: 1, section: "1.2", title: "Drop the unreachable `.vol` volume format", status: "done", doneOn: "2026-12-04", pr: 5, ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "open", effort: 0.5,
+      notes: "The table's coordinates come from memory. Record the confirmed versions and sources in THIRD-PARTY.md.", ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-4", phase: 1, section: "1.2", title: "Replace the one JAI call (the image overlay in `VolumeFunctions`) with Java2D; drop JAI", status: "open", effort: 0.5,
+      notes: "Check it with an equivalence test: the old and new overlay on the same images.", ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-5", phase: 1, section: "1.2", title: "Vendor the jars not on Central in `third-party/`, with their licence files", status: "open", needs: ["1.2-3", "dec-scope"], effort: 0.75,
+      notes: "Likely SGT, OSP, JEP Lite and `camino.jar` (neuro only, if Camino stays).", ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-6", phase: 1, section: "1.2", title: "Read MINC2 volumes with pure-Java jHDF instead of the native HDF5 library", status: "open", needs: ["1.3-3"], effort: 1.5,
+      notes: "One class, `MincVolumeMetadata`. Needs a few MINC2 sample files from you. Fallback: vendor HDF 2.10.1 with its native files (no Apple Silicon).", ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-7", phase: 1, section: "1.2", title: "Licence question 1: the convex-hull code's terms", status: "open", effort: 0.5,
+      notes: "Look for Tim Lambert's terms in web archives, or ask him (asking is outward-facing: your go-ahead). Correct the headers. Without terms, the hull code is replaced in phase 2 (2-4).", ref: "../THIRD-PARTY.md#open-licence-questions" },
+    { id: "1.2-8", phase: 1, section: "1.2", title: "Licence question 3: JEP Lite, GPL 2 only?", status: "open", effort: 1,
+      notes: "Check its source headers. If GPL 2 only, replace it (4 files in core).", ref: "../THIRD-PARTY.md#open-licence-questions" },
+    { id: "1.2-9", phase: 1, section: "1.2", title: "Licence question 4: the Scientific Graphics Toolkit (SGT)", status: "open", effort: 0.5,
+      notes: "Find its terms, or plan its replacement (10 files in core).", ref: "../THIRD-PARTY.md#open-licence-questions" },
+    { id: "1.2a-1", phase: 1, section: "1.2a", title: "List every file that refers to the data sources, and what users lose", status: "open", effort: 0.5,
+      notes: "About 100 files, including the packages themselves. What is lost goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
+    { id: "1.2a-2", phase: 1, section: "1.2a", title: "Remove the data sources, their init commands and menus, `data_sources/` and mgui-security", status: "open", needs: ["1.2a-1"], effort: 1.5,
+      notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
+    { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "open", effort: 0.5,
+      notes: "Check the encoding first: likely Windows-1252.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "open", effort: 1,
+      notes: "Moves get a commit of their own. Also delete the empty `mgui.resources.Resources`, and move `pipeline_ns_20.png` to core.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-3", phase: 1, section: "1.3", title: "Write the parent and module POMs: it builds with `mvnw verify` from a clean clone", status: "open", needs: ["1.1-1", "1.1-2", "1.2-3", "1.2-5", "1.3-1", "1.3-2"], effort: 2,
+      notes: "Release 21, UTF-8, `-Xlint` warnings that don't fail the build, JUnit 5, javadoc.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-4", phase: 1, section: "1.3", title: "Stop tracking the Eclipse files (`git rm --cached`)", status: "open", needs: ["1.3-3"], effort: 0.1, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-5", phase: 1, section: "1.3", title: "Add `.github/dependabot.yml` for Maven", status: "open", needs: ["1.3-3"], effort: 0.1, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-6", phase: 1, section: "1.3", title: "Generate the javadoc in the build", status: "open", needs: ["1.3-3"], effort: 0.25, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-7", phase: 1, section: "1.3", title: "Test that every class named in the init files exists", status: "open", needs: ["1.3-3"], effort: 0.5,
+      notes: "The compiler can't catch these: they are loaded by name.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.4-1", phase: 1, section: "1.4", title: "Spike: start the app on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0", status: "open", needs: ["1.1-1"], effort: 1.5, prio: -1,
+      notes: "The riskiest step, so it is scheduled early. Record the JVM flags it needs (`--add-opens`, …). Fallback: stay on JDK 17 with the current JOGL for now.", ref: "plan-phase-0-1.md#14-make-it-run" },
+    { id: "1.4-2", phase: 1, section: "1.4", title: "One command to run the app from a clone, using mgui-exec's assets", status: "open", needs: ["1.3-3", "1.4-1"], effort: 0.5, ref: "plan-phase-0-1.md#14-make-it-run" },
+    { id: "1.4-3", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on Windows", status: "open", needs: ["1.4-2", "1.2-6"], effort: 0.5,
+      notes: "Seven checks: start, load a surface and a volume, 3D and 2D windows, attributes, colour maps, save and reload a workspace, MINC.", ref: "plan-phase-0-1.md#14-make-it-run" },
+    { id: "1.4-4", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on Linux (WSLg or a Linux machine)", status: "open", needs: ["1.4-2", "1.2-6"], effort: 1, ref: "plan-phase-0-1.md#14-make-it-run" },
+    { id: "1.4-5", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on macOS, ideally Apple Silicon", status: "open", needs: ["1.4-2", "1.2-6"], effort: 1,
+      notes: "Needs a Mac. Not required for phase 1, which asks for Windows and one other system.", ref: "plan-phase-0-1.md#14-make-it-run" },
+    { id: "1.5-1", phase: 1, section: "1.5", title: "CI: `mvnw verify` on each pull request, with every action pinned to a commit ID", status: "open", needs: ["1.3-3"], effort: 1,
+      notes: "Linux only while the repository is private (minutes). Add `github-actions` to `dependabot.yml`.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-2", phase: 1, section: "1.5", title: "Secret scan (gitleaks) on each pull request", status: "open", needs: ["1.5-1"], effort: 0.25,
+      notes: "Only until GitHub's own secret scanning is on (0.5-4). Skip it if that comes first.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-3", phase: 1, section: "1.5", title: "Full CI matrix: Windows, macOS and Linux, OpenJDK 21 and 25", status: "open", needs: ["1.5-1", "0.5-3"], effort: 0.25,
+      notes: "Free once the repository is public.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-4", phase: 1, section: "1.5", type: "ask", title: "Make the CI checks required in the `main` ruleset", status: "open", needs: ["1.5-1"], effort: 0.1,
+      notes: "A GitHub setting: update github.md in the same pull request.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets"], effort: 1.5,
+      notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
+    { id: "1.6-2", phase: 1, section: "1.6", type: "ask", title: "Publish 2.0.0-alpha.1: a GitHub pre-release with the zip", status: "open",
+      needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-7", "1.2-8", "1.2-9"], effort: 0.25,
+      notes: "The licence questions are settled first. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
+
+    // ---------- Phase 2: safety net ----------
+    { id: "2-1", phase: 2, section: "2", title: "Test setup: JUnit 5 in each module, and a folder of small sample files", status: "open", needs: ["1.3-3"], effort: 1,
+      notes: "Only sample files whose licence allows sharing go into the repository.", ref: "plan.md#direction-draft-phases" },
+    { id: "2-2", phase: 2, section: "2", title: "Convex hull: tests with known right answers", status: "open", needs: ["2-1"], effort: 1,
+      notes: "Expected hulls computed independently, e.g. with SciPy's Qhull.", ref: "plan.md#direction-draft-phases" },
+    { id: "2-3", phase: 2, section: "2", title: "Fix `getFacesToMesh`, so incremental and divide-and-conquer return the right hull", status: "open", needs: ["2-2"], effort: 1,
+      notes: "Keep only the triangles never deleted, and read the nested lists.", ref: "plan.md#direction-draft-phases" },
+    { id: "2-4", phase: 2, section: "2", title: "QuickHull: fix it, or replace the hull code", status: "open", needs: ["2-2", "1.2-7"], effort: 2,
+      notes: "The algorithm itself is wrong. If the code's licence can't be settled (1.2-7), replace the whole package.", ref: "plan.md#direction-draft-phases" },
+    { id: "2-5", phase: 2, section: "2", title: "Tests for the other geometry algorithms", status: "open", needs: ["2-1"], effort: 3, ref: "plan.md#direction-draft-phases" },
+    { id: "2-6", phase: 2, section: "2", title: "Tests for the file readers, on sample files", status: "open", needs: ["2-1", "dec-scope"], effort: 4,
+      notes: "FreeSurfer, GIFTI, NIfTI, MINC, and the other formats in scope.", ref: "plan.md#direction-draft-phases" },
+    { id: "2-7", phase: 2, section: "2", title: "Smoke test that the app starts, in CI under a virtual display", status: "open", needs: ["2-1", "1.5-1"], effort: 1, ref: "plan.md#direction-draft-phases" },
+
+    // ---------- Phase 3: decouple ----------
+    { id: "3-1", phase: 3, section: "3", title: "Move logging to a standard API", status: "open", needs: ["2-7"], effort: 2, ref: "plan.md#direction-draft-phases" },
+    { id: "3-2", phase: 3, section: "3", title: "Replace the static globals with an explicit context", status: "open", needs: ["2-5", "2-6", "2-7"], effort: 8,
+      notes: "The biggest step of phase 3: most classes reach for the globals.", ref: "plan.md#direction-draft-phases" },
+    { id: "3-3", phase: 3, section: "3", title: "Each module registers its own file types and panels (`ServiceLoader`)", status: "open", needs: ["3-2", "1.3-7"], effort: 4,
+      notes: "The init file then no longer names neuro's classes.", ref: "plan.md#direction-draft-phases" },
+    { id: "3-4", phase: 3, section: "3", title: "Split the file readers and writers from their dialogs", status: "open", needs: ["2-6"], effort: 5, ref: "plan.md#direction-draft-phases" },
+
+    // ---------- Phase 4: separate model and view ----------
+    { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10, ref: "plan.md#direction-draft-phases" },
+    { id: "4-2", phase: 4, section: "4", title: "Simplify the event and update model", status: "open", needs: ["3-2"], effort: 8, ref: "plan.md#direction-draft-phases" },
+    { id: "4-3", phase: 4, section: "4", title: "Fix the open rendering bugs", status: "open", needs: ["4-1", "4-2"], effort: 5, ref: "plan.md#direction-draft-phases" },
+
+    // ---------- Phase 5: new 3D backend ----------
+    { id: "5-1", phase: 5, section: "5", title: "Prototype the finalists", status: "open", needs: ["4-1"], effort: 8, ref: "3d-options.md" },
+    { id: "dec-3d", phase: 5, section: "dec", type: "decision", title: "Choose the 3D library", status: "open", needs: ["5-1"], effort: 0.5, ref: "3d-options.md" },
+    { id: "5-3", phase: 5, section: "5", title: "Migrate to the new backend, one window type at a time", status: "open", needs: ["dec-3d"], effort: 20,
+      notes: "Also settles licence question 2: the last two files under Sun's example licence go with Java 3D.", ref: "plan.md#direction-draft-phases" },
+
+    // ---------- Phase 6: modernize and develop ----------
+    { id: "6-1", phase: 6, section: "6", title: "Replace the ageing dependencies, one at a time", status: "open", needs: ["2-6"], effort: 8,
+      notes: "POI 3.10.1, JUNG, Jama, SGT and the rest. Each is a one-line change in the POM, plus its fixes.", ref: "plan.md#direction-draft-phases" },
+    { id: "6-2", phase: 6, section: "6", title: "Refresh the UI with FlatLaf", status: "open", effort: 4, ref: "plan.md#direction-draft-phases" },
+    { id: "6-3", phase: 6, section: "6", title: "Native installers with a bundled OpenJDK runtime (`jpackage`)", status: "open", needs: ["1.6-1"], effort: 3, ref: "plan-phase-0-1.md#16-packaging-minimal" },
+    { id: "6-4", phase: 6, section: "6", title: "New features", status: "open", effort: null, notes: "Open-ended, so not scheduled.", ref: "plan.md#direction-draft-phases" },
+  ],
+};
