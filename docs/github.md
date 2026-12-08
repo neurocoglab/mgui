@@ -1,6 +1,6 @@
 # GitHub: repository settings, and why
 
-Status: 2026-12-04. The settings live on GitHub, not in the repository, so this file records them. When a setting changes, change this file in the same pull request.
+Status: 2026-12-08. The settings live on GitHub, not in the repository, so this file records them. When a setting changes, change this file in the same pull request.
 
 ## Access
 - The repository is [neurocoglab/mgui](https://github.com/neurocoglab/mgui). The organisation is on the GitHub Team plan.
@@ -46,6 +46,13 @@ The repository went public on 2026-12-08, which makes these free.
 - **Not on yet: code scanning (CodeQL),** static analysis that flags security bugs in the code. It is free for public repositories too.
 
 While the repository was private, secret scanning and code scanning would have been paid add-ons (GitHub Secret Protection, $19, and GitHub Code Security, $30, a month per active committer, as of December 2026). **Decided 2026-12-04: nothing is bought**, so they waited for the repository to go public.
+
+## GitHub Pages (on since 2026-12-08)
+- Pages serves the `docs` folder of `main` at https://neurocoglab.github.io/mgui/, so the [tracker](tracker/index.html) is online at https://neurocoglab.github.io/mgui/tracker/.
+- GitHub's own workflow, `pages-build-deployment`, publishes it after every push to `main`. A merged change is online a minute or two later.
+  - Its first run passed the rule that actions be pinned to commit IDs, so no workflow of our own is needed.
+- GitHub also runs Jekyll over the folder, so the Markdown docs become pages too, such as `plan.html`. That publishes nothing new, because the repository is public. To link to a doc, link to it in the repository.
+- HTTPS is enforced.
 
 ## Actions minutes
 - In a private repository, workflows use the Team plan's included compute: $18 worth a month, about 3,000 minutes on Linux.
