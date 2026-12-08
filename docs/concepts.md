@@ -156,6 +156,19 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Notices.** Permissive licences ask for one thing: keep the copyright notice and the licence text with the code. That is why `jung/license.txt` and [THIRD-PARTY.md](../THIRD-PARTY.md) exist.
 - **What the review found.** The repository holds more code by others than was credited, and some of it carried ModelGUI's own header. A header records who owns the code, so it must never be replaced. Six open questions go to phase 1.2.
 
+### OpenJDK, not Oracle's JDK
+- **What it is.** Java is developed in the open as *OpenJDK*, under the GPL version 2 with the Classpath exception. Several vendors build it and give it away for any use: Eclipse Temurin, Microsoft, Amazon Corretto, Azul Zulu, Red Hat. *Oracle JDK* is Oracle's own build of the same code, under Oracle's licence.
+- **Same code, different terms.** The classes that the `GridSampleModel` test relied on are identical in Oracle JDK 17.0.12 and OpenJDK 17.0.12. Only the header differs.
+  - Oracle's reads "ORACLE PROPRIETARY/CONFIDENTIAL. Use is subject to license terms".
+  - OpenJDK's gives the GPL.
+- **Why Oracle's terms are a problem.** They have changed several times, and each version's free updates end.
+  - Oracle JDK 8 updates after 1.8.0_202 (January 2019), and Oracle JDK 17 updates after 17.0.12 (July 2024), come under Oracle's OTN licence. It is free for personal use and development, but production use needs a paid subscription.
+  - A free program shouldn't make its users check terms like these.
+- **The trap of the last free update.** Staying on it means no more security fixes.
+  - The old Eclipse setup used Oracle JDK 1.8.0_202, and this machine's JDK 17 is Oracle's 17.0.12: in each case the last update under free terms.
+  - 17.0.12 has had no security fixes since October 2024. OpenJDK builds get them, free.
+- **What it changes here.** ModelGUI targets OpenJDK 21 (decision D4 in the [plan](plan-phase-0-1.md)), CI builds with Temurin, and installers (phase 6) bundle an OpenJDK runtime, whose licence allows that.
+
 ### A changelog for people, a history for developers
 - **What it is.** `CHANGELOG.md` lists, per release, what changed for the people who *use* ModelGUI: Added, Changed, Fixed, Removed, Security. The git history records every change for the people who *work on* it.
 - **Why both.** Someone deciding whether to upgrade wants "what changes for me?", not two hundred commit messages.

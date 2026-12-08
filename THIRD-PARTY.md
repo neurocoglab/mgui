@@ -17,6 +17,10 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | Part of `PostRenderingCanvas3D` | `mgui-core/trunk/src/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
 | `StrokeSample`, from JCommon | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
 
+## The Java runtime
+
+ModelGUI runs on OpenJDK, for example Eclipse Temurin. OpenJDK is under the GPL version 2 with the Classpath exception, which lets programs under any licence run on it. Oracle's own JDK builds are the same code under Oracle's terms, and are not the target. Installers that bundle a runtime (phase 6) bundle an OpenJDK build, with its licence.
+
 ## Libraries
 
 The versions are those of the 1.0.32 release. None of these jars is in the repository; phase 1.2 takes them from Maven Central, or from a `third-party/` folder with their licence files.

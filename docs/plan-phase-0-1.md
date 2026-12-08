@@ -35,7 +35,7 @@ Status: decisions D1–D7 confirmed 2026-12-03. Phase 0 is in progress: 0.3 and 
   - mgui-minc exists only as a Bazaar branch, and Bazaar isn't installed.
 - `bin/src.zip` is the JDK's own source, not ModelGUI's, so it can be ignored.
 
-**Tools on this machine:** JDK 8, 17 and 24 (17 is on the PATH), plus git, the GitHub CLI and Python. No Maven or Gradle.
+**Tools on this machine:** Oracle JDK 8 (1.8.0_202), 17 (17.0.12, on the PATH) and 24, and OpenLogic's OpenJDK 8, plus git, the GitHub CLI and Python. No Maven or Gradle.
 
 ---
 
@@ -48,7 +48,7 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
 | D1 | Repository layout | **One new multi-module repository**, with the full git history of mgui-core, mgui-exec and mgui-neuro imported, plus the mgui-minc sources | During the overhaul, changes to core ripple into neuro. One repository lets them land together, with one build and one CI. |
 | D2 | Where the repository lives | The repository *is* the base folder. Keep the working copy at a local, non-synced path (confirmed: `Documents\java\mgui`), with GitHub as the backup, and move `docs/` into the repository. | git and OneDrive can conflict. If you'd rather stay in OneDrive, it is workable on a single machine. |
 | D3 | Build tool | **Maven**, with the Maven wrapper (`mvnw`) committed | It is declarative and conventional, Eclipse imports it natively, and nothing needs installing because the wrapper downloads Maven. |
-| D4 | Java version | **Java 21 LTS** as the target, with CI also run on 25 LTS | Java3D and JOGL are widely used on 21. Moving to 25 later is trivial. JDK 17, already installed, works for the first steps. |
+| D4 | Java version | **OpenJDK 21 LTS** as the target, e.g. Eclipse Temurin, with CI also run on 25 LTS. Not Oracle's JDK builds (confirmed 2026-12-04). | Java3D and JOGL are widely used on 21. Moving to 25 later is trivial. JDK 17, already installed, works for the first steps. OpenJDK builds are free for any use, and may be bundled with ModelGUI; Oracle's terms are not ([concepts](concepts.md#openjdk-not-oracles-jdk)). |
 | D5 | Version and naming | `2.0.0-SNAPSHOT`. **Keep the `mgui.*` package names** for now. | 2.0 signals the reorganization. Renaming packages would touch every file for no functional gain, so it is deferred. |
 | D6 | Library versions in phase 1 | **The same versions as today** wherever they are on Maven Central, then upgrade one at a time in later phases. Exception: Java3D and JOGL must move to 1.7.2 and 2.6.0. | Keeps "it builds" separate from "it behaves differently". |
 | D7 | GitHub | Create a new repository, e.g. `neurocoglab/mgui`. Archive the three old repositories, with a pointer in their READMEs, once the new one builds. | The old history stays readable, and there is one place for issues. The 13 open issues would move over. |
@@ -149,13 +149,15 @@ Make each item its own commit, so any one can be reverted.
 ## Phase 1: build and run
 
 **Done when:**
-- `mvnw verify` passes in CI on Windows, macOS and Linux with JDK 21.
+- `mvnw verify` passes in CI on Windows, macOS and Linux with OpenJDK 21.
 - The app starts from a fresh clone with one command and passes the smoke checklist (1.4) on Windows and at least one other OS.
 - Every dependency either comes from Maven Central or is a documented, vendored third-party jar.
 - A downloadable zip is attached to a GitHub pre-release.
 
 ### 1.1 Toolchain
-- [ ] Install JDK 21, e.g. Eclipse Temurin. JDK 17 is fine until then.
+- [ ] Install OpenJDK 21, e.g. Eclipse Temurin.
+  - Until then, the installed Oracle JDK 17.0.12 is fine for trial compiles, because its code is OpenJDK's.
+  - It has had no security fixes since October 2024, so replace it rather than keep it.
 - [ ] Commit the Maven wrapper (`mvnw`, `mvnw.cmd`), so Maven never needs installing.
 - [ ] Check that the project imports cleanly in Eclipse (m2e) and in VS Code (the Java extension pack reads Maven).
 
@@ -254,7 +256,7 @@ mgui/                      ← repository root (the base folder)
 - [ ] Run the checklist on Windows, then on macOS (Apple Silicon is the most likely to have problems) and Linux.
 
 ### 1.5 Continuous integration
-- [ ] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with JDK 21 and 25.
+- [ ] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with OpenJDK 21 and 25 (Temurin, through GitHub's own `actions/setup-java`).
   - CI machines have no screen, so CI compiles and runs the non-GUI tests only.
   - A Linux startup smoke test under a virtual display (`xvfb`) can come later.
   - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
@@ -267,7 +269,7 @@ mgui/                      ← repository root (the base folder)
 - [ ] The build produces a zip (maven-assembly) with `lib/`, the runtime assets and start scripts for Windows, macOS and Linux, including the JVM flags from 1.4.
   - This replaces `mgui.build.Build` and the hand-made bundles.
 - [ ] Attach the zip to a GitHub **pre-release** (`2.0.0-alpha.1`). This replaces `resources.modelgui.org`, which is offline.
-- [ ] Later (phase 6): native installers with a bundled Java runtime via `jpackage`.
+- [ ] Later (phase 6): native installers with a bundled OpenJDK runtime via `jpackage`. OpenJDK's licence allows that; the installer ships the licence with it.
 
 ---
 
