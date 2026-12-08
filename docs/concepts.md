@@ -178,3 +178,27 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Report security problems privately
 - **What it is.** `SECURITY.md` asks people to report a vulnerability privately, not in a public issue. The maintainer fixes it, and only then is it published, as a security advisory. This is called *coordinated disclosure*.
 - **Why.** A public report tells attackers about the problem before users can install the fix.
+
+## Planning the work
+
+### Action items as a dependency graph
+- **What it is.** Each action item lists the items that must be finished before it can start: its *dependencies*. Together the items and their dependencies form a graph.
+- **What the graph answers.**
+  - What can start now: an item whose dependencies are all done. Everything else is blocked, and the graph says by what.
+  - What a delay holds up: the items that depend on a late one, directly or through others. The POMs (1.3) are an example: CI, the run command, the tests and the archiving of the old repositories all wait for them.
+  - In what order to work: with one person doing the work, the total effort sets the finish date. The dependencies set the order.
+- **What it changed.** The [tracker](tracker/index.html) holds the items, in `docs/tracker/data.js`. An open item shows as blocked until its dependencies are done, without anyone having to mark it.
+- **One cost.** The plan's checkboxes and the tracker's statuses say the same thing twice. This duplication is accepted for now: the plan explains, the tracker counts. A pull request that finishes a task updates both.
+
+### Do the riskiest step first
+- **What it is.** When one step could overturn the plan, take it as early as its dependencies allow. A short, throwaway experiment that answers one question is called a *spike*.
+- **Why.** Whether Java3D and JOGL run on JDK 21 decides how phase 1 goes. It is better to find out in January, before the build is written around them, than in April.
+- **Here.** The spike (1.4) is scheduled straight after the JDK is installed, ahead of the Maven build. It needs only the jars, not the build.
+
+### Estimates: add a buffer, then check them
+- **The problem.** Estimates of software work are usually too low. People estimate the work they can foresee, and the surprises come on top.
+- **What the timetable does about it.**
+  - Every estimate gets a buffer: 25% by default.
+  - The timetable gives a range, at 1 and at 2 days a week, not a single date.
+  - The rough estimates, phases 3 to 5, are estimated again when each phase gets its detailed plan.
+- **Checking them.** When a task is done, record the days it took (`spent`) next to its estimate. After a few tasks, the tracker shows the ratio. A ratio of 1.4 means the buffer should be +40%. Measured this way, the timetable gets more accurate as the work goes on.

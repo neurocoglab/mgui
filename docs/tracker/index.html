@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ModelGUI revision: tracker</title>
+<style>
+:root {
+  --bg: #f6f6f3; --panel: #ffffff; --ink: #1c1c1e; --muted: #6a6a70; --line: #e2e2de; --code: #f1f1ed; --grid: #ececea;
+  --accent: #2457c5; --hover: #f3f6fd; --flash: #fff6c7;
+  --run: #1f55c0; --run-bg: #e5edfc; --ready: #9a4a00; --ready-bg: #ffeed9;
+  --blocked: #66666c; --blocked-bg: #ececea; --wait: #6a3fb3; --wait-bg: #efe8fb;
+  --done: #2c7443; --done-bg: #e3f2e7; --bad: #bf2626; --bad-bg: #fde7e7;
+  --series-1: #257de0; --series-1-hi: #1b64be;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416; --panel: #1d1d20; --ink: #e9e9ec; --muted: #9b9ba3; --line: #323237; --code: #26262a; --grid: #2a2a2e;
+    --accent: #84a8ff; --hover: #23283a; --flash: #4a4220;
+    --run: #93b5ff; --run-bg: #1f2a44; --ready: #ffb36b; --ready-bg: #3a2915; --blocked: #a3a3aa; --blocked-bg: #29292d;
+    --wait: #c6a9ff; --wait-bg: #2c2441; --done: #82d39d; --done-bg: #1c3325; --bad: #ff8686; --bad-bg: #3e1f1f;
+    --series-1: #338ced; --series-1-hi: #519ced;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+a { color: var(--accent); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 12.5px; background: var(--code); padding: 0 4px; border-radius: 4px; }
+header { padding: 16px 24px 8px; max-width: 1560px; margin: 0 auto; }
+header h1 { font-size: 20px; margin: 0 0 4px; }
+.sub { color: var(--muted); font-size: 13px; }
+.sub b { color: var(--ink); font-weight: 600; }
+main { padding: 0 24px 48px; max-width: 1560px; margin: 0 auto; }
+.errors { background: var(--bad-bg); color: var(--bad); border-radius: 8px; padding: 8px 12px; margin: 8px 0; font-size: 13px; }
+.errors:empty { display: none; }
+button { font: inherit; font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); cursor: pointer; }
+button:hover { background: var(--hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* milestones */
+.milestones { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.ms-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px 8px; cursor: pointer; display: flex; flex-direction: column; }
+.ms-card:hover { background: var(--hover); }
+.ms-card .hd { display: flex; justify-content: space-between; gap: 6px; font-size: 11.5px; line-height: 18px; }
+.ms-card .id { font: 600 11.5px/18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+.ms-card .w { font-size: 12.5px; font-weight: 600; margin: 1px 0 4px; flex: 1; }
+.ms-card .p { font-size: 12.5px; }
+.ms-card .tg { font-size: 12px; color: var(--muted); }
+.ms-card .k { color: var(--muted); }
+.ms-card .late { color: var(--bad); font-weight: 600; }
+.ms-card .ok { color: var(--done); font-weight: 600; }
+.ms-card .unk { color: var(--muted); }
+.ms-card.next { border-color: var(--ready); box-shadow: inset 3px 0 0 var(--ready); }
+.ms-card.done { opacity: .6; }
+
+/* top panels */
+.top { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; margin-bottom: 16px; }
+@media (max-width: 980px) { .top { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.panel + .panel { margin-top: 12px; }
+.panel[hidden] + .panel { margin-top: 0; }
+.panel h2 { font-size: 15px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.panel h2 .count { font-weight: 400; color: var(--muted); font-size: 13px; }
+.panel h2 .more { margin-left: auto; font-size: 12.5px; font-weight: 400; }
+.panel.you { border-left: 3px solid var(--wait); }
+ol.next, ul.mini { margin: 0; padding: 0; list-style: none; }
+ol.next { counter-reset: n; }
+ol.next li { counter-increment: n; position: relative; padding: 8px 8px 8px 38px; border-radius: 8px; cursor: pointer; }
+ol.next li::before { content: counter(n); position: absolute; left: 8px; top: 9px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ready-bg); color: var(--ready); font-weight: 700; font-size: 12.5px; text-align: center; line-height: 22px; }
+ol.next li.progress::before { background: var(--run-bg); color: var(--run); }
+ol.next li.empty { padding-left: 8px; cursor: default; }
+ol.next li.empty::before { content: none; }
+ol.next li:hover, ul.mini li:hover { background: var(--hover); }
+ol.next li.empty:hover, ul.mini li.empty:hover { background: none; }
+ol.next .t { font-weight: 600; }
+.meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.meta .nt { flex-basis: 100%; }
+ul.mini li { padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+ul.mini .t { font-weight: 500; }
+.empty { color: var(--muted); font-size: 13px; padding: 4px 0; }
+.wk { color: var(--ink); }
+.wk.now { color: var(--ready); font-weight: 600; }
+
+/* chips */
+.chip { display: inline-block; font-size: 11.5px; line-height: 18px; padding: 0 7px; border-radius: 9px; white-space: nowrap; font-weight: 600; }
+.s-progress { background: var(--run-bg); color: var(--run); }
+.s-open { background: var(--ready-bg); color: var(--ready); }
+.s-blocked { background: var(--blocked-bg); color: var(--blocked); }
+.s-done { background: var(--done-bg); color: var(--done); }
+.s-outside { background: var(--bad-bg); color: var(--bad); }
+.type { display: inline-block; font-size: 11.5px; line-height: 18px; padding: 0 7px; border-radius: 4px; border: 1px solid var(--line); white-space: nowrap; color: var(--ink); }
+.type.t-decision { border-color: var(--wait); color: var(--wait); }
+.type.t-ask { border-color: var(--ready); color: var(--ready); }
+.type.t-you { border-color: var(--run); color: var(--run); }
+.idchip { white-space: nowrap; font: 600 11.5px/18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); }
+a.dep { text-decoration: none; font: 600 11.5px/18px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 0 6px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+a.dep.met { background: transparent; color: var(--muted); font-weight: 400; }
+a.pr { font-size: 12px; white-space: nowrap; }
+.od { color: var(--bad); font-weight: 600; }
+
+/* timetable */
+.tt { margin-bottom: 16px; }
+.tt-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 12.5px; color: var(--muted); margin: 2px 0 6px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin-left: 6px; vertical-align: middle; }
+.seg button { border: 0; border-radius: 0; padding: 3px 10px; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.tt-note { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
+.tt-note b { color: var(--ink); font-weight: 600; }
+.gantt { --lab: 210px; position: relative; font-size: 12px; margin-top: 4px; padding-bottom: 18px; }
+@media (max-width: 700px) { .gantt { --lab: 130px; } }
+.g-axis { position: relative; height: 20px; margin-left: var(--lab); }
+.g-axis span { position: absolute; top: 0; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; padding-left: 3px; }
+.g-grid { position: absolute; top: 20px; bottom: 18px; left: var(--lab); right: 0; pointer-events: none; }
+.g-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+.g-grid i.yr { background: var(--line); }
+.g-grid i.today { background: var(--ink); opacity: .55; }
+.g-grid span.today { position: absolute; bottom: -18px; transform: translateX(-50%); font-size: 11px; line-height: 16px; color: var(--ink); background: var(--panel); padding: 0 3px; }
+.g-row { display: grid; grid-template-columns: var(--lab) minmax(0, 1fr); align-items: center; height: 28px; position: relative; }
+.g-lab { padding-right: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.g-lab .k { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.g-track { position: relative; height: 28px; }
+.g-bar { position: absolute; top: 9px; height: 10px; min-width: 4px; padding: 0; border: 0; border-radius: 5px; background: var(--series-1); cursor: pointer; }
+.g-bar::after { content: ""; position: absolute; inset: -7px -6px; }
+.g-bar:hover, .g-bar:focus-visible { background: var(--series-1-hi); }
+.g-bar.cut { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.g-ms { position: absolute; top: 8px; width: 12px; height: 12px; margin-left: -6px; padding: 0; transform: rotate(45deg); background: var(--ink); border: 2px solid var(--panel); border-radius: 2px; cursor: pointer; z-index: 2; }
+.g-ms::after { content: ""; position: absolute; inset: -7px; }
+.g-ms.target { background: var(--panel); border: 1.5px solid var(--muted); cursor: default; z-index: 1; width: 10px; height: 10px; margin-left: -5px; top: 9px; }
+.g-ms.target::after { content: none; }
+.g-msl { position: absolute; top: 6px; font-size: 11px; line-height: 16px; color: var(--muted); background: var(--panel); padding: 0 3px; border-radius: 3px; white-space: nowrap; pointer-events: none; z-index: 2; }
+.g-later { font-size: 12.5px; color: var(--muted); margin: 6px 0 0; }
+.g-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-top: 8px; align-items: center; }
+.g-legend .sw { display: inline-block; vertical-align: middle; margin-right: 5px; }
+.g-legend .sw.bar { width: 18px; height: 10px; border-radius: 5px; background: var(--series-1); }
+.g-legend .sw.ms { width: 9px; height: 9px; transform: rotate(45deg); background: var(--ink); margin: 0 7px 0 3px; }
+.g-legend .sw.tg { width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid var(--muted); margin: 0 7px 0 3px; }
+.g-legend .sw.td { width: 1px; height: 12px; background: var(--ink); opacity: .55; margin: 0 7px 0 4px; }
+details.bym { margin-top: 10px; }
+details.bym summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+table.bym { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 12.5px; }
+table.bym td { border-top: 1px solid var(--line); padding: 5px 8px 5px 0; vertical-align: top; }
+table.bym td.m { white-space: nowrap; font-weight: 600; width: 1%; }
+table.bym td.c { white-space: nowrap; color: var(--muted); width: 1%; font-variant-numeric: tabular-nums; }
+table.bym .it { display: inline-block; margin: 0 12px 2px 0; }
+table.bym .msn { color: var(--ink); font-weight: 600; }
+.tip { position: fixed; z-index: 10; max-width: 380px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.14); padding: 8px 10px; font-size: 12.5px; pointer-events: none; }
+.tip .v { font-weight: 700; font-size: 13px; }
+.tip .l { color: var(--muted); margin-bottom: 4px; }
+.tip ul { margin: 4px 0 0; padding-left: 16px; }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin: 18px 0 8px; }
+.filters label { display: flex; flex-direction: column; font-size: 11.5px; color: var(--muted); gap: 2px; }
+.filters select, .filters input { font: inherit; font-size: 13px; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); }
+.filters input[type=search] { width: 220px; }
+.filters .sp { flex: 1; }
+.shown { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+
+/* table */
+.tablewrap { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+table.tasks { width: 100%; border-collapse: collapse; }
+table.tasks th { position: sticky; top: 0; z-index: 1; background: var(--panel); text-align: left; font-size: 12px; font-weight: 600; color: var(--muted);
+  padding: 8px 8px; border-bottom: 1px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap; }
+table.tasks th.nosort { cursor: default; }
+table.tasks th .arr { font-size: 10px; margin-left: 3px; }
+table.tasks td { padding: 7px 8px; border-top: 1px solid var(--line); vertical-align: top; font-size: 13px; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--hover); }
+tr.row.is-done td { color: var(--muted); }
+tr.row.flash td { background: var(--flash); transition: background .6s; }
+tr.row.open td { background: var(--hover); border-bottom: 0; }
+td.x { width: 26px; padding-right: 0; }
+button.exp { border: 0; background: none; padding: 0 2px; font-size: 12px; color: var(--muted); width: 18px; }
+button.exp:hover { background: none; color: var(--ink); }
+td .ti { font-weight: 500; }
+td .no { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+td.ph, td.ef, td.wn { white-space: nowrap; }
+td.ef, th.ef { text-align: right; font-variant-numeric: tabular-nums; }
+td.wn .to { font-size: 12px; color: var(--muted); }
+td.nd { min-width: 110px; }
+td.nd a.dep { margin: 0 3px 3px 0; display: inline-block; }
+td .ti, td .no, .deps, .det-h { overflow-wrap: anywhere; }
+tr.detail > td { padding: 0 8px 14px 34px; background: var(--hover); border-top: 0; }
+.det { display: grid; gap: 8px; font-size: 13px; }
+.det-h { color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.det-h b { color: var(--ink); }
+.banner { font-size: 12.5px; padding: 6px 10px; border-radius: 6px; background: var(--bad-bg); color: var(--bad); }
+.deps { font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+.deps .k { color: var(--muted); margin-right: 2px; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 6px 14px; border-radius: 8px;
+  font-size: 13px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: .92; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ModelGUI revision: tracker</h1>
+  <div class="sub" id="asof"></div>
+</header>
+<main>
+  <div class="errors" id="errors"></div>
+  <div class="milestones" id="milestones"></div>
+
+  <div class="top">
+    <div>
+      <section class="panel">
+        <h2>Up next <span class="count" id="next-count"></span><a class="more" href="#" id="show-open">show everything not done in the table</a></h2>
+        <ol class="next" id="next"></ol>
+      </section>
+    </div>
+    <div>
+      <section class="panel you"><h2>Waiting on you <span class="count" id="you-count"></span></h2><ul class="mini" id="you"></ul></section>
+      <section class="panel" id="outside-panel" hidden><h2>Blocked by something outside</h2><ul class="mini" id="outside"></ul></section>
+      <section class="panel"><h2>Recently done</h2><ul class="mini" id="recent"></ul></section>
+    </div>
+  </div>
+
+  <section class="panel tt" id="timetable">
+    <h2>Timetable <span class="count" id="tt-sum"></span></h2>
+    <div class="tt-controls">
+      <span>Days a week<span class="seg" id="seg-pw"></span></span>
+      <span>Buffer<span class="seg" id="seg-buf"></span></span>
+      <span>Show<span class="seg" id="seg-range"></span></span>
+    </div>
+    <div class="tt-note" id="tt-note"></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="g-later" id="g-later"></div>
+    <div class="g-legend">
+      <span><span class="sw bar"></span>planned work, one row per section (click a bar to list its tasks)</span>
+      <span><span class="sw ms"></span>milestone, projected</span>
+      <span><span class="sw tg"></span>milestone, target</span>
+      <span><span class="sw td"></span>today</span>
+    </div>
+    <details class="bym" id="bym"><summary>Month by month</summary><div id="bym-inner"></div></details>
+  </section>
+
+  <div class="filters" id="filters">
+    <label>Search<input type="search" id="f-q" placeholder="id, task, note…"></label>
+    <label>Phase<select id="f-phase"></select></label>
+    <label>Section<select id="f-section"></select></label>
+    <label>Status<select id="f-status"></select></label>
+    <label>Type<select id="f-type"></select></label>
+    <label>Projected<select id="f-when"></select></label>
+    <button id="reset">Reset filters</button>
+    <span class="sp"></span>
+    <button id="expand-all">Expand shown</button>
+    <button id="collapse-all">Collapse all</button>
+  </div>
+  <div class="shown" id="shown"></div>
+  <div class="tablewrap">
+    <table class="tasks">
+      <thead><tr id="thead"></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</main>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  "use strict";
+  const LS_KEY = "mgui-tracker-ui-v1";
+  const STATUS = {
+    progress: { label: "In progress", rank: 0 },
+    open:     { label: "Open", rank: 1 },
+    blocked:  { label: "Blocked", rank: 2 },
+    done:     { label: "Done", rank: 3 },
+  };
+  const TYPES = {
+    decision: { label: "Decision", rank: 0, hint: "A decision only you can take" },
+    ask:      { label: "Your go-ahead", rank: 1, hint: "An outward-facing step: it waits for your go-ahead (CLAUDE.md)" },
+    you:      { label: "Only you", rank: 2, hint: "Hands-on: only you can do it" },
+    task:     { label: "Task", rank: 3, hint: "" },
+  };
+  const PW_OPTS = [1, 1.5, 2];
+  const BUF_OPTS = [[0, "none"], [0.25, "+25%"], [0.5, "+50%"]];
+  const RANGE_OPTS = [["6m", "6 months"], ["1y", "1 year"], ["all", "everything"]];
+  const DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const NEXT_MAX = 6;
+  const $ = (id) => document.getElementById(id);
+
+  // ---------- dates ----------
+  const isoLocal = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const parseISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d || 1); };
+  const addDays = (s, n) => { const d = parseISO(s); d.setDate(d.getDate() + n); return isoLocal(d); };
+  const qp = new URLSearchParams(location.search);
+  const TODAY = /^\d{4}-\d{2}-\d{2}$/.test(qp.get("today") || "") ? qp.get("today") : isoLocal(new Date());
+  const THIS_YEAR = +TODAY.slice(0, 4);
+  const mondayOf = (s) => { const d = parseISO(s); return addDays(s, -((d.getDay() + 6) % 7)); };
+  const START_MON = mondayOf(TODAY);   // the projection starts with this week
+  const fmtDay = (s) => { const d = parseISO(s); return DOW[d.getDay()] + " " + d.getDate() + " " + MON[d.getMonth()] + (d.getFullYear() !== THIS_YEAR ? " " + d.getFullYear() : ""); };
+  const fmtDM = (d) => d.getDate() + " " + MON[d.getMonth()] + (d.getFullYear() !== THIS_YEAR ? " " + d.getFullYear() : "");
+  const fmtMonth = (d) => MON[d.getMonth()] + " " + d.getFullYear();
+  const monthOf = (ym) => { const [y, m] = ym.split("-").map(Number); return new Date(y, m - 1, 1); };
+  const addMonths = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, 1);
+  // Projected times are in weeks from START_MON, fractional: 2.5 is Thursday of the week after next.
+  const WEEK_MS = 7 * 864e5;
+  const dateAt = (t) => new Date(parseISO(START_MON).getTime() + t * WEEK_MS);
+  const weekIdx = (t, isEnd) => isEnd ? Math.max(0, Math.ceil(t - 1e-9) - 1) : Math.floor(t + 1e-9);
+  function weekText(i) {
+    if (i === 0) return "this week";
+    if (i === 1) return "next week";
+    return "w/c " + fmtDM(parseISO(addDays(START_MON, 7 * i)));
+  }
+  const fmtDays = (x) => (Math.round(x * 100) / 100) + " d";
+
+  // ---------- text ----------
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function md(s) {
+    return String(s == null ? "" : s).split("`").map((p, i) => i % 2
+      ? "<code>" + esc(p) + "</code>"
+      : esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*([^*\s][^*]*?)\*/g, "<i>$1</i>")).join("");
+  }
+  const plainText = (s) => String(s == null ? "" : s).replace(/[`*]/g, "");
+
+  // ---------- UI state ----------
+  const defaultFilters = () => ({ q: "", phase: "", section: "", status: "notdone", type: "", when: "" });
+  function loadUI() {
+    const u = { f: defaultFilters(), sort: { key: "when", dir: 1 }, open: [], pw: null, buf: null, range: "all" };
+    try {
+      const s = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+      if (s) {
+        Object.assign(u.f, s.f || {});
+        if (s.sort) u.sort = s.sort;
+        if (Array.isArray(s.open)) u.open = s.open;
+        if (PW_OPTS.includes(s.pw)) u.pw = s.pw;
+        if (BUF_OPTS.some((o) => o[0] === s.buf)) u.buf = s.buf;
+        if (RANGE_OPTS.some((o) => o[0] === s.range)) u.range = s.range;
+      }
+    } catch (e) { /* ignore */ }
+    if (qp.get("pw")) u.pw = +qp.get("pw");
+    if (qp.get("buf")) u.buf = +qp.get("buf");
+    if (qp.get("range")) u.range = qp.get("range");
+    return u;
+  }
+  let ui = loadUI();
+  const saveUI = () => { try { localStorage.setItem(LS_KEY, JSON.stringify(ui)); } catch (e) { /* ignore */ } };
+  const isOpen = (id) => ui.open.includes(id);
+
+  // ---------- model ----------
+  let M = null;
+
+  function build() {
+    const D = window.TRACKER_DATA;
+    const errors = [];
+    if (!D || !Array.isArray(D.tasks)) return { errors: ["data.js did not load (window.TRACKER_DATA missing)"], tasks: [], byId: {}, D: { phases: [] }, ms: [], secKeys: [], secNames: {} };
+    // sections: [key, name] pairs, in the order the timetable shows them
+    const secPairs = Array.isArray(D.sections) ? D.sections : [];
+    if (!Array.isArray(D.sections)) errors.push("sections should be a list of [key, name] pairs");
+    const secKeys = secPairs.map((p) => p[0]), secNames = Object.fromEntries(secPairs);
+    const tasks = D.tasks.map((t, i) => Object.assign({}, t, { order: i, type: t.type || "task", needs: t.needs || [], unblocks: [] }));
+    const byId = {};
+    tasks.forEach((t) => { if (byId[t.id]) errors.push("duplicate id " + t.id); byId[t.id] = t; });
+    tasks.forEach((t) => {
+      if (!STATUS[t.status]) errors.push(t.id + ': unknown status "' + t.status + '"');
+      if (!TYPES[t.type]) errors.push(t.id + ': unknown type "' + t.type + '"');
+      if (!secKeys.includes(t.section)) errors.push(t.id + ': unknown section "' + t.section + '"');
+      if (!(t.phase >= 0 && t.phase < (D.phases || []).length)) errors.push(t.id + ": unknown phase " + t.phase);
+      if (t.status !== "done" && !("effort" in t)) errors.push(t.id + ": no effort (use null for open-ended)");
+      if (t.status === "blocked" && !t.blockedBy) errors.push(t.id + ": blocked needs blockedBy (what it waits for)");
+      if (t.status === "done" && t.doneOn && t.doneOn > TODAY) errors.push(t.id + ": doneOn is in the future");
+      t.needs.forEach((n) => { const d = byId[n]; if (d) d.unblocks.push(t.id); else errors.push(t.id + ": needs unknown task " + n); });
+    });
+    tasks.forEach((t) => {
+      t.unmet = t.needs.filter((n) => !byId[n] || byId[n].status !== "done");
+      t.outside = t.status === "blocked";
+      t.dstatus = t.status === "done" ? "done" : t.status === "progress" ? "progress" : t.status === "blocked" || t.unmet.length ? "blocked" : "open";
+      t.left = t.status === "done" || t.effort == null ? 0 : t.status === "progress" && t.left != null ? t.left : t.effort;
+      t.search = [t.id, t.title, t.notes, t.blockedBy, t.section, secNames[t.section], (D.phases || [])[t.phase], TYPES[t.type] && TYPES[t.type].label,
+        STATUS[t.dstatus] && STATUS[t.dstatus].label, t.pr ? "#" + t.pr : ""].join(" \u0001 ").toLowerCase();
+    });
+    const dateOk = (x) => /^\d{4}-\d\d-\d\d$/.test(x) || /^\d\d-\d\d$/.test(x);
+    ((D.capacity || {}).breaks || []).forEach((b, i) => {
+      if (!dateOk(b.from) || !dateOk(b.to) || b.from.length !== b.to.length) errors.push("break " + (i + 1) + ": from and to are both YYYY-MM-DD, or both MM-DD");
+      if (!(b.daysPerWeek >= 0)) errors.push("break " + (i + 1) + ": daysPerWeek missing");
+    });
+    const ms = (D.milestones || []).map((m) => {
+      (m.needs || []).forEach((n) => { if (!byId[n]) errors.push(m.id + ": needs unknown task " + n); });
+      if (m.target && !/^\d{4}-\d{2}$/.test(m.target)) errors.push(m.id + ": target should be YYYY-MM");
+      return Object.assign({}, m, { needs: m.needs || [] });
+    });
+    return { D, tasks, byId, errors, ms, secKeys, secNames };
+  }
+
+  // ---------- projection ----------
+  // One person works through the tasks one after another. Among the tasks whose needs are done
+  // or already placed, take the one in progress, then the lowest phase, then prio, then the
+  // order in data.js. Each takes (days left) × (1 + buffer) of that week's capacity.
+  const settings = () => {
+    const C = (M && M.D.capacity) || {};
+    return { pw: ui.pw != null ? ui.pw : (C.daysPerWeek || 1.5), buf: ui.buf != null ? ui.buf : (C.buffer != null ? C.buffer : 0.25), breaks: C.breaks || [] };
+  };
+  // A break's dates are ISO dates, or MM-DD for one that comes back every year (it may run
+  // over New Year: 12-21 to 01-03). It covers every week whose Monday to Friday it touches.
+  const annual = (b) => /^\d\d-\d\d$/.test(b.from);
+  function breakHits(b, mon, fri) {
+    if (!annual(b)) return mon <= b.to && fri >= b.from;
+    const y = +mon.slice(0, 4);
+    return [y - 1, y].some((yr) => { const a = yr + "-" + b.from, e = (b.to < b.from ? yr + 1 : yr) + "-" + b.to; return mon <= e && fri >= a; });
+  }
+  function breakText(b) {
+    if (!annual(b)) return esc(fmtDM(parseISO(b.from))) + "–" + esc(fmtDM(parseISO(b.to)));
+    const md2 = (x) => { const [m, dd] = x.split("-").map(Number); return dd + " " + MON[m - 1]; };
+    return esc(md2(b.from)) + "–" + esc(md2(b.to)) + " every year";
+  }
+  function makeCalendar(pw, breaks) {
+    const weeks = [];
+    const ensure = (i) => {
+      while (weeks.length <= i) {
+        const k = weeks.length, mon = addDays(START_MON, 7 * k), fri = addDays(mon, 4);
+        let cap = pw;
+        breaks.forEach((b) => { if (breakHits(b, mon, fri)) cap = Math.min(cap, b.daysPerWeek); });
+        weeks.push({ mon, cap, cum: k ? weeks[k - 1].cum + weeks[k - 1].cap : 0 });
+      }
+    };
+    // work-day offset x → time in weeks. A start belongs to the week where work happens next;
+    // an end to the week where it was done.
+    function at(x, isEnd) {
+      for (let i = 0; i < 6000; i++) {
+        ensure(i);
+        const w = weeks[i];
+        if (w.cap <= 0) continue;
+        if (isEnd ? x <= w.cum + w.cap + 1e-9 : x < w.cum + w.cap - 1e-9) return i + Math.max(0, x - w.cum) / w.cap;
+      }
+      return 6000;
+    }
+    return { at, weeks, ensure };
+  }
+  function project() {
+    const S = settings();
+    const cal = makeCalendar(S.pw, S.breaks);
+    const rank = (a, b) => (b.status === "progress") - (a.status === "progress") || a.phase - b.phase || (a.prio || 0) - (b.prio || 0) || a.order - b.order;
+    const placed = new Set();
+    const pending = M.tasks.filter((t) => t.status !== "done" && t.effort != null);
+    M.tasks.forEach((t) => { t.sched = false; t.ws = t.we = t.ts = t.te = null; });
+    let x = 0, seq = 0;
+    while (pending.length) {
+      const ready = pending.filter((t) => t.needs.every((n) => (M.byId[n] && M.byId[n].status === "done") || placed.has(n)));
+      if (!ready.length) break;
+      ready.sort(rank);
+      const t = ready[0];
+      t.ws = x; t.we = x + Math.max(0.05, t.left) * (1 + S.buf); x = t.we;
+      t.ts = cal.at(t.ws, false); t.te = cal.at(t.we, true); t.sched = true; t.seq = seq++;
+      placed.add(t.id); pending.splice(pending.indexOf(t), 1);
+    }
+    M.unsched = M.tasks.filter((t) => t.status !== "done" && !t.sched);
+    M.cal = cal; M.S = S; M.workLeft = x;
+    M.ms.forEach((m) => {
+      const ts = m.needs.map((n) => M.byId[n]).filter(Boolean);
+      m.done = ts.length > 0 && ts.every((t) => t.status === "done");
+      m.doneOn = m.done ? ts.map((t) => t.doneOn || "").sort().pop() : null;
+      m.known = !m.done && ts.every((t) => t.status === "done" || t.sched);
+      const last = ts.filter((t) => t.sched).sort((a, b) => b.te - a.te)[0];
+      m.te = m.known && last ? last.te : null;
+      m.row = last ? last.section : (ts[0] && ts[0].section);
+      m.lastTask = last ? last.id : (ts[ts.length - 1] && ts[ts.length - 1].id);
+      m.late = 0;
+      if (m.te != null && m.target) {
+        // judged by the projected week, as shown: at 1–2 days a week, the day within it means nothing
+        const end = addMonths(monthOf(m.target), 1), mon = parseISO(addDays(START_MON, 7 * weekIdx(m.te, true)));
+        m.late = mon >= end ? Math.floor((mon - end) / WEEK_MS) + 1 : 0;
+      }
+    });
+  }
+
+  // ---------- helpers for rendering ----------
+  const statusChip = (t) => t.outside ? '<span class="chip s-outside" title="' + esc(plainText(t.blockedBy)) + '">Blocked outside</span>'
+    : '<span class="chip s-' + t.dstatus + '">' + STATUS[t.dstatus].label + "</span>";
+  const typeChip = (t) => t.type === "task" ? "" : '<span class="type t-' + t.type + '" title="' + esc(TYPES[t.type].hint) + '">' + esc(TYPES[t.type].label) + "</span>";
+  const prLink = (n) => n ? '<a class="pr" href="' + esc(M.D.repo + "/pull/" + n) + '" target="_blank" rel="noopener">#' + esc(n) + "</a>" : "";
+  const secName = (k) => M.secNames[k] || k;
+  const secLabel = (k) => (/^\d+$/.test(k) ? "Phase " + k : k === "dec" ? "" : k + " ") + (/^\d+$/.test(k) ? "" : secName(k));
+  const phaseLabel = (p) => p + " " + ((M.D.phases || [])[p] || "");
+  function refLink(t) {
+    if (!t.ref) return "";
+    let href;
+    try { href = new URL(t.ref, M.D.repo + "/blob/main/docs/").href; } catch (e) { return esc(t.ref); }
+    return '<a href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(t.ref.replace(/^\.\.\//, "")) + "</a>";
+  }
+  function depChip(id) {
+    const d = M.byId[id], ok = !!d && d.status === "done";
+    const cls = !d ? "s-blocked" : ok ? "met" : d.outside ? "s-outside" : "s-" + d.dstatus;
+    const tip = d ? (plainText(d.title) + ": " + (d.outside ? "blocked outside" : STATUS[d.dstatus].label)) : "unknown task";
+    return '<a class="dep ' + cls + '" data-jump="' + esc(id) + '" title="' + esc(tip) + '">' + (ok ? "✓ " : "") + esc(id) + "</a>";
+  }
+  function whenText(t, withEnd) {
+    if (t.status === "done") return t.doneOn ? "done " + esc(fmtDay(t.doneOn)) : "done";
+    if (!t.sched) return t.effort == null ? "open-ended" : "not scheduled";
+    const a = weekIdx(t.ts, false), b = weekIdx(t.te, true);
+    let h = '<span class="wk' + (a === 0 ? " now" : "") + '">' + esc(weekText(a)) + "</span>";
+    if (withEnd && b > a) h += '<div class="to">to ' + esc(weekText(b)) + "</div>";
+    return h;
+  }
+  const taskTitle = (t) => md(t.title);
+
+  // ---------- header and milestones ----------
+  function renderHead() {
+    const D = M.D, ts = M.tasks;
+    const c = (s) => ts.filter((t) => t.dstatus === s).length;
+    const left = ts.reduce((s, t) => s + (t.left || 0), 0);
+    $("asof").innerHTML = "Status as of <b>" + (D.asOf ? esc(fmtDay(D.asOf)) : "?") + "</b> · today <b>" + esc(fmtDay(TODAY)) + "</b> · " +
+      ts.length + " items: " + c("done") + " done, " + c("progress") + " in progress, " + c("open") + " open, " + c("blocked") + " blocked · " +
+      "about <b>" + Math.round(left) + " days</b> of work left, before the buffer" +
+      ' · <span id="reloaded"></span>';
+    $("errors").innerHTML = M.errors.length ? "<b>Data problems:</b> " + M.errors.map(esc).join("; ") : "";
+    const nextIdx = M.ms.findIndex((m) => !m.done);
+    $("milestones").innerHTML = M.ms.map((m, i) => {
+      let st, p;
+      const tg = m.target ? '<span class="k">target</span> ' + esc(fmtMonth(monthOf(m.target))) : "no target";
+      if (m.done) { st = '<span class="ok">✓ done</span>'; p = esc(m.doneOn ? fmtDay(m.doneOn) : ""); }
+      else if (m.te == null) { st = '<span class="unk">unknown</span>'; p = "can't be projected"; }
+      else {
+        st = !m.target ? "" : m.late ? '<span class="late" title="The projection is after the target month">⚠ ' + m.late + " wk late</span>" : '<span class="ok">✓ on track</span>';
+        p = '<span class="k">projected</span> ' + esc(weekText(weekIdx(m.te, true)));
+      }
+      return '<div class="ms-card' + (m.done ? " done" : "") + (i === nextIdx ? " next" : "") + '" data-jump="' + esc(m.lastTask || "") + '" title="Show its last task">' +
+        '<div class="hd"><span class="id">' + esc(m.id) + "</span>" + st + '</div><div class="w">' + md(m.what) + '</div><div class="p">' + p + '</div><div class="tg">' + tg + "</div></div>";
+    }).join("");
+  }
+
+  // ---------- top panels ----------
+  function nextMeta(t, opts) {
+    const o = opts || {};
+    const parts = ['<span class="idchip">' + esc(t.id) + "</span>"];
+    parts.push("<span>" + esc(secLabel(t.section) || "Decision") + "</span>");
+    if (!o.noStatus) parts.push(statusChip(t));
+    if (t.type !== "task") parts.push(typeChip(t));
+    if (t.effort != null && t.status !== "done") parts.push("<span>" + esc(fmtDays(t.left)) + (t.status === "progress" ? " left" : "") + "</span>");
+    if (t.status !== "done") parts.push("<span>" + whenText(t) + "</span>");
+    if (t.pr) parts.push(prLink(t.pr));
+    if (t.unmet.length && t.status !== "done") parts.push("<span>after " + t.unmet.map(depChip).join(" ") + "</span>");
+    return parts.join("");
+  }
+  function renderPanels() {
+    const ts = M.tasks;
+    const upcoming = ts.filter((t) => t.sched && !t.outside).sort((a, b) => a.seq - b.seq);
+    $("next-count").textContent = upcoming.length ? "in the order the timetable plans them" : "";
+    $("next").innerHTML = upcoming.length ? upcoming.slice(0, NEXT_MAX).map((t) =>
+      '<li class="' + t.dstatus + '" data-jump="' + esc(t.id) + '"><div class="t">' + taskTitle(t) + '</div><div class="meta">' + nextMeta(t) + "</div>" +
+      (t.notes ? '<div class="meta"><span class="nt clamp" title="' + esc(plainText(t.notes)) + '">' + md(t.notes) + "</span></div>" : "") + "</li>").join("") +
+      (upcoming.length > NEXT_MAX ? '<li class="empty">… and ' + (upcoming.length - NEXT_MAX) + " more in the table and the timetable</li>" : "")
+      : '<li class="empty">Nothing left to schedule.</li>';
+
+    const you = ts.filter((t) => (t.status === "progress" && t.pr) || (t.dstatus === "open" && t.type !== "task"))
+      .sort((a, b) => (a.seq == null ? 1e9 : a.seq) - (b.seq == null ? 1e9 : b.seq));
+    $("you-count").textContent = you.length || "";
+    $("you").innerHTML = you.length ? you.map((t) => {
+      const lead = t.status === "progress" && t.pr ? "Review and merge " + prLink(t.pr) + ": " : "";
+      return '<li data-jump="' + esc(t.id) + '"><div class="t">' + lead + taskTitle(t) + '</div><div class="meta">' + nextMeta(t, { noStatus: true }) + "</div></li>";
+    }).join("") : '<li class="empty">Nothing.</li>';
+
+    const outside = ts.filter((t) => t.outside);
+    $("outside-panel").hidden = !outside.length;
+    $("outside").innerHTML = outside.map((t) => '<li data-jump="' + esc(t.id) + '"><div class="t">' + taskTitle(t) + '</div><div class="meta"><span class="idchip">' +
+      esc(t.id) + "</span><span>waits for " + md(t.blockedBy) + "</span></div></li>").join("");
+
+    const recent = ts.filter((t) => t.status === "done").sort((a, b) => (b.doneOn || "").localeCompare(a.doneOn || "") || b.order - a.order).slice(0, 5);
+    $("recent").innerHTML = recent.length ? recent.map((t) => '<li data-jump="' + esc(t.id) + '"><div class="t">' + taskTitle(t) +
+      '</div><div class="meta"><span class="idchip">' + esc(t.id) + "</span><span>" + whenText(t) + "</span>" + (t.pr ? prLink(t.pr) : "") + "</div></li>").join("")
+      : '<li class="empty">Nothing yet.</li>';
+  }
+
+  // ---------- timetable ----------
+  function segButtons(el, opts, cur, attr) {
+    el.innerHTML = opts.map((o) => '<button type="button" data-' + attr + '="' + esc(o[0]) + '" aria-pressed="' + (o[0] === cur) + '">' + esc(o[1]) + "</button>").join("");
+  }
+  function renderControls() {
+    const S = settings();
+    segButtons($("seg-pw"), PW_OPTS.map((v) => [v, String(v)]), S.pw, "pw");
+    segButtons($("seg-buf"), BUF_OPTS, S.buf, "buf");
+    segButtons($("seg-range"), RANGE_OPTS, ui.range, "range");
+  }
+  function renderTTNote() {
+    const S = M.S, last = M.tasks.filter((t) => t.sched).sort((a, b) => b.te - a.te)[0];
+    $("tt-sum").textContent = last ? "everything scheduled is done " + weekText(weekIdx(last.te, true)) + ", at this pace" : "";
+    const parts = [];
+    parts.push("One task at a time, in dependency order, at <b>" + S.pw + " days a week</b>, with <b>" + (S.buf ? "+" + Math.round(S.buf * 100) + "%" : "no") + "</b> buffer on every estimate.");
+    if (S.breaks.length) parts.push("Less time: " + S.breaks.map((b) => esc(b.what) + " (" + breakText(b) + (b.daysPerWeek ? ", " + b.daysPerWeek + " d/week" : "") + ")").join("; ") + ".");
+    const cal = M.tasks.filter((t) => t.status === "done" && t.effort > 0 && t.spent > 0);
+    if (cal.length >= 3) {
+      const r = cal.reduce((s, t) => s + t.spent, 0) / cal.reduce((s, t) => s + t.effort, 0);
+      parts.push("So far, done tasks took <b>" + (Math.round(r * 100) / 100) + "×</b> their estimates (" + cal.length + " tasks): " +
+        (r > 1 ? "a buffer of about +" + Math.round((r - 1) * 100) + "% matches that." : "the estimates have been generous."));
+    } else {
+      parts.push("Record <code>spent</code> on finished tasks: after a few, this line says how good the estimates are.");
+    }
+    if (M.unsched.length) parts.push("Not scheduled: " + M.unsched.map((t) => esc(t.id) + (t.effort == null ? " (open-ended)" : " (waits on an unscheduled task)")).join(", ") + ".");
+    $("tt-note").innerHTML = parts.join(" ");
+  }
+
+  const tipStore = new Map();
+  function renderGantt() {
+    const el = $("gantt");
+    tipStore.clear();
+    const sched = M.tasks.filter((t) => t.sched);
+    if (!sched.length) { el.innerHTML = '<p class="empty">Nothing left to schedule.</p>'; $("g-later").textContent = ""; $("bym-inner").innerHTML = ""; return; }
+    const t0 = parseISO(TODAY.slice(0, 8) + "01");
+    const lastD = dateAt(Math.max(...sched.map((t) => t.te)));
+    const allEnd = new Date(lastD.getFullYear(), lastD.getMonth() + 1, 1);
+    let t1 = ui.range === "6m" ? addMonths(t0, 6) : ui.range === "1y" ? addMonths(t0, 12) : allEnd;
+    if (t1 > allEnd) t1 = allEnd;
+    const span = t1 - t0;
+    const pos = (d) => (d - t0) / span * 100;
+    const months = [];
+    for (let d = t0; d < t1; d = addMonths(d, 1)) months.push(d);
+    const labW = parseFloat(getComputedStyle(el).getPropertyValue("--lab")) || 210;
+    const pxPerMonth = Math.max(1, (el.clientWidth || 1100) - labW) / months.length;
+    const step = pxPerMonth >= 54 ? 1 : pxPerMonth >= 18 ? 3 : 12;
+    let axis = "", grid = "";
+    months.forEach((d, i) => {
+      const x = pos(d).toFixed(3);
+      grid += "<i" + (d.getMonth() === 0 ? ' class="yr"' : "") + ' style="left:' + x + '%"></i>';
+      if (d.getMonth() % step === 0) axis += '<span style="left:' + x + '%">' + esc(step === 12 || d.getMonth() === 0 || i === 0 ? (step === 12 ? String(d.getFullYear()) : fmtMonth(d)) : MON[d.getMonth()]) + "</span>";
+    });
+    const today = parseISO(TODAY);
+    grid += '<i class="today" style="left:' + pos(today).toFixed(3) + '%"></i><span class="today" style="left:' + pos(today).toFixed(3) + '%">today</span>';
+
+    let rows = "";
+    const later = [];
+    M.secKeys.forEach((k) => {
+      const ts = sched.filter((t) => t.section === k).sort((a, b) => a.seq - b.seq);
+      if (!ts.length) return;
+      // tasks done back to back form one bar
+      const runs = [];
+      ts.forEach((t) => {
+        const r = runs[runs.length - 1];
+        if (r && r.last.seq === t.seq - 1) { r.tasks.push(t); r.last = t; } else runs.push({ tasks: [t], last: t });
+      });
+      let bars = "";
+      runs.forEach((r, i) => {
+        const a = dateAt(r.tasks[0].ts), b = dateAt(r.last.te);
+        if (a >= t1) return;
+        const cut = b > t1, l = pos(a), w = pos(cut ? t1 : b) - l;
+        const key = "bar:" + k + ":" + i;
+        tipStore.set(key, {
+          v: fmtDM(a) + " → " + fmtDM(b),
+          l: secLabel(k) || "Decisions",
+          items: r.tasks.map((t) => t.id + "  " + plainText(t.title) + " (" + fmtDays(t.left) + ")"),
+          foot: r.tasks.length > 1 ? r.tasks.length + " tasks, " + fmtDays(r.tasks.reduce((s, t) => s + t.left, 0)) + " before the buffer" : "",
+        });
+        bars += '<button type="button" class="g-bar' + (cut ? " cut" : "") + '" style="left:' + l.toFixed(3) + "%;width:" + Math.max(w, 0).toFixed(3) + '%" data-tip="' + esc(key) +
+          '" data-section="' + esc(k) + '" aria-label="' + esc((secLabel(k) || "Decisions") + ", " + fmtDM(a) + " to " + fmtDM(b) + ": " + r.tasks.map((t) => t.id).join(", ")) + '"></button>';
+      });
+      M.ms.filter((m) => m.row === k && !m.done).forEach((m) => {
+        let tx = -1;   // the target's position, so the label can go right of both diamonds
+        if (m.target) {
+          const tg = addMonths(monthOf(m.target), 1) - 864e5;
+          if (tg < t1) { tx = pos(new Date(tg)); bars += '<span class="g-ms target" style="left:' + tx.toFixed(3) + '%" title="' + esc(m.id + " target: " + fmtMonth(monthOf(m.target))) + '"></span>'; }
+        }
+        if (m.te != null && dateAt(m.te) < t1) {
+          const x = pos(dateAt(m.te)), key = "ms:" + m.id, lx = Math.max(x, tx);
+          tipStore.set(key, {
+            v: m.id + ": " + weekText(weekIdx(m.te, true)),
+            l: plainText(m.what),
+            items: [],
+            foot: m.target ? "Target " + fmtMonth(monthOf(m.target)) + (m.late ? ": about " + m.late + " week" + (m.late > 1 ? "s" : "") + " late" : ": on track") : "",
+          });
+          bars += '<button type="button" class="g-ms" style="left:' + x.toFixed(3) + '%" data-tip="' + esc(key) + '" data-jump="' + esc(m.lastTask) + '" aria-label="' +
+            esc(m.id + ", " + plainText(m.what) + ", projected " + weekText(weekIdx(m.te, true))) + '"></button>' +
+            (lx < 95 ? '<span class="g-msl" style="left:calc(' + lx.toFixed(3) + '% + 10px)">' + esc(m.id) + (m.late ? " ⚠" : "") + "</span>" : "");
+        }
+      });
+      if (!bars) { later.push(secLabel(k) || "Decisions"); return; }
+      rows += '<div class="g-row"><div class="g-lab" title="' + esc(secLabel(k) || "Decisions") + '">' +
+        (/^\d+$/.test(k) ? '<span class="k">Phase ' + esc(k) + "</span>" + esc(secName(k)) : k === "dec" ? "Decisions" : '<span class="k">' + esc(k) + "</span>" + esc(secName(k))) +
+        '</div><div class="g-track">' + bars + "</div></div>";
+    });
+    el.innerHTML = '<div class="g-axis">' + axis + '</div><div class="g-grid">' + grid + "</div>" + rows;
+    $("g-later").textContent = later.length ? "Later: " + later.join(", ") + ". Show everything to see them." : "";
+    renderByMonth(sched, t0, allEnd);
+  }
+
+  function renderByMonth(sched, t0, end) {
+    let h = '<table class="bym"><tbody>';
+    for (let d = t0; d < end; d = addMonths(d, 1)) {
+      const e = addMonths(d, 1);
+      const active = sched.filter((t) => dateAt(t.ts) < e && dateAt(t.te) > d).sort((a, b) => a.seq - b.seq);
+      M.cal.ensure(Math.ceil((e - parseISO(START_MON)) / WEEK_MS) + 1);
+      const cap = M.cal.weeks.filter((w) => { const m = parseISO(w.mon); return m >= d && m < e; }).reduce((s, w) => s + w.cap, 0);
+      const ms = M.ms.filter((m) => m.te != null && dateAt(m.te) >= d && dateAt(m.te) < e);
+      h += '<tr><td class="m">' + esc(fmtMonth(d)) + '</td><td class="c">' + esc(fmtDays(cap)) + "</td><td>" +
+        ms.map((m) => '<span class="it msn">◆ ' + esc(m.id) + ": " + md(m.what) + "</span>").join("") +
+        (active.length ? active.map((t) => '<span class="it">' + depChip(t.id) + " " + taskTitle(t) + "</span>").join("") : '<span class="empty">no work planned</span>') +
+        "</td></tr>";
+    }
+    $("bym-inner").innerHTML = h + '</tbody></table><p class="sub">The second column is the time available in that month, counted by the weeks that start in it.</p>';
+  }
+
+  // ---------- tooltip ----------
+  function showTip(target) {
+    const d = tipStore.get(target.dataset.tip); if (!d) return;
+    const tip = $("tip");
+    tip.textContent = "";
+    const v = document.createElement("div"); v.className = "v"; v.textContent = d.v; tip.appendChild(v);
+    const l = document.createElement("div"); l.className = "l"; l.textContent = d.l; tip.appendChild(l);
+    if (d.items.length) {
+      const ul = document.createElement("ul");
+      d.items.slice(0, 12).forEach((s) => { const li = document.createElement("li"); li.textContent = s; ul.appendChild(li); });
+      if (d.items.length > 12) { const li = document.createElement("li"); li.textContent = "… " + (d.items.length - 12) + " more"; ul.appendChild(li); }
+      tip.appendChild(ul);
+    }
+    if (d.foot) { const f = document.createElement("div"); f.className = "l"; f.style.marginTop = "4px"; f.textContent = d.foot; tip.appendChild(f); }
+    tip.hidden = false;
+    const r = target.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+    let x = r.left + r.width / 2 - tr.width / 2, y = r.top - tr.height - 8;
+    if (y < 4) y = r.bottom + 8;
+    x = Math.max(4, Math.min(x, window.innerWidth - tr.width - 4));
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  const hideTip = () => { $("tip").hidden = true; };
+  document.addEventListener("pointerover", (e) => { const t = e.target.closest("[data-tip]"); if (t) showTip(t); });
+  document.addEventListener("pointerout", (e) => { if (e.target.closest("[data-tip]")) hideTip(); });
+  document.addEventListener("focusin", (e) => { const t = e.target.closest("[data-tip]"); if (t) showTip(t); });
+  document.addEventListener("focusout", hideTip);
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  // ---------- filters ----------
+  const FILTERS = ["q", "phase", "section", "status", "type", "when"];
+  const option = (v, label, cur) => '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(label) + "</option>";
+  function renderFilterOptions() {
+    const f = ui.f, ts = M.tasks;
+    $("f-q").value = f.q;
+    $("f-phase").innerHTML = option("", "All", f.phase) + (M.D.phases || []).map((p, i) => option(String(i), phaseLabel(i), f.phase)).join("");
+    $("f-section").innerHTML = option("", "All", f.section) + M.secKeys.filter((k) => ts.some((t) => t.section === k))
+      .map((k) => option(k, k === "dec" ? "Open decisions" : secLabel(k), f.section)).join("");
+    $("f-status").innerHTML = option("notdone", "Not done", f.status) + option("next", "In progress or open", f.status) +
+      Object.keys(STATUS).map((s) => option(s, STATUS[s].label, f.status)).join("") + option("outside", "Blocked by something outside", f.status) + option("all", "All", f.status);
+    $("f-type").innerHTML = option("", "All", f.type) + option("yours", "Anything for you (not tasks)", f.type) + Object.keys(TYPES).map((k) => option(k, TYPES[k].label, f.type)).join("");
+    $("f-when").innerHTML = option("", "Any", f.when) + option("week", "This week", f.when) + option("4", "Within 4 weeks", f.when) +
+      option("13", "Within 3 months", f.when) + option("26", "Within 6 months", f.when) + option("unsched", "Not scheduled", f.when);
+  }
+  function passes(t) {
+    const f = ui.f;
+    if (f.q) { const words = f.q.toLowerCase().split(/\s+/).filter(Boolean); if (!words.every((w) => t.search.includes(w))) return false; }
+    if (f.phase !== "" && String(t.phase) !== f.phase) return false;
+    if (f.section && t.section !== f.section) return false;
+    const s = f.status;
+    if (s === "notdone" && t.dstatus === "done") return false;
+    if (s === "next" && !["progress", "open"].includes(t.dstatus)) return false;
+    if (STATUS[s] && t.dstatus !== s) return false;
+    if (s === "outside" && !t.outside) return false;
+    if (f.type === "yours" ? t.type === "task" : f.type && t.type !== f.type) return false;
+    const w = f.when;
+    if (w === "week" && !(t.sched && weekIdx(t.ts, false) === 0)) return false;
+    if (/^\d+$/.test(w) && !(t.sched && t.ts < +w)) return false;
+    if (w === "unsched" && (t.sched || t.status === "done")) return false;
+    return true;
+  }
+
+  // ---------- table ----------
+  const COLS = [
+    { key: "id", label: "ID" }, { key: "phase", label: "Phase" }, { key: "section", label: "Section" }, { key: "title", label: "Task" },
+    { key: "type", label: "Type" }, { key: "status", label: "Status" }, { key: "effort", label: "Effort", cls: "ef" },
+    { key: "when", label: "Projected" }, { key: "needs", label: "Needs" },
+  ];
+  const whenKey = (t) => t.status === "done" ? [2, -(parseISO(t.doneOn || "2000-01-01").getTime())] : t.sched ? [0, t.seq] : [1, t.order];
+  const SORTERS = {
+    id: (a, b) => a.order - b.order,
+    phase: (a, b) => a.phase - b.phase,
+    section: (a, b) => M.secKeys.indexOf(a.section) - M.secKeys.indexOf(b.section),
+    title: (a, b) => plainText(a.title).localeCompare(plainText(b.title)),
+    type: (a, b) => TYPES[a.type].rank - TYPES[b.type].rank,
+    status: (a, b) => (STATUS[a.dstatus].rank + (a.outside ? 0.5 : 0)) - (STATUS[b.dstatus].rank + (b.outside ? 0.5 : 0)),
+    effort: (a, b) => (a.status === "done" ? 1e6 : a.effort == null ? 1e5 : a.left) - (b.status === "done" ? 1e6 : b.effort == null ? 1e5 : b.left),
+    when: (a, b) => { const x = whenKey(a), y = whenKey(b); return x[0] - y[0] || x[1] - y[1]; },
+    needs: (a, b) => a.unmet.length - b.unmet.length,
+  };
+  function renderTable() {
+    const { key, dir } = ui.sort;
+    $("thead").innerHTML = '<th class="nosort"></th>' + COLS.map((c) => '<th data-sort="' + c.key + '"' + (c.cls ? ' class="' + c.cls + '"' : "") + ">" + c.label +
+      (c.key === key ? '<span class="arr">' + (dir > 0 ? "▲" : "▼") + "</span>" : "") + "</th>").join("");
+    const sorter = SORTERS[key] || SORTERS.id;
+    const rows = M.tasks.filter(passes).sort((a, b) => (dir * sorter(a, b)) || SORTERS.when(a, b) || a.order - b.order);
+    $("shown").textContent = "Showing " + rows.length + " of " + M.tasks.length + " items · click a row for its details, a column heading to sort";
+    $("tbody").innerHTML = rows.map(rowHTML).join("") ||
+      '<tr><td colspan="' + (COLS.length + 1) + '" class="empty" style="padding:16px">Nothing matches these filters.</td></tr>';
+  }
+  function rowHTML(t) {
+    const open = isOpen(t.id);
+    const cls = "row" + (t.dstatus === "done" ? " is-done" : "") + (open ? " open" : "");
+    const eff = t.status === "done" ? (t.spent ? fmtDays(t.spent) : "–") : t.effort == null ? "–" : fmtDays(t.left);
+    let h = '<tr class="' + cls + '" id="row-' + esc(t.id) + '" data-id="' + esc(t.id) + '">' +
+      '<td class="x"><button class="exp" aria-expanded="' + open + '" aria-label="Show details">' + (open ? "▼" : "▶") + "</button></td>" +
+      '<td><span class="idchip">' + esc(t.id) + "</span></td>" +
+      '<td class="ph" title="' + esc(phaseLabel(t.phase)) + '">' + esc(t.phase) + "</td>" +
+      "<td>" + esc(t.section === "dec" ? "Decisions" : /^\d+$/.test(t.section) ? secName(t.section) : t.section + " " + secName(t.section)) + "</td>" +
+      '<td><div class="ti clamp" title="' + esc(plainText(t.title)) + '">' + taskTitle(t) + (t.pr ? " " + prLink(t.pr) : "") + "</div>" +
+      (t.notes ? '<div class="no clamp" title="' + esc(plainText(t.notes)) + '">' + md(t.notes) + "</div>" : "") + "</td>" +
+      "<td>" + typeChip(t) + "</td>" +
+      "<td>" + statusChip(t) + "</td>" +
+      '<td class="ef">' + esc(eff) + "</td>" +
+      '<td class="wn">' + whenText(t, true) + "</td>" +
+      '<td class="nd">' + t.needs.map(depChip).join("") + "</td></tr>";
+    if (open) h += '<tr class="detail"><td colspan="' + (COLS.length + 1) + '">' + detailHTML(t) + "</td></tr>";
+    return h;
+  }
+  function detailHTML(t) {
+    let h = '<div class="det"><div class="det-h"><span><b>' + taskTitle(t) + "</b></span><span>Phase " + esc(phaseLabel(t.phase)) + "</span>" +
+      (t.ref ? "<span>Plan: " + refLink(t) + "</span>" : "") + (t.pr ? "<span>Pull request " + prLink(t.pr) + "</span>" : "") + "</div>";
+    if (t.outside) h += '<div class="banner">Blocked: waits for ' + md(t.blockedBy) + "</div>";
+    if (t.notes) h += "<div>" + md(t.notes) + "</div>";
+    const facts = [];
+    if (t.effort != null) facts.push("Estimate " + fmtDays(t.effort) + (t.status === "progress" && t.left !== t.effort ? ", " + fmtDays(t.left) + " left" : ""));
+    if (t.spent) facts.push("took " + fmtDays(t.spent));
+    if (t.status === "done") facts.push(whenText(t));
+    else if (t.sched) facts.push("projected " + weekText(weekIdx(t.ts, false)) + (weekIdx(t.te, true) > weekIdx(t.ts, false) ? " to " + weekText(weekIdx(t.te, true)) : ""));
+    else facts.push(t.effort == null ? "open-ended: not scheduled" : "not scheduled: it needs an unscheduled task");
+    h += '<div class="deps"><span>' + facts.map(esc).join(" · ") + "</span></div>";
+    h += '<div class="deps"><span class="k">Needs:</span>' + (t.needs.length ? t.needs.map(depChip).join("") : "<span>nothing</span>") +
+      '<span class="k" style="margin-left:14px">Unblocks:</span>' + (t.unblocks.length ? t.unblocks.map(depChip).join("") : "<span>nothing</span>") + "</div>";
+    return h + "</div>";
+  }
+
+  // ---------- actions ----------
+  function toast(msg) { const el = $("toast"); el.textContent = msg; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1400); }
+  function toggle(id) { ui.open = isOpen(id) ? ui.open.filter((x) => x !== id) : ui.open.concat(id); saveUI(); renderTable(); }
+  function jump(id) {
+    const t = M.byId[id]; if (!t) return;
+    if (!passes(t)) { ui.f = defaultFilters(); ui.f.status = "all"; renderFilterOptions(); }
+    if (!isOpen(id)) ui.open = ui.open.concat(id);
+    saveUI(); renderTable();
+    const tr = document.getElementById("row-" + id);
+    if (tr) { tr.scrollIntoView({ block: "start", behavior: "smooth" }); tr.classList.add("flash"); setTimeout(() => tr.classList.remove("flash"), 1500); }
+  }
+  function showFiltered(f) {
+    ui.f = Object.assign(defaultFilters(), f); saveUI(); renderFilterOptions(); renderTable();
+    $("filters").scrollIntoView({ behavior: "smooth" });
+  }
+  function renderSchedule() { project(); renderHead(); renderPanels(); renderControls(); renderTTNote(); renderGantt(); renderTable(); }
+  function renderAll() { renderFilterOptions(); renderSchedule(); }
+
+  document.addEventListener("click", (e) => {
+    const seg = e.target.closest(".seg button");
+    if (seg) {
+      if (seg.dataset.pw) ui.pw = +seg.dataset.pw;
+      if (seg.dataset.buf) ui.buf = +seg.dataset.buf;
+      if (seg.dataset.range) ui.range = seg.dataset.range;
+      saveUI(); renderSchedule(); return;
+    }
+    const bar = e.target.closest(".g-bar");
+    if (bar) { hideTip(); showFiltered({ section: bar.dataset.section }); return; }
+    if (e.target.closest("a.pr")) return;
+    const j = e.target.closest("[data-jump]");
+    if (j) { e.preventDefault(); hideTip(); jump(j.dataset.jump); return; }
+    const th = e.target.closest("th[data-sort]");
+    if (th) { const k = th.dataset.sort; ui.sort = { key: k, dir: ui.sort.key === k ? -ui.sort.dir : 1 }; saveUI(); renderTable(); return; }
+    const row = e.target.closest("tr.row");
+    if (row && !e.target.closest("a")) { if (window.getSelection().toString()) return; toggle(row.dataset.id); }
+  });
+  $("show-open").addEventListener("click", (e) => { e.preventDefault(); showFiltered({}); });
+  FILTERS.forEach((k) => {
+    const el = $("f-" + k);
+    el.addEventListener(k === "q" ? "input" : "change", () => { ui.f[k] = el.value; saveUI(); renderTable(); });
+  });
+  $("reset").addEventListener("click", () => { ui.f = defaultFilters(); saveUI(); renderFilterOptions(); renderTable(); });
+  $("expand-all").addEventListener("click", () => { ui.open = [...new Set(ui.open.concat(M.tasks.filter(passes).map((t) => t.id)))]; saveUI(); renderTable(); });
+  $("collapse-all").addEventListener("click", () => { ui.open = []; saveUI(); renderTable(); });
+  let rz;
+  window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (M) renderGantt(); }, 150); });
+
+  // ---------- reread data.js while the page is open ----------
+  function loadScript(src) {
+    return new Promise((res) => {
+      const s = document.createElement("script");
+      s.src = src + "?t=" + Date.now();
+      s.onload = () => { s.remove(); res(true); };
+      s.onerror = () => { s.remove(); res(false); };
+      document.head.appendChild(s);
+    });
+  }
+  async function refresh() {
+    const before = JSON.stringify(window.TRACKER_DATA);
+    await loadScript("data.js");
+    const changed = JSON.stringify(window.TRACKER_DATA) !== before;
+    if (changed) { M = build(); renderAll(); toast("Tracker updated"); }
+    const el = $("reloaded");
+    if (el) el.textContent = (changed ? "updated " : "checked ") + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " (data.js is reread every 20 s)";
+  }
+  setInterval(() => { if (document.visibilityState === "visible") refresh(); }, 20000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") refresh(); });
+
+  M = build();
+  renderAll();
+  const openHash = () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && M.byId[id]) jump(id); };
+  window.addEventListener("hashchange", openHash);
+  openHash();
+  const el = $("reloaded"); if (el) el.textContent = "data.js is reread every 20 s";
+})();
+</script>
+</body>
+</html>

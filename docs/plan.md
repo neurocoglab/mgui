@@ -2,6 +2,8 @@
 
 Status: 2026-12-04. The phase 0–1 decisions are confirmed. Phase 0 is nearly done: the first public docs (0.5) are in review, and the tags (0.1) wait until the old repositories are archived. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
+The action items, their status and the timetable are in the [tracker](tracker/index.html) (see [Timetable](#timetable)).
+
 The repository is `Documents\java\mgui`, outside OneDrive. Its GitHub copy is [neurocoglab/mgui](https://github.com/neurocoglab/mgui), private until the first docs are in (0.5). Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
 ## Aim
@@ -43,6 +45,35 @@ Each phase leaves a working application behind it.
 6. **Modernize and develop.**
    - Replace the ageing dependencies and refresh the UI (FlatLaf).
    - Then build new features.
+
+## Timetable
+Suggested 2026-12-08. The action items, their status, dependencies and estimates are in the [tracker](tracker/index.html). Open `docs/tracker/index.html` from a clone in a browser: it projects the dates below from the estimates, and shows when the projection drifts from the targets.
+
+**Assumptions.**
+- Work happens on 1 to 2 days a week. The targets assume 1.5.
+- Each task has an estimate in working days, including review. Every estimate gets a 25% buffer, because estimates of software work are usually too low.
+- Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
+- One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
+
+**Work left**, in days before the buffer: phase 0 about 2, phase 1 about 21, phase 2 13, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 120 in all.
+
+| Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
+|---|---|---|---|
+| M0 The repository is public, with secret scanning on | Dec 2026 | Dec 2026 | Dec 2026 |
+| M1 It builds with Maven from a clean clone | Mar 2027 | Feb 2027 | Apr 2027 |
+| M2 It runs on Windows with one command | Apr 2027 | Mar 2027 | May 2027 |
+| M3 Phase 1 done: the 2.0.0-alpha.1 pre-release | May 2027 | Apr 2027 | Jul 2027 |
+| M4 Phase 2 done: the safety net | Aug 2027 | Jun 2027 | Nov 2027 |
+| M5 Phase 3 done: decoupled | Dec 2027 | Sep 2027 | May 2028 |
+| M6 Phase 4 done: model and view separated | May 2028 | Jan 2028 | Feb 2029 |
+| M7 Phase 5 done: the new 3D backend | Nov 2028 | May 2028 | Nov 2029 |
+
+Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about March 2029 at 1.5 days a week.
+
+**What the numbers say.**
+- The pace matters most. Between 1 and 2 days a week, phase 1 moves by three months and phase 5 by eighteen.
+- Phase 1 is the best estimated: its tasks are small and known. Phases 3 to 5 are rough: each is estimated again when it gets a detailed plan, as phases 0 and 1 did.
+- Estimates get checked against what tasks actually take: record `spent` on each finished task in the tracker. After a few tasks the tracker shows the ratio, which is a better buffer than a guess.
 
 ## Open decisions
 - [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
@@ -89,3 +120,4 @@ Each phase leaves a working application behind it.
 - 2026-12-04: Decided to drop the `.vol` volume format of Sun's VolRend demo, and removed its code. None of it was reachable: the reader was reached only through an unused class, and the volume panel never created the dialog that offered `.vol` for saving. Two files under Sun's example licence remain; they go with Java 3D.
 - 2026-12-04: The target JDK is OpenJDK (e.g. Eclipse Temurin), not Oracle's builds. Recorded in D4, the README and THIRD-PARTY.md.
   - The trial compiles and the `GridSampleModel` test ran on Oracle JDK 17.0.12. Its code is OpenJDK's: the classes the test relied on are identical to OpenJDK 17.0.12's, except for their licence headers.
+- 2026-12-08: Added the [tracker](tracker/index.html): 77 action items with their status, dependencies and estimates, from the plans, security.md, github.md and THIRD-PARTY.md. Added a [timetable](#timetable) for 1 to 2 days a week: phase 1 done about May 2027, phase 5 about November 2028.
