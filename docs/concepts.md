@@ -128,6 +128,16 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it changed.** The tag imported from mgui-core was lightweight. It is now annotated, and its message records where it came from: the old repository, the old commit ID and the GitHub release.
 - **Tag names are a namespace.** The imported tag is called `mgui-core-v1.0.32`, because it marks a commit in core's own history, from before the modules were joined. Plain `v…` names stay free for releases of the whole repository, starting with 2.0.0-alpha.1 (1.6).
 
+### Retire a repository by archiving it
+- **What it is.** Archiving makes a GitHub repository read-only: no pushes, issues or pull requests. It stays visible, its links and clone URLs keep working, and its releases stay downloadable. It can be undone.
+- **Why not delete it.** Deleting would break every link to it, from papers, other projects and old clones, and lose its issues and releases.
+- **The order matters.** An archived repository takes no changes, so everything else comes first:
+  - Move the open issues. GitHub moves issues between repositories of the same owner, and the old links redirect.
+  - Add a pointer to the README, and tag the final state.
+  - Archive last.
+- **The final tag.** `legacy-final` marks where each old repository ended. This repository holds the same history under different commit IDs, because the import rewrote them, so each tag's message names the matching commit here.
+- **Here.** mgui-core, mgui-neuro, mgui-exec and the JUNG fork were archived on 2026-12-08, right after neurocoglab/mgui went public.
+
 ### Branches and pull requests
 - **What it is.** Every change is made on a short-lived branch and reaches `main` through a *pull request*: a request to merge the branch. It shows the diff, says what changes and why, and collects review comments.
 - **Why.** `main` only receives changes someone has looked at. Mistakes are caught on the branch, where they cost nothing. The discussion stays next to the commits it led to.

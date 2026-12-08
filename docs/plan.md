@@ -1,6 +1,6 @@
 # Revision plan (living document)
 
-Status: 2026-12-08. The phase 0–1 decisions are confirmed. Phase 0 is done, apart from the tags (0.1), which come with retiring the old repositories. The repository is public, with its security features on. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: 2026-12-08. The phase 0–1 decisions are confirmed. Phase 0 is done: the repository is public, with its security features on, and the old repositories are archived. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
 The action items, their status and the timetable are in the [tracker](tracker/index.html) (see [Timetable](#timetable)).
 
@@ -55,11 +55,11 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left**, in days before the buffer: phase 0 about 2, phase 1 about 21, phase 2 13, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 120 in all.
+**Work left**, in days before the buffer: phase 0 under 1, phase 1 about 21, phase 2 13, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 120 in all.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
-| M0 The repository is public, with secret scanning on | Dec 2026 | Dec 2026 | Dec 2026 |
+| M0 The repository is public, with secret scanning on | Reached 8 Dec 2026 | | |
 | M1 It builds with Maven from a clean clone | Mar 2027 | Feb 2027 | Apr 2027 |
 | M2 It runs on Windows with one command | Apr 2027 | Mar 2027 | May 2027 |
 | M3 Phase 1 done: the 2.0.0-alpha.1 pre-release | May 2027 | Apr 2027 | Jul 2027 |
@@ -122,3 +122,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - The trial compiles and the `GridSampleModel` test ran on Oracle JDK 17.0.12. Its code is OpenJDK's: the classes the test relied on are identical to OpenJDK 17.0.12's, except for their licence headers.
 - 2026-12-08: Added the [tracker](tracker/index.html): 77 action items with their status, dependencies and estimates, from the plans, security.md, github.md and THIRD-PARTY.md. Added a [timetable](#timetable) for 1 to 2 days a week: phase 1 done about May 2027, phase 5 about November 2028.
 - 2026-12-08: Made the repository public (the maintainer). Turned on secret scanning, with non-provider patterns and validity checks, push protection and private vulnerability reporting ([github.md](github.md)). Code scanning (CodeQL) is not on yet.
+- 2026-12-08: Retired the old repositories (the maintainer): mgui-core, mgui-neuro, mgui-exec and the JUNG fork. Their 13 open issues moved here (#8 to #20), each README points here, each last code commit is tagged `legacy-final`, and all four are archived. D7 now says "right after going public" instead of "once the new one builds".

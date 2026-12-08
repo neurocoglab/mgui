@@ -47,4 +47,6 @@ ModelGUI is free software under the GNU General Public License, version 3 or lat
 
 ## History
 
-This repository joins three earlier ones, [mgui-core](https://github.com/neurocoglab/mgui-core), [mgui-neuro](https://github.com/neurocoglab/mgui-neuro) and [mgui-exec](https://github.com/neurocoglab/mgui-exec), with their full history. Release 1.0.32 is tagged here as `mgui-core-v1.0.32`.
+This repository joins three earlier ones, [mgui-core](https://github.com/neurocoglab/mgui-core), [mgui-neuro](https://github.com/neurocoglab/mgui-neuro) and [mgui-exec](https://github.com/neurocoglab/mgui-exec), with their full history, and the JUNG fork, [neurocoglab/jung](https://github.com/neurocoglab/jung). Release 1.0.32 is tagged here as `mgui-core-v1.0.32`.
+
+The four old repositories are archived: they stay readable, but take no changes. Their last state is tagged `legacy-final`, and their open issues moved here.

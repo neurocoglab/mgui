@@ -76,10 +76,10 @@ window.TRACKER_DATA = {
   tasks: [
     // ---------- Phase 0: housekeeping ----------
     { id: "0.1-1", phase: 0, section: "0.1", title: "Decide what to do with each pending local change", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
-    { id: "0.1-2", phase: 0, section: "0.1", type: "ask", title: "Archive the three old repositories: a pointer in each README, a `legacy-final` tag, then archive (D7)", status: "open", needs: ["0.1-3", "1.3-3"], effort: 0.5,
-      notes: "D7 says: once the new repository builds. Core could also get `v1.0.33`, matching its javadoc. Pushing tags and archiving wait for your go-ahead.", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
-    { id: "0.1-3", phase: 0, section: "0.1", type: "ask", title: "Move the 13 open issues from the old repositories to neurocoglab/mgui", status: "open", needs: ["0.5-3"], effort: 0.5,
-      notes: "Close the ones that no longer apply. Do it before archiving: an archived repository is read-only. Waits for the repository to be public, so the issues stay visible to the people who filed them.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
+    { id: "0.1-2", phase: 0, section: "0.1", type: "ask", title: "Archive the old repositories: a pointer in each README, a `legacy-final` tag, then archive (D7)", status: "done", doneOn: "2026-12-08", needs: ["0.1-3"], effort: 0.5,
+      notes: "The JUNG fork too. Done right after going public, not once the new repository builds: D7 changed. No `v1.0.33` for core.", ref: "plan-phase-0-1.md#01-secure-the-current-state" },
+    { id: "0.1-3", phase: 0, section: "0.1", type: "ask", title: "Move the 13 open issues from the old repositories to neurocoglab/mgui", status: "done", doneOn: "2026-12-08", needs: ["0.5-3"], effort: 0.5,
+      notes: "All 13 moved, without closing any first: now #8 to #20.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
     { id: "0.1-4", phase: 0, section: "0.1", type: "you", title: "Change the two published passwords wherever they are still used", status: "open", effort: 0.1,
       notes: "The CoCoMac `root` password and the one in `mysql.driver`. Both can be decrypted by anyone; see problem 2 in security.md.", ref: "security.md#problems-most-serious-first" },
     { id: "0.2-1", phase: 0, section: "0.2", title: "Find the missing sources: mgui-security (inside its jar), the JUNG fork, mgui-minc", status: "done", doneOn: "2026-12-03", ref: "plan-phase-0-1.md#02-recover-missing-sources" },
@@ -96,7 +96,7 @@ window.TRACKER_DATA = {
     { id: "0.5-1", phase: 0, section: "0.5", title: "README, CHANGELOG, THIRD-PARTY.md, SECURITY.md and one LICENSE", status: "done", doneOn: "2026-12-04", pr: 3, ref: "plan-phase-0-1.md#05-document" },
     { id: "0.5-2", phase: 0, section: "0.5", title: "Record OpenJDK, not Oracle's JDK, as the target (D4)", status: "progress", pr: 6, effort: 0.25, left: 0.1,
       notes: "Written; waiting for your review.", ref: "plan-phase-0-1.md#decisions-to-confirm-before-starting" },
-    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "progress", effort: 1, left: 0.25,
+    { id: "0.5-5", phase: 0, section: "0.5", title: "This tracker, and the timetable in plan.md", status: "progress", pr: 21, effort: 1, left: 0.25,
       notes: "Written; waiting for your review.", ref: "plan.md#timetable" },
     { id: "0.5-3", phase: 0, section: "0.5", type: "ask", title: "Make neurocoglab/mgui public", status: "done", doneOn: "2026-12-08", needs: ["0.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#05-document" },
     { id: "0.5-4", phase: 0, section: "0.5", type: "ask", title: "Turn on secret scanning, push protection and private vulnerability reporting", status: "done", doneOn: "2026-12-08", pr: 7, needs: ["0.5-3"], effort: 0.25,
@@ -194,7 +194,8 @@ window.TRACKER_DATA = {
     // ---------- Phase 4: separate model and view ----------
     { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10, ref: "plan.md#direction-draft-phases" },
     { id: "4-2", phase: 4, section: "4", title: "Simplify the event and update model", status: "open", needs: ["3-2"], effort: 8, ref: "plan.md#direction-draft-phases" },
-    { id: "4-3", phase: 4, section: "4", title: "Fix the open rendering bugs", status: "open", needs: ["4-1", "4-2"], effort: 5, ref: "plan.md#direction-draft-phases" },
+    { id: "4-3", phase: 4, section: "4", title: "Fix the open rendering bugs", status: "open", needs: ["4-1", "4-2"], effort: 5,
+      notes: "Most of the issues moved from the old repositories (#8 to #20) are rendering bugs.", ref: "plan.md#direction-draft-phases" },
 
     // ---------- Phase 5: new 3D backend ----------
     { id: "5-1", phase: 5, section: "5", title: "Prototype the finalists", status: "open", needs: ["4-1"], effort: 8, ref: "3d-options.md" },
