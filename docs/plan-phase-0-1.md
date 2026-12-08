@@ -37,7 +37,7 @@ Each task below is also in the [tracker](tracker/index.html), with its status, w
   - mgui-minc exists only as a Bazaar branch, and Bazaar isn't installed.
 - `bin/src.zip` is the JDK's own source, not ModelGUI's, so it can be ignored.
 
-**Tools on this machine:** Oracle JDK 8 (1.8.0_202), 17 (17.0.12, on the PATH) and 24, and OpenLogic's OpenJDK 8, plus git, the GitHub CLI and Python. No Maven or Gradle.
+**Tools on this machine:** Eclipse Temurin 21 (21.0.13.1, the default since 2026-12-08), Oracle JDK 8 (1.8.0_202), 17 (17.0.12) and 24, and OpenLogic's OpenJDK 8, plus git, the GitHub CLI and Python. No Maven or Gradle.
 
 ---
 
@@ -160,9 +160,11 @@ Make each item its own commit, so any one can be reverted.
 - A downloadable zip is attached to a GitHub pre-release.
 
 ### 1.1 Toolchain
-- [ ] Install OpenJDK 21, e.g. Eclipse Temurin.
-  - Until then, the installed Oracle JDK 17.0.12 is fine for trial compiles, because its code is OpenJDK's.
-  - It has had no security fixes since October 2024, so replace it rather than keep it.
+- [x] Install OpenJDK 21, e.g. Eclipse Temurin.
+  - Done on 2026-12-08: Temurin 21.0.13.1, through winget (`EclipseAdoptium.Temurin.21.JDK`). Its installer also set `JAVA_HOME` and put it first on the `PATH`, so it is the default.
+  - The sources compile with it as with JDK 17: 1,573 files, 0 errors. Its `javac` writes 16 fewer class files, without changing behaviour (see [concepts.md](concepts.md#same-source-different-bytecode)).
+- [ ] Remove Oracle JDK 17.0.12. It has had no security fixes since October 2024, so replace it rather than keep it.
+  - Kept installed for now (2026-12-08). Its entry on the system `PATH` is removed, so Temurin 21's is the only one.
 - [ ] Commit the Maven wrapper (`mvnw`, `mvnw.cmd`), so Maven never needs installing.
 - [ ] Check that the project imports cleanly in Eclipse (m2e) and in VS Code (the Java extension pack reads Maven).
 

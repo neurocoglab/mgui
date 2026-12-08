@@ -180,6 +180,13 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - 17.0.12 has had no security fixes since October 2024. OpenJDK builds get them, free.
 - **What it changes here.** ModelGUI targets OpenJDK 21 (decision D4 in the [plan](plan-phase-0-1.md)), CI builds with Temurin, and installers (phase 6) bundle an OpenJDK runtime, whose licence allows that.
 
+### Same source, different bytecode
+- **What `--release` fixes.** `javac --release 17` compiles against Java 17's API and writes Java 17 class files. The result runs on Java 17 and later, whichever JDK compiled it.
+- **What it doesn't.** How the compiler turns code into bytecode can change between JDKs. On 2026-12-08 the sources gave 2,256 class files with JDK 17's `javac` and 2,240 with JDK 21's.
+  - The 16 missing files are `$SwitchMap$` helpers. JDK 17 writes one for a `switch` over an enum, so that the switch still works if the enum is changed and recompiled on its own.
+  - When the enum is declared in the same class as the switch, the two are always compiled together. So JDK 21 switches on the enum's position directly, and writes no helper.
+- **Why it matters.** The same behaviour doesn't mean the same bytes. Tests show that a change kept the behaviour; comparing class files only works when both builds use the same JDK.
+
 ### A changelog for people, a history for developers
 - **What it is.** `CHANGELOG.md` lists, per release, what changed for the people who *use* ModelGUI: Added, Changed, Fixed, Removed, Security. The git history records every change for the people who *work on* it.
 - **Why both.** Someone deciding whether to upgrade wants "what changes for me?", not two hundred commit messages.

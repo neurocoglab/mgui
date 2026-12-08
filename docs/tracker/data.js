@@ -113,10 +113,12 @@ window.TRACKER_DATA = {
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
 
     // ---------- Phase 1: build and run ----------
-    { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin), and remove Oracle JDK 17", status: "open", effort: 0.25,
-      notes: "Oracle JDK 17.0.12 has had no security fixes since October 2024.", ref: "plan-phase-0-1.md#11-toolchain" },
+    { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin)", status: "done", doneOn: "2026-12-08", effort: 0.15, spent: 0.05,
+      notes: "Temurin 21.0.13.1, through winget. Its installer also set `JAVA_HOME` and put it first on the `PATH`. The sources compile with it, 0 errors.", ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.1-2", phase: 1, section: "1.1", title: "Commit the Maven wrapper (`mvnw`, `mvnw.cmd`)", status: "open", effort: 0.25, ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.1-3", phase: 1, section: "1.1", type: "you", title: "Check that the project imports cleanly in Eclipse and in VS Code", status: "open", needs: ["1.3-3"], effort: 0.5, ref: "plan-phase-0-1.md#11-toolchain" },
+    { id: "1.1-4", phase: 1, section: "1.1", type: "you", title: "Remove Oracle JDK 17", status: "open", needs: ["1.1-1"], effort: 0.1,
+      notes: "Oracle JDK 17.0.12 has had no security fixes since October 2024. Kept installed for now; its `PATH` entry was removed on 2026-12-08.", ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.2-1", phase: 1, section: "1.2", title: "Replace `GridSampleModel` with the JDK's class, and drop Colt", status: "done", doneOn: "2026-12-04", pr: 4, ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-2", phase: 1, section: "1.2", title: "Drop the unreachable `.vol` volume format", status: "done", doneOn: "2026-12-04", pr: 5, ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "open", effort: 0.5,
