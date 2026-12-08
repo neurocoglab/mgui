@@ -1,8 +1,8 @@
 # Revision plan (living document)
 
-Status: 2026-12-04. The phase 0–1 decisions are confirmed. Phase 0 is nearly done: the first public docs (0.5) are in review, and the tags (0.1) wait until the old repositories are archived. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: 2026-12-08. The phase 0–1 decisions are confirmed. Phase 0 is done, apart from the tags (0.1), which come with retiring the old repositories. The repository is public, with its security features on. Details are in [plan-phase-0-1.md](plan-phase-0-1.md).
 
-The repository is `Documents\java\mgui`, outside OneDrive. Its GitHub copy is [neurocoglab/mgui](https://github.com/neurocoglab/mgui), private until the first docs are in (0.5). Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
+The repository is `Documents\java\mgui`, outside OneDrive. Its GitHub copy is [neurocoglab/mgui](https://github.com/neurocoglab/mgui), public since 2026-12-08. Engineering concepts are explained as they come up, in [concepts.md](concepts.md).
 
 ## Aim
 Gradually revive and reorganize ModelGUI, then overhaul the core code and return to active development.
@@ -89,3 +89,4 @@ Each phase leaves a working application behind it.
 - 2026-12-04: Decided to drop the `.vol` volume format of Sun's VolRend demo, and removed its code. None of it was reachable: the reader was reached only through an unused class, and the volume panel never created the dialog that offered `.vol` for saving. Two files under Sun's example licence remain; they go with Java 3D.
 - 2026-12-04: The target JDK is OpenJDK (e.g. Eclipse Temurin), not Oracle's builds. Recorded in D4, the README and THIRD-PARTY.md.
   - The trial compiles and the `GridSampleModel` test ran on Oracle JDK 17.0.12. Its code is OpenJDK's: the classes the test relied on are identical to OpenJDK 17.0.12's, except for their licence headers.
+- 2026-12-08: Made the repository public (the maintainer). Turned on secret scanning, with non-provider patterns and validity checks, push protection and private vulnerability reporting ([github.md](github.md)). Code scanning (CodeQL) is not on yet.

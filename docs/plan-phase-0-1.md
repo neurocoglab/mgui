@@ -141,8 +141,8 @@ Make each item its own commit, so any one can be reverted.
   - The review found more code by others than `thirdparty.txt` credited, and six open licence questions: the hull code (no licence on record), 12 files under Sun's old example licence, a Kodak file most likely adapted from the JDK, Colt's `hep.aida`, JEP Lite (GPL 2 only?) and SGT (no licence found). They are resolved in 1.2.
 - [x] Keep one copy of the GPL text, as `LICENSE` at the top. There were seven.
 - [x] Add a `SECURITY.md` that says how to report a vulnerability privately.
-- [ ] Then make neurocoglab/mgui public. Until then a visitor would find no README or licence at the top, and GitHub's free secret scanning doesn't run on it.
-  - Straight afterwards, turn on secret scanning, push protection and private vulnerability reporting, and update [github.md](github.md).
+- [x] Then make neurocoglab/mgui public (2026-12-08). Until then a visitor would find no README or licence at the top, and GitHub's free secret scanning doesn't run on it.
+  - [x] Straight afterwards, turn on secret scanning, push protection and private vulnerability reporting, and update [github.md](github.md).
 
 ---
 
@@ -261,7 +261,7 @@ mgui/                      ← repository root (the base folder)
   - A Linux startup smoke test under a virtual display (`xvfb`) can come later.
   - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
   - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)).
-- [ ] Run a secret scan (gitleaks) on every pull request, until GitHub's own scanning is on (0.5).
+- ~~Run a secret scan (gitleaks) on every pull request.~~ Not needed: GitHub's own secret scanning and push protection are on (2026-12-08).
 - [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass.
 - [ ] Add a build-status badge to the README.
 

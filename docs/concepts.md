@@ -23,7 +23,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - Afterwards, every rewritten commit was compared with its original. The files differed only by the removed one, and the authors and dates were unchanged.
   - `git filter-repo` also updates commit IDs quoted in commit messages, so references between commits still point to the right place.
 - **The other half.** Once something has been published, deleting it doesn't take it back. You change ("rotate") the secret instead. See [security.md](security.md).
-- **Prevention.** `.gitignore` now blocks key files. Secret scanning in CI will catch the rest.
+- **Prevention.** `.gitignore` blocks key files. Since the repository went public, GitHub's secret scanning checks every push and the whole history, and push protection refuses a push that contains a recognised secret. Its first scan found nothing, which confirms the purge.
 
 ### One purpose per commit
 - **What it is.** Each cleanup is its own commit: backups, Bazaar leftovers, the log file, the generated javadoc and the compile fix.

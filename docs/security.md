@@ -52,7 +52,7 @@ The source was never lost: `mgui-security.jar` (2014) holds its `.java` files ne
 - **Protect the connection too:**
   - TLS to the database server, with the server's certificate checked
   - accounts with only the rights they need, never `root`
-- **Keep secrets out of the repository automatically:** `.gitignore`, plus secret scanning in CI (GitHub push protection or gitleaks).
+- **Keep secrets out of the repository automatically:** `.gitignore`, plus GitHub's secret scanning and push protection, on since 2026-12-08.
 - **Keep dependencies current:** automated alerts (Dependabot) flag libraries with known vulnerabilities.
 
 ## Proposed design (not needed now; kept for reference)
