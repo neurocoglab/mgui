@@ -224,6 +224,9 @@ mgui/                      ← repository root (the base folder)
 ```
 - **mgui-exec stays, as the application module** (decided 2026-12-03). It sits on top of core and neuro and holds only what assembles the application: the entry point, the init files and assets, the launchers (1.4) and later an installer.
   - It is not absorbed into core, because the init files name classes from both core (114) and neuro (51). In core, they would make core depend on neuro.
+- [x] Add a root `.gitattributes`, and convert the sources to UTF-8 (2026-12-13).
+  - Every Java file was already ASCII or UTF-8. The only other encoding was Latin-1, in 31 of JUNG's `package.html` files, for the `©` in their copyright line.
+  - The two UTF-8 Java files have their non-ASCII characters in comments only. Builds with `-encoding windows-1252` and `-encoding UTF-8` give identical class files: 2,240 of them, byte for byte.
 - [ ] Slim mgui-exec down to that job:
   - Delete the empty placeholder `mgui.resources.Resources`.
   - Delete `mgui.build.Build`, which writes a `.bat` launcher, once the launcher scripts (1.4) replace it.
@@ -235,7 +238,7 @@ mgui/                      ← repository root (the base folder)
   - Four more icons exist only in mgui-exec. Core's `PipelineFork` loads one of them (`pipelines/pipeline_ns_20.png`), so it moves to core. Nothing loads the other three, so they are deleted.
 - [ ] The parent POM sets:
   - `maven.compiler.release=21`
-  - the encoding: verify what the sources are (likely Windows-1252 or Latin-1) and convert them to UTF-8 in one commit
+  - the encoding, UTF-8 (converted on 2026-12-13, above)
   - `-Xlint` warnings reported but not failing the build
   - surefire (JUnit 5) and the javadoc plugin
 - [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.

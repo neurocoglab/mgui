@@ -45,7 +45,16 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **The difference.** Windows ends text lines with CRLF, macOS and Linux with LF.
 - **What we did.** The repository stores LF, and git converts to CRLF on checkout on Windows. That is why git warns "LF will be replaced by CRLF".
 - **Why bother.** Without a fixed rule, a single save in a different editor can change every line of a file, which buries the real change in the diff.
-- **What's next.** A root `.gitattributes` (phase 1.3) will make the rule explicit for every module.
+- **The rule, written down.** Since 2026-12-13, one root `.gitattributes` states it for every file, instead of relying on each person's git settings:
+  - text is stored as LF, and checked out with the platform's own ending;
+  - scripts keep one ending everywhere, because a shell can't run a script with the other platform's endings;
+  - images and jars are marked binary, so git never converts them.
+
+### Text encodings
+- **What an encoding is.** A file holds bytes. The encoding says which character each byte, or group of bytes, means. ASCII's 128 characters have the same bytes in nearly every encoding; the others don't. Windows-1252 writes `©` as one byte, and UTF-8 as two.
+- **Why it matters for Java.** `javac` has to be told the encoding of the sources (`-encoding`). Read with the wrong one, a `©` in a string becomes two wrong characters, without any error.
+- **UTF-8 is the standard.** It covers every character, and since Java 18 it is Java's default ([JEP 400](https://openjdk.org/jeps/400)); before that, Java on Windows defaulted to Windows-1252.
+- **Here.** The old build said Windows-1252, but on checking (2026-12-13), the Java files were ASCII apart from two UTF-8 files, with their few other characters in comments. Builds with either setting gave identical class files, which showed that the switch changes nothing ([Verify, don't assume](#verify-dont-assume)).
 
 ### Verify, don't assume
 - **What it is.** After the import, the file trees were compared with the old repositories, and the whole codebase was compiled with the standard `javac`.
