@@ -9,13 +9,13 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | Code | Where | Copyright | Licence |
 |---|---|---|---|
 | JUNG 2.0.1, as forked by neurocoglab | `jung/` | Regents of the University of California and the JUNG Project, 2003–2009 | BSD: [jung/license.txt](jung/license.txt). The fork's repository added a GPLv3 `LICENSE` ([jung/LICENSE](jung/LICENSE)). |
-| Java 3D mouse behaviours, inside JUNG | `jung/src/edu/uci/ics/jung/visualization3d/control/` (8 files) | Sun Microsystems, 2006 | BSD, in each file |
-| 3D convex hull | `mgui-core/trunk/src/au/edu/unsw/cse/` (23 files) | Tim Lambert, University of New South Wales | **Open:** no licence on record (1) |
+| Java 3D mouse behaviours, inside JUNG | `jung/src/main/java/edu/uci/ics/jung/visualization3d/control/` (8 files) | Sun Microsystems, 2006 | BSD, in each file |
+| 3D convex hull | `mgui-core/src/main/java/au/edu/unsw/cse/` (23 files) | Tim Lambert, University of New South Wales | **Open:** no licence on record (1) |
 | `Matrix3D`, inside the hull code | as above | Sun Microsystems, 1994–1996 | Permissive: "Permission to use, copy, modify, and distribute this software … for NON-COMMERCIAL or COMMERCIAL purposes and without fee is hereby granted" |
-| `LocalToWindow`, `ScreenSizeCalculator`, from Sun's Java 3D VolRend example | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
-| `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/trunk/src/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
-| Part of `PostRenderingCanvas3D` | `mgui-core/trunk/src/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
-| `StrokeSample`, from JCommon | `mgui-core/trunk/src/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
+| `LocalToWindow`, `ScreenSizeCalculator`, from Sun's Java 3D VolRend example | `mgui-core/src/main/java/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
+| `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/src/main/java/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
+| Part of `PostRenderingCanvas3D` | `mgui-core/src/main/java/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
+| `StrokeSample`, from JCommon | `mgui-core/src/main/java/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
 
 ## The Java runtime
 

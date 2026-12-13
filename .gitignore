@@ -18,8 +18,9 @@ Thumbs.db
 *.bak
 *.bak[0-9]*
 
-# Runtime output
-logs/
+# Runtime output: logs from runs in the repository, and log files anywhere.
+# Anchored, so the package mgui.interfaces.logs is not caught.
+/mgui-exec/logs/
 *.log
 
 # Secrets: never commit keys or credentials

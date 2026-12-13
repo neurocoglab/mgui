@@ -126,7 +126,7 @@ Make each item its own commit, so any one can be reverted.
 - [x] **MINC in one place:** the volume classes joined mgui-neuro's existing `mgui.io.foreign.minc` package, next to the MINC surface and transform I/O.
   - MINC is now registered like any other format, and there is no separate mgui-minc module.
   - mgui-neuro now needs the HDF5 library (see 1.2).
-  - The two test programs wait in `mgui-neuro/trunk/test/`.
+  - The two test programs wait in `mgui-neuro/src/test/java/tests/`.
 - [x] Apply the known fixes, each as its own commit. The repository now compiles with JDK 17's `javac`: 1,282 files, 0 errors.
   - the init-line split
   - the tokenizer change
@@ -228,10 +228,13 @@ mgui/                      ← repository root (the base folder)
   - Every Java file was already ASCII or UTF-8. The only other encoding was Latin-1, in 31 of JUNG's `package.html` files, for the `©` in their copyright line.
   - The two UTF-8 Java files have their non-ASCII characters in comments only. Builds with `-encoding windows-1252` and `-encoding UTF-8` give identical class files: 2,240 of them, byte for byte.
 - [ ] Slim mgui-exec down to that job:
-  - Delete the empty placeholder `mgui.resources.Resources`.
+  - Delete the empty placeholder `mgui.resources.Resources`. Done (2026-12-13).
   - Delete `mgui.build.Build`, which writes a `.bat` launcher, once the launcher scripts (1.4) replace it.
-  - Remove the icons that belong elsewhere, as below.
-- [ ] Move the sources into the standard Maven layout with `git mv`, in a separate commit, so history follows the files.
+  - Remove the icons that belong elsewhere, as below. Done (2026-12-13).
+- [x] Move the sources into the standard Maven layout with `git mv`, in a separate commit, so history follows the files.
+  - Done on 2026-12-13: 1,752 files, each an exact rename, in one commit. The `trunk/` level, a leftover from Subversion, is gone, and the test programs are in `mgui-neuro/src/test/java`.
+  - Checked: built from the new folders, the 2,239 class files and 178 resources match the earlier build byte for byte, apart from the files removed on purpose. The app starts and closes cleanly.
+  - On the way: the `logs/` rule in `.gitignore` also matched the package `mgui.interfaces.logs`, so it is now anchored to `/mgui-exec/logs/`. `DEADJOE`, an editor's crash dump from 2011, and two Bazaar `.bzrignore` files are deleted.
   - Non-Java files in the source tree (icons, `*.p2d` point shapes) become *resources* in the same package paths.
   - The code loads these through `getResource` (160 places), so they keep working.
   - mgui-exec's sources repeat 19 icons from core and neuro, all identical. Keep one copy of each, since two jars holding the same resource path is ambiguous.

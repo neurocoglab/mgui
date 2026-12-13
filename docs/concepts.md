@@ -16,7 +16,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### History is documentation
 - **What it is.** `git log` and `git blame` answer "why is this line like this?" long after everyone has forgotten. So the import *kept* every commit.
 - **How the import kept it.** `git filter-repo --to-subdirectory-filter` rewrote each old history so that every file was under its module folder from the first commit (`mgui-core/…`). The three histories were then joined with `git merge --allow-unrelated-histories`. That flag tells git the histories share no common ancestor.
-- **What you get.** `git log mgui-core/trunk/src/...` shows a file's whole life. When phase 1 moves files into the Maven layout, `git log --follow` traces them across the move.
+- **What you get.** `git log --follow` on a file shows its whole life, across the move into the Maven layout (2026-12-13). The move had a commit of its own, holding only renames, so git recognises each file as moved.
 - **One cost.** Rewriting changes the commit IDs, which are fingerprints of their content and their past. The old IDs still identify the old repositories, and the merge messages record which old commit each import came from.
 
 ### Secrets never go into version control
@@ -124,6 +124,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - Plugin authors can use either tool, because both read the libraries ModelGUI would publish to Maven Central.
   - The repository allows only GitHub-owned Actions. Maven needs only `actions/setup-java`. Gradle's recommended setup uses Gradle's own actions, one of them to check the committed `gradle-wrapper.jar`.
 - **When to reconsider.** At phase 6, if installers for several applications on three platforms turn out clumsy in Maven: Gradle's `jpackage` plugins are more polished. Switching then means rewriting the build files only.
+
+### Convention over configuration: the Maven layout
+- **The convention.** Maven expects code in `src/main/java`, files the code loads (icons, point shapes) in `src/main/resources`, and tests in `src/test/java`. A project that follows it needs no settings to say where things are.
+- **Why it helps.** Every tool that knows Maven, from IDEs and CI to Dependabot and a new contributor, knows where to look without reading the build files.
+- **Resources.** The build copies `src/main/resources` into the jar at the same paths, so `getResource("/mgui/resources/icons/…")` finds each icon as before. Two jars holding the same path make it unclear which copy loads, so each icon now lives in one module only.
+- **How the move was done.** One commit held only the 1,752 renames, with no content changes. Builds from before and after gave identical class files and resources, apart from the four files removed on purpose.
 
 ### Libraries at the bottom, one application module on top
 - **What it is.** The modules of a multi-module build form layers.
