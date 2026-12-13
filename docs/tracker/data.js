@@ -117,7 +117,7 @@ window.TRACKER_DATA = {
     // ---------- Phase 1: build and run ----------
     { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin)", status: "done", doneOn: "2026-12-08", effort: 0.15, spent: 0.05,
       notes: "Temurin 21.0.13.1, through winget. Its installer also set `JAVA_HOME` and put it first on the `PATH`. The sources compile with it, 0 errors.", ref: "plan-phase-0-1.md#11-toolchain" },
-    { id: "1.1-2", phase: 1, section: "1.1", title: "Commit the Maven wrapper (`mvnw`, `mvnw.cmd`)", status: "done", doneOn: "2026-12-13", effort: 0.25,
+    { id: "1.1-2", phase: 1, section: "1.1", title: "Commit the Maven wrapper (`mvnw`, `mvnw.cmd`)", status: "done", doneOn: "2026-12-13", pr: 36, effort: 0.25,
       notes: "Script-only wrapper 3.3.4, pinned to Maven 3.9.16 by version and SHA-256.", ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.1-3", phase: 1, section: "1.1", type: "you", title: "Check that the project imports cleanly in Eclipse and in VS Code", status: "open", needs: ["1.3-3"], effort: 0.5, ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.1-4", phase: 1, section: "1.1", type: "you", title: "Remove Oracle JDK 17", status: "open", needs: ["1.1-1"], effort: 0.1,
