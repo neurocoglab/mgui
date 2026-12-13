@@ -131,6 +131,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - The repository allows only GitHub-owned Actions. Maven needs only `actions/setup-java`. Gradle's recommended setup uses Gradle's own actions, one of them to check the committed `gradle-wrapper.jar`.
 - **When to reconsider.** At phase 6, if installers for several applications on three platforms turn out clumsy in Maven: Gradle's `jpackage` plugins are more polished. Switching then means rewriting the build files only.
 
+### The build tool comes with the repository: the Maven wrapper
+- **What it is.** Two small scripts, `mvnw` (macOS, Linux, Git Bash) and `mvnw.cmd` (Windows), and a settings file, `.mvn/wrapper/maven-wrapper.properties`. Run `./mvnw` instead of `mvn`: the first run downloads the Maven version the settings name, and later runs reuse it.
+- **Why.** No one installs Maven, and everyone, CI included, builds with the same version. Changing Maven's version is a one-line change, reviewed like any other.
+- **The checksum.** The settings also pin the download's SHA-256 checksum, so the scripts refuse a Maven zip that was tampered with or corrupted on the way. Changing the version means changing the checksum with it.
+- **Script-only.** The wrapper can also come as a small jar. The script-only type needs no jar, keeping binaries out of the repository ([Libraries come from a package repository](#libraries-come-from-a-package-repository-not-from-the-history)).
+
 ### Convention over configuration: the Maven layout
 - **The convention.** Maven expects code in `src/main/java`, files the code loads (icons, point shapes) in `src/main/resources`, and tests in `src/test/java`. A project that follows it needs no settings to say where things are.
 - **Why it helps.** Every tool that knows Maven, from IDEs and CI to Dependabot and a new contributor, knows where to look without reading the build files.
