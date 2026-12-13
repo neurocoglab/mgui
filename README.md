@@ -28,9 +28,9 @@ There is no build tool yet; the Maven build arrives in phase 1.3. Until then, th
 
 1. Take the jars from the 1.0.32 release's `lib/` folder, including its `java3d/` and `jogl/` subfolders. Leave out `jung-fork-2.3.2.jar`: the `jung/` module replaces it.
 2. List every `.java` file in the repository except those in `test/` folders, in `sources.txt`.
-3. Compile. The sources are encoded as Windows-1252.
+3. Compile. The sources are encoded as UTF-8.
    ```
-   javac --release 17 -encoding windows-1252 -proc:none -cp "<the jars, separated by ; or :>" -d out @sources.txt
+   javac --release 17 -encoding UTF-8 -proc:none -cp "<the jars, separated by ; or :>" -d out @sources.txt
    ```
 
 Running from source comes with phase 1.4.
