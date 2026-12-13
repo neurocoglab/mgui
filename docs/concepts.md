@@ -208,7 +208,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Strong encapsulation, and `--add-opens`
 - **What it is.** Since Java 16, the JDK's internal packages, such as `sun.awt`, are closed to other code (JEP 396; Java 17 removed the way around it, JEP 403). Libraries written before then sometimes reach into them.
 - **The fix.** `--add-opens module/package=ALL-UNNAMED` opens one internal package to the code on the classpath. It is a startup flag, so it goes in the launcher, not in the code.
-- **Here.** JOGL needs `--add-opens java.desktop/sun.awt=ALL-UNNAMED` (the 1.4 spike, 2026-12-13). Each flag opens a small gap in the JDK's protection, so the launcher lists only the flags a test showed are needed.
+- **Here.** The 1.4 spike (2026-12-13) found two. JOGL needs `--add-opens java.desktop/sun.awt=ALL-UNNAMED`, and Foxtrot, which runs file loading in the background, needs `--add-opens java.desktop/java.awt=ALL-UNNAMED`. Each flag opens a small gap in the JDK's protection, so the launcher lists only the flags a test showed are needed.
 
 ### A changelog for people, a history for developers
 - **What it is.** `CHANGELOG.md` lists, per release, what changed for the people who *use* ModelGUI: Added, Changed, Fixed, Removed, Security. The git history records every change for the people who *work on* it.
