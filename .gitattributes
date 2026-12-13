@@ -1,0 +1,31 @@
+# How git stores and checks out files, for the whole repository.
+# See docs/concepts.md#line-endings.
+
+# Text files are stored with LF line endings, and checked out with the
+# platform's own. Git detects which files are text.
+* text=auto
+
+# Scripts keep one line ending everywhere, or their shell can't run them.
+*.sh     text eol=lf
+mvnw     text eol=lf
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Diff headers name the enclosing method or section.
+*.java   text diff=java
+*.html   text diff=html
+*.md     text diff=markdown
+
+# Binary files are never converted, and never diffed as text.
+*.png    binary
+*.gif    binary
+*.jpg    binary
+*.ico    binary
+*.jar    binary
+*.zip    binary
+*.gz     binary
+*.class  binary
+*.dll    binary
+*.so     binary
+*.dylib  binary
+*.jnilib binary
