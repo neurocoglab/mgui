@@ -257,7 +257,7 @@ mgui/                      ← repository root (the base folder)
     - The icons and other resources (200 files) sit next to the sources, so the build has to copy them (1.3).
     - The init files ask for the NimROD look and feel, which isn't found. The 1.0.32 bundle doesn't ship it either, so the release fell back to Java's look and feel too.
     - A `.tri` surface loads, and renders properly in 3D, with shading, lighting and highlights.
-    - Found on the way, both older than the revision (phase 2): every `.obj` goes to the MNI loader, so a Wavefront file fails; and a failed load shows no error, but leaves the status at loading.
+    - Found on the way, both older than the revision (phase 2), with a file that was not a surface (a web page saved as `.obj`): the MNI loader failed, but showed no error and left the status at loading; and the Wavefront loader reported it loaded, with 0 nodes and 0 faces, without a warning.
 - [ ] Add a one-command run that uses mgui-exec's assets as the working directory, e.g. `mvnw -pl mgui-exec exec:exec`, or a `run` script that does the same.
   - Also put that folder on the classpath, as the release launcher does with `.`. The init file is looked up on the classpath first, then in the working directory.
   - Moving the assets onto the classpath and into a per-user settings folder belongs to phase 3.
