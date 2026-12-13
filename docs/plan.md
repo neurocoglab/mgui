@@ -163,3 +163,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-08: Recorded the [features under consideration](#features-under-consideration), VolumeViewer among them, with two open decisions. Maven stays the build tool (D3), reconfirmed with them in mind ([concepts.md](concepts.md#maven-not-gradle)).
 - 2026-12-08: `resources.modelgui.org` points at a host that is gone; the maintainer will reconfigure it. Where its files go is an [open decision](#open-decisions). The wiki at `www.modelgui.org` is to be retired.
 - 2026-12-09: `resources.modelgui.org` runs again, on the maintainer's own server, over HTTPS. The old release archives are back; the Javadoc and the sample data are still to come.
+- 2026-12-13: Did the 1.4 spike. ModelGUI compiles, starts and renders a surface in 3D on Temurin 21 with Java3D 1.7.2 and JOGL 2.6.0. It needs two startup flags ([plan-phase-0-1.md](plan-phase-0-1.md#14-make-it-run)).

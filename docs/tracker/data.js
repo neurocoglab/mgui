@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-09",
+  asOf: "2026-12-13",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -152,8 +152,8 @@ window.TRACKER_DATA = {
     { id: "1.3-6", phase: 1, section: "1.3", title: "Generate the javadoc in the build", status: "open", needs: ["1.3-3"], effort: 0.25, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-7", phase: 1, section: "1.3", title: "Test that every class named in the init files exists", status: "open", needs: ["1.3-3"], effort: 0.5,
       notes: "The compiler can't catch these: they are loaded by name.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
-    { id: "1.4-1", phase: 1, section: "1.4", title: "Spike: start the app on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0", status: "open", needs: ["1.1-1"], effort: 1.5, prio: -1,
-      notes: "The riskiest step, so it is scheduled early. Record the JVM flags it needs (`--add-opens`, …). Fallback: stay on JDK 17 with the current JOGL for now.", ref: "plan-phase-0-1.md#14-make-it-run" },
+    { id: "1.4-1", phase: 1, section: "1.4", title: "Spike: start the app on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0", status: "done", doneOn: "2026-12-13", pr: 32, needs: ["1.1-1"], effort: 1.5, spent: 0.06, prio: -1,
+      notes: "It works on Windows with Temurin 21: a surface renders in 3D. Two flags: `--add-opens java.desktop/sun.awt=ALL-UNNAMED` (JOGL) and `--add-opens java.desktop/java.awt=ALL-UNNAMED` (Foxtrot).", ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.4-2", phase: 1, section: "1.4", title: "One command to run the app from a clone, using mgui-exec's assets", status: "open", needs: ["1.3-3", "1.4-1"], effort: 0.5, ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.4-3", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on Windows", status: "open", needs: ["1.4-2", "1.2-6"], effort: 0.5,
       notes: "Seven checks: start, load a surface and a volume, 3D and 2D windows, attributes, colour maps, save and reload a workspace, MINC.", ref: "plan-phase-0-1.md#14-make-it-run" },

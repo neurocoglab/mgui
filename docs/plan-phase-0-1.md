@@ -246,9 +246,19 @@ mgui/                      ← repository root (the base folder)
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
 
 ### 1.4 Make it run
-- [ ] **Start with a short spike:** launch the current code on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0. This is the riskiest step, so it goes first.
+- [x] **Start with a short spike:** launch the current code on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0. This is the riskiest step, so it goes first.
   - JOGL on JDK 17+ needs extra JVM flags (`--add-exports`/`--add-opens` for `java.desktop` internals). JDK 24+ also wants `--enable-native-access=ALL-UNNAMED`.
   - Record the exact list in the launcher scripts.
+  - **Result** (2026-12-13, on Windows with Temurin 21.0.13): it works. A surface renders properly in a 3D window.
+    - The sources compile against Java3D 1.7.2 and JOGL 2.6.0 from Maven Central, with `--release 21`: 1,573 files, 0 errors. The code needs no changes.
+    - It needs two flags ([concepts.md](concepts.md#strong-encapsulation-and---add-opens)):
+      - `--add-opens java.desktop/sun.awt=ALL-UNNAMED`, for JOGL. Without it, creating a `Canvas3D` fails.
+      - `--add-opens java.desktop/java.awt=ALL-UNNAMED`, for Foxtrot, which runs file loading in the background. Without it, loading a surface kills Swing's event thread, and the window stops responding.
+    - The icons and other resources (200 files) sit next to the sources, so the build has to copy them (1.3).
+    - The init files ask for the NimROD look and feel, which isn't found. The 1.0.32 bundle doesn't ship it either, so the release fell back to Java's look and feel too.
+    - A `.tri` surface loads, and renders properly in 3D, with shading, lighting and highlights.
+    - Found on the way, both older than the revision (phase 2), with a file that was not a surface (a web page saved as `.obj`): the MNI loader failed, with the error only in the log; and the Wavefront loader reported it loaded, with 0 nodes and 0 faces, without a warning. Neither tells the user the file holds no surface.
+    - Once, closing the window hung: `System.exit` waited on AWT's shutdown, which waited on the Windows message thread, blocked in native code. It did not happen again in five more runs, including the same steps. Watch for it in 1.4-2; if it comes back, the likely fix is to free Java3D's resources before exiting.
 - [ ] Add a one-command run that uses mgui-exec's assets as the working directory, e.g. `mvnw -pl mgui-exec exec:exec`, or a `run` script that does the same.
   - Also put that folder on the classpath, as the release launcher does with `.`. The init file is looked up on the classpath first, then in the working directory.
   - Moving the assets onto the classpath and into a per-user settings folder belongs to phase 3.
