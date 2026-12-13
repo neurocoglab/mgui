@@ -171,7 +171,7 @@ window.TRACKER_DATA = {
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "progress", effort: 0.25, left: 0.15,
       notes: "The old release archives are back, in `release-latest/`. Still missing: the Javadoc and the sample data. The wiki's images aren't needed, as the wiki is to be retired. The Internet Archive has only the wiki logo.", ref: "plan.md#open-decisions" },
-    { id: "1.6-4", phase: 1, section: "1.6", type: "you", title: "Point `resources.modelgui.org` at its new host", status: "done", doneOn: "2026-12-09", effort: 0.1,
+    { id: "1.6-4", phase: 1, section: "1.6", type: "you", title: "Point `resources.modelgui.org` at its new host", status: "done", doneOn: "2026-12-09", effort: 0.1, spent: 0.06,
       notes: "The maintainer's own server, from a folder of its own, with HTTPS (Let's Encrypt). HTTP redirects to HTTPS, keeping the path.", ref: "plan.md#open-decisions" },
     { id: "1.6-2", phase: 1, section: "1.6", type: "ask", title: "Publish 2.0.0-alpha.1: a GitHub pre-release with the zip", status: "open",
       needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-7", "1.2-8", "1.2-9"], effort: 0.25,
