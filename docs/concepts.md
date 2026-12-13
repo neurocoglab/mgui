@@ -111,6 +111,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Why not commit the jars.** A committed jar stays in every clone forever, even after it is deleted. It also hides which version you have and where it came from.
 - **What it changed.** The JUNG fork's repository held four jars. They were left out of its history when it was imported.
 
+### Identify a jar by its checksum
+- **What it is.** A checksum (here SHA-1) is a fingerprint of a file's bytes. Maven Central publishes one beside every jar, and its search finds a jar by checksum.
+- **Why it beats the name.** A file name like `jeplite.jar` says nothing about the version or who built it. A matching checksum proves the jar is exactly that artifact.
+- **When the bytes differ.** The same version can be packaged differently, for example with another manifest. Then compare the classes inside: if they match, the code is the same.
+- **Here (2026-12-13).** Ten of ModelGUI's old jars matched Central's byte for byte, and three more class for class. JEP Lite matched neither: ModelGUI's copy is a modified build, with two functions Central's lacks. Taking Central's would have removed `max` and `min` from ModelGUI's expressions without any error.
+
 ### Maven, not Gradle
 - **What a build tool does.** It compiles the modules in order, downloads their libraries from Maven Central, runs the tests and packages the result. Maven and Gradle both do all of this. They share the folder layout (`src/main/java`) and the libraries, and both have a wrapper script, so nothing needs installing.
 - **How they differ.**

@@ -47,6 +47,27 @@ The versions are those of the 1.0.32 release. None of these jars is in the repos
 
 Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04 (see [Resolved licence questions](#resolved-licence-questions)), and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
+### Where each library comes from (checked 2026-12-13)
+
+Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 checksum, or compared class by class with the jar of the same version there. "Identical" means the same file; "same classes" means the same compiled classes in a differently packaged jar.
+
+| Library | Source for phase 1 | Checked |
+|---|---|---|
+| Java 3D core, utils, vecmath | Central: `org.jogamp.java3d:java3d-core`, `java3d-utils`, `vecmath` 1.7.2 | Phase 1 moves from 1.7.0 to 1.7.2 (the 1.4 spike). |
+| JOGL, GlueGen | Central: `org.jogamp.jogl:jogl-all`, `org.jogamp.gluegen:gluegen-rt` 2.6.0, and their `natives-*` jars | Java 3D 1.7.2's POM brings the Java jars of 2.6.0, but not the native files: the build adds those per platform. |
+| Jama | Central: `gov.nist.math:jama:1.0.2` | Same classes |
+| collections-generic | Central: `net.sourceforge.collections:collections-generic:4.01` | Identical |
+| Foxtrot | Central: `foxtrot:foxtrot-core:4.0` | Same classes |
+| Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical |
+| POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1 (which brings `poi-ooxml-schemas`) | Identical |
+| Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
+| jarchivelib | Central: `org.rauschig:jarchivelib:0.6.0` | Same classes |
+| Obj | Central: `de.javagl:obj:0.3.0` | Identical |
+| JEP Lite | `third-party/`: the old jar | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, which Central's lacks. Central's POM names the LGPL; the jar bundles the GPL 2 text (question 3). |
+| Camino, Open Source Physics, SGT | `third-party/` | Not on Central: no jar with the same checksum, and none by name. |
+| HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
+| Java Advanced Imaging | not needed | Central has its POMs, without jars. Replaced by Java 2D, in phase 1.2. |
+
 **For releases (phase 1.6):** the release zip must include each library's licence, and the `NOTICE` files of the Apache-licensed libraries.
 
 ## Open licence questions
