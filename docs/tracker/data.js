@@ -143,7 +143,7 @@ window.TRACKER_DATA = {
       notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
     { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", pr: 33, effort: 0.5,
       notes: "The Java files were already ASCII or UTF-8. Only 31 of JUNG's HTML files were Latin-1. The class files are unchanged.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
-    { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "done", doneOn: "2026-12-13", effort: 1,
+    { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "done", doneOn: "2026-12-13", pr: 34, effort: 1,
       notes: "1,752 files, each an exact rename. The classes and resources build as before, apart from the 4 files removed on purpose.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-3", phase: 1, section: "1.3", title: "Write the parent and module POMs: it builds with `mvnw verify` from a clean clone", status: "open", needs: ["1.1-1", "1.1-2", "1.2-3", "1.2-5", "1.3-1", "1.3-2"], effort: 2,
       notes: "Release 21, UTF-8, `-Xlint` warnings that don't fail the build, JUnit 5, javadoc.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
