@@ -141,7 +141,7 @@ window.TRACKER_DATA = {
       notes: "About 100 files, including the packages themselves. What is lost goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
     { id: "1.2a-2", phase: 1, section: "1.2a", title: "Remove the data sources, their init commands and menus, `data_sources/` and mgui-security", status: "open", needs: ["1.2a-1"], effort: 1.5,
       notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
-    { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", effort: 0.5,
+    { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", pr: 33, effort: 0.5,
       notes: "The Java files were already ASCII or UTF-8. Only 31 of JUNG's HTML files were Latin-1. The class files are unchanged.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "open", effort: 1,
       notes: "Moves get a commit of their own. Also delete the empty `mgui.resources.Resources`, and move `pipeline_ns_20.png` to core.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
