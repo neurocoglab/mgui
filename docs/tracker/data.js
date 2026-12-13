@@ -123,7 +123,7 @@ window.TRACKER_DATA = {
       notes: "Oracle JDK 17.0.12 has had no security fixes since October 2024. Kept installed for now; its `PATH` entry was removed on 2026-12-08.", ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.2-1", phase: 1, section: "1.2", title: "Replace `GridSampleModel` with the JDK's class, and drop Colt", status: "done", doneOn: "2026-12-04", pr: 4, ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-2", phase: 1, section: "1.2", title: "Drop the unreachable `.vol` volume format", status: "done", doneOn: "2026-12-04", pr: 5, ref: "plan-phase-0-1.md#12-dependencies" },
-    { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "done", doneOn: "2026-12-13", effort: 0.5,
+    { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "done", doneOn: "2026-12-13", pr: 35, effort: 0.5,
       notes: "Checked by checksum; recorded in THIRD-PARTY.md. The rest come from Central at the same version, except Camino, OSP, SGT and JEP Lite, which are vendored.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-4", phase: 1, section: "1.2", title: "Replace the one JAI call (the image overlay in `VolumeFunctions`) with Java2D; drop JAI", status: "open", effort: 0.5,
       notes: "Check it with an equivalence test: the old and new overlay on the same images.", ref: "plan-phase-0-1.md#12-dependencies" },
