@@ -165,3 +165,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-09: `resources.modelgui.org` runs again, on the maintainer's own server, over HTTPS. The old release archives are back; the Javadoc and the sample data are still to come.
 - 2026-12-13: Did the 1.4 spike. ModelGUI compiles, starts and renders a surface in 3D on Temurin 21 with Java3D 1.7.2 and JOGL 2.6.0. It needs two startup flags ([plan-phase-0-1.md](plan-phase-0-1.md#14-make-it-run)).
 - 2026-12-13: The sources are UTF-8, and one root `.gitattributes` sets the line endings. Only 31 JUNG HTML files needed converting; the class files are unchanged ([plan-phase-0-1.md](plan-phase-0-1.md#13-modules-and-build-files)).
+- 2026-12-13: The sources are in the Maven layout, each file an exact rename, and each icon is in one module only. The build gives the same classes as before ([plan-phase-0-1.md](plan-phase-0-1.md#13-modules-and-build-files)).

@@ -27,7 +27,7 @@ Phase 1 makes ModelGUI build and run on OpenJDK 21, on Windows, macOS and Linux.
 There is no build tool yet; the Maven build arrives in phase 1.3. Until then, the sources compile with `javac` from an OpenJDK build, version 17 or later, such as [Eclipse Temurin](https://adoptium.net):
 
 1. Take the jars from the 1.0.32 release's `lib/` folder, including its `java3d/` and `jogl/` subfolders. Leave out `jung-fork-2.3.2.jar`: the `jung/` module replaces it.
-2. List every `.java` file in the repository except those in `test/` folders, in `sources.txt`.
+2. List every `.java` file under the modules' `src/main/java` folders in `sources.txt`.
 3. Compile. The sources are encoded as UTF-8.
    ```
    javac --release 17 -encoding UTF-8 -proc:none -cp "<the jars, separated by ; or :>" -d out @sources.txt
