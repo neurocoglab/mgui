@@ -172,21 +172,20 @@ Make each item its own commit, so any one can be reverted.
 **Principle:** same version, from Maven Central where it exists. Jars not on Central go into an **in-repository Maven folder** (`third-party/`) with their licence files. They are declared like any other dependency, so later replacements are one-line changes.
 
 Notes on the table:
-- "Not on Central?" means I believe the jar isn't published there; confirm in 1.2.
-- Every Maven coordinate below comes from memory and needs checking as the first task of 1.2.
+- The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|
-| `java3d/` (j3dcore, j3dutils, vecmath) | core 63+19+157 files, neuro, minc | Central `org.jogamp.java3d` **1.7.2**. Check that it brings JOGL 2.6.0 and its native files correctly. |
+| `java3d/` (j3dcore, j3dutils, vecmath) | core 63+19+157 files, neuro, minc | Central `org.jogamp.java3d` **1.7.2**. It brings JOGL 2.6.0's Java jars, but not their native files: the POM adds those (checked 2026-12-13). |
 | `jogl/` (2.4.0-rc, about 130 jars) | only through Java3D | Comes in through Java3D. Delete the folder. |
 | Jama (inside `camino.jar`, plus `Jama-1.0.2_2.jar`) | core 20 files | Central (`gov.nist.math:jama`) |
-| `camino.jar` | neuro (Camino integration) only | Not on Central? Vendor it, as a neuro-only dependency. |
+| `camino.jar` | neuro (Camino integration) only | Not on Central. Vendor it, as a neuro-only dependency. |
 | `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, and Java3D because core uses `visualization3d`. The five classes that needed Colt are gone (2026-12-04). Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
-| `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central? Vendor it. |
-| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central? Vendor it. |
-| `jeplite.jar` | core 4 | Not on Central? Vendor it. |
+| `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central. Vendor it. |
+| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. Vendor it. |
+| `jeplite.jar` | core 4 | Vendor it. Central's `org.cheffo:jeplite:0.8.7a` lacks the `max` and `min` functions ModelGUI's modified build adds. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Replace that call with Java2D** and drop JAI, which isn't on Central and is discontinued. |
@@ -199,6 +198,7 @@ Notes on the table:
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
 
 - [ ] Complete [THIRD-PARTY.md](../THIRD-PARTY.md): confirm each library's version and source, and resolve its open licence questions. Code whose terms don't allow GPLv3 is replaced or rewritten.
+  - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
 
