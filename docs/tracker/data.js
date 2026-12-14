@@ -113,7 +113,7 @@ window.TRACKER_DATA = {
       notes: "Free for public repositories. After 1.2a, its first alerts are about code that stays. Turning it on changes a GitHub setting: your go-ahead.", ref: "github.md#security-features-on-since-2026-12-08" },
     { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "open", effort: 0.25,
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
-    { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "done", doneOn: "2026-12-14", effort: 0.25,
+    { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.02,
       notes: "Remove both (1.4-6): the missing classes weren't found anywhere. Both problems were older than the revision.", ref: "plan.md#open-decisions" },
 
     // ---------- Phase 1: build and run ----------
@@ -165,7 +165,7 @@ window.TRACKER_DATA = {
     { id: "1.4-4", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on Linux (WSLg or a Linux machine)", status: "open", needs: ["1.4-2", "1.2-6"], effort: 1, ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.4-5", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on macOS, ideally Apple Silicon", status: "open", needs: ["1.4-2", "1.2-6"], effort: 1,
       notes: "Needs a Mac. Not required for phase 1, which asks for Windows and one other system.", ref: "plan-phase-0-1.md#14-make-it-run" },
-    { id: "1.4-6", phase: 1, section: "1.4", title: "Remove the 40 pipeline processes that can't run, and the duplicate `minc-tools` library", status: "done", doneOn: "2026-12-14", pr: 42, needs: ["dec-pipelines"], effort: 0.25,
+    { id: "1.4-6", phase: 1, section: "1.4", title: "Remove the 40 pipeline processes that can't run, and the duplicate `minc-tools` library", status: "done", doneOn: "2026-12-14", pr: 42, needs: ["dec-pipelines"], effort: 0.25, spent: 0.02,
       notes: "5 libraries had nothing else and are gone. The panel lists 8 libraries and 47 processes, the same on every system, and both Java processes left can run.", ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.5-1", phase: 1, section: "1.5", title: "CI: `mvnw verify` on each pull request, with every action pinned to a commit ID", status: "open", needs: ["1.3-3"], effort: 1,
       notes: "Add `github-actions` to `dependabot.yml`.", ref: "plan-phase-0-1.md#15-continuous-integration" },
