@@ -12,9 +12,10 @@ ModelGUI (mgui) is a desktop application, written in Java, for viewing and analy
 | `mgui-neuro/` | Neuroimaging: FreeSurfer, GIFTI, MINC, Caret and other formats, cortical surfaces, and neuron and network models |
 | `mgui-exec/` | The application: the entry point, the init files, colour maps and other runtime assets |
 | `jung/` | A fork of the JUNG 2.0.1 graph library |
+| `jeplite/` | JEP Lite 0.8.7a, a parser for maths expressions, with ModelGUI's changes |
 | `docs/` | The revision plan, its decisions, and explanations of the practices used |
 
-mgui-neuro builds on mgui-core, and mgui-exec puts the two together into the application. mgui-core uses `jung/` for graphs.
+mgui-neuro builds on mgui-core, and mgui-exec puts the two together into the application. mgui-core uses `jung/` for graphs, and `jeplite/` for maths expressions.
 
 ## Using ModelGUI today
 
@@ -26,7 +27,7 @@ Phase 1 makes ModelGUI build and run on OpenJDK 21, on Windows, macOS and Linux.
 
 There is no build tool yet; the Maven build arrives in phase 1.3. Until then, the sources compile with `javac` from an OpenJDK build, version 17 or later, such as [Eclipse Temurin](https://adoptium.net):
 
-1. Take the jars from the 1.0.32 release's `lib/` folder, including its `java3d/` and `jogl/` subfolders. Leave out `jung-fork-2.3.2.jar`: the `jung/` module replaces it.
+1. Take the jars from the 1.0.32 release's `lib/` folder, including its `java3d/` and `jogl/` subfolders. Leave out `jung-fork-2.3.2.jar` and `jeplite.jar`: the `jung/` and `jeplite/` modules replace them.
 2. List every `.java` file under the modules' `src/main/java` folders in `sources.txt`.
 3. Compile. The sources are encoded as UTF-8.
    ```
