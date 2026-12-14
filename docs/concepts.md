@@ -95,6 +95,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - **Check every way in.** Besides the init files, the pipeline libraries (`.proclib`) name classes to run. 1.0.32 loaded `camino.proclib` at startup, so Camino's programs appeared in the Pipelines panel. The release didn't include `camino.jar`, so none of them could run. Removing them (2026-12-14) took away a list entry, not a working feature, and the CHANGELOG says so.
   - **Compare the builds class by class.** Deleting a line, even an unused import, moves the line numbers a class file records for stack traces, so the class differs byte for byte. `javap -c` prints the bytecode without them, and shows whether the code itself changed.
 
+### Don't depend on the order of a directory listing
+- **What it is.** Java's `File.list()` returns a folder's files in whatever order the file system keeps them. Windows lists them alphabetically, but Linux and macOS may not, and the order can change when files are added.
+- **The rule.** When the order matters, sort the list. Better still, make the order not matter: refuse two entries with the same name instead of letting the last one win.
+- **Here.** ModelGUI loads every pipeline library in a folder, and stores each by its name. Two files declare `minc-tools`, so the second one loaded replaces the first. On Windows the smaller library wins, and 3 processes go missing (found 2026-12-14).
+
 ### Pin the behaviour before changing code ("characterisation tests")
 - **What it is.** Before changing code you don't fully know, record what it does now: run it on fixed inputs and keep the outputs. After the change, run it again and compare.
   - The test doesn't claim the output is *right*, only that it hasn't changed. Another name is a "golden master" test.

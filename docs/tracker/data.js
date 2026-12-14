@@ -113,6 +113,8 @@ window.TRACKER_DATA = {
       notes: "Free for public repositories. After 1.2a, its first alerts are about code that stays. Turning it on changes a GitHub setting: your go-ahead.", ref: "github.md#security-features-on-since-2026-12-08" },
     { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "open", effort: 0.25,
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
+    { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "open", effort: 0.25,
+      notes: "Both older than the revision. Only 2 of the 42 Java processes can run. `civet-tools.proclib` and `minc-tools.proclib` both declare `minc-tools`; on Windows the smaller one wins. Do you have the missing classes (`minc.MincFunctions`, `mgui.command.*Functions`)? Needed before the zip (1.6) ships the libraries.", ref: "plan.md#open-decisions" },
 
     // ---------- Phase 1: build and run ----------
     { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin)", status: "done", doneOn: "2026-12-08", effort: 0.15, spent: 0.05,
@@ -154,7 +156,7 @@ window.TRACKER_DATA = {
     { id: "1.3-5", phase: 1, section: "1.3", title: "Add `.github/dependabot.yml` for Maven", status: "open", needs: ["1.3-3"], effort: 0.1, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-6", phase: 1, section: "1.3", title: "Generate the javadoc in the build", status: "open", needs: ["1.3-3"], effort: 0.25, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-7", phase: 1, section: "1.3", title: "Test that every class named in the init files exists", status: "open", needs: ["1.3-3"], effort: 0.5,
-      notes: "The compiler can't catch these: they are loaded by name.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+      notes: "The compiler can't catch these: they are loaded by name. The pipeline libraries name classes too: extend the test to them once dec-pipelines is settled.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.4-1", phase: 1, section: "1.4", title: "Spike: start the app on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0", status: "done", doneOn: "2026-12-13", pr: 32, needs: ["1.1-1"], effort: 1.5, spent: 0.06, prio: -1,
       notes: "It works on Windows with Temurin 21: a surface renders in 3D. Two flags: `--add-opens java.desktop/sun.awt=ALL-UNNAMED` (JOGL) and `--add-opens java.desktop/java.awt=ALL-UNNAMED` (Foxtrot).", ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.4-2", phase: 1, section: "1.4", title: "One command to run the app from a clone, using mgui-exec's assets", status: "open", needs: ["1.3-3", "1.4-1"], effort: 0.5, ref: "plan-phase-0-1.md#14-make-it-run" },
@@ -170,7 +172,7 @@ window.TRACKER_DATA = {
     { id: "1.5-4", phase: 1, section: "1.5", type: "ask", title: "Make the CI checks required in the `main` ruleset", status: "open", needs: ["1.5-1"], effort: 0.1,
       notes: "A GitHub setting: update github.md in the same pull request.", ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
-    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets"], effort: 1.5,
+    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "dec-pipelines"], effort: 1.5,
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "progress", effort: 0.25, left: 0.15,
       notes: "The old release archives are back, in `release-latest/`. Still missing: the Javadoc and the sample data. The wiki's images aren't needed, as the wiki is to be retired. The Internet Archive has only the wiki logo.", ref: "plan.md#open-decisions" },
