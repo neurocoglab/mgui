@@ -98,7 +98,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Don't depend on the order of a directory listing
 - **What it is.** Java's `File.list()` returns a folder's files in whatever order the file system keeps them. Windows lists them alphabetically, but Linux and macOS may not, and the order can change when files are added.
 - **The rule.** When the order matters, sort the list. Better still, make the order not matter: refuse two entries with the same name instead of letting the last one win.
-- **Here.** ModelGUI loads every pipeline library in a folder, and stores each by its name. Two files declare `minc-tools`, so the second one loaded replaces the first. On Windows the smaller library wins, and 3 processes go missing (found 2026-12-14).
+- **Here.** ModelGUI loads every pipeline library in a folder, and stores each by its name. Two files declared `minc-tools`, so the second one loaded replaced the first. On Windows the smaller library won, and 3 processes went missing. The duplicate file is gone (2026-12-14). With one file per name, the order no longer matters.
 
 ### Pin the behaviour before changing code ("characterisation tests")
 - **What it is.** Before changing code you don't fully know, record what it does now: run it on fixed inputs and keep the outputs. After the change, run it again and compare.

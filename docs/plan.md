@@ -127,8 +127,9 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
   - `cmaps/regional_map.cmap` (2013) and `cmaps/seeds.cmap` (2015).
   - The bundle also has `data/` and `atlases/`, which are sample data and stay outside the repository.
-- [ ] **The pipeline libraries' broken entries** (found 2026-12-14, both older than the revision). The libraries in `mgui-exec/pipeline_process_libraries` are loaded at startup, and list 95 processes in the Pipelines panel.
-  - **40 of the 42 Java processes can't run.** They name classes that aren't in this repository or its history, the 1.0.32 jar, the old working copies, or the organisation's other repositories:
+- [x] **The pipeline libraries' broken entries** (found 2026-12-14, both older than the revision). **Decided** on 2026-12-14: remove them, and remove `minc-tools.proclib`. **Done** the same day (1.4-6).
+  - The libraries in `mgui-exec/pipeline_process_libraries` are loaded at startup. Their files listed 95 processes; on Windows, the Pipelines panel showed 84 of them.
+  - **40 of the 42 Java processes can't run.** They name classes that aren't in this repository or its history, the 1.0.32 jar, the old working copies and archives (including `mgui-minc.jar` from the 1.0.31 libraries), or the organisation's other repositories:
     - `minc.MincFunctions` (24 processes), `mgui.command.CivetFunctions` (6), `mgui.command.MguiFunctions` (3) and `fsl.FslFunctions` (3)
     - `mgui.command.ImagingFunctions`, `ShapeFunctions`, `StatisticsFunctions` and `mgui.command.neuro.MguiNeuroFunctions` (1 each)
     - Only `image.convert-raw-to-png` and `tests.timed-test` work.
@@ -138,7 +139,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - The other 53 processes run outside programs (FSL, MINC, FreeSurfer and Unix tools). They weren't checked: that needs the programs installed.
   - Options for the 40: restore the classes, if their source turns up; remove the entries in phase 1, as was done for Camino, since a list entry goes, not a working feature; or leave them until the pipeline feature is decided (phase 3).
   - Proposed: restore them if the source exists; otherwise remove them. Remove `minc-tools.proclib`, so that `civet-tools.proclib` provides `minc-tools` on every system, with all 11 processes.
-  - Needed before the zip (1.6) ships the libraries.
+  - **Result:** 8 libraries with 47 processes, the same on every system. Both Java processes left can run.
 - [x] **Purge a second stored password from history before the first push?** Yes: done on 2026-12-03. See problem 2 in [security.md](security.md).
 
 ## Log
@@ -185,3 +186,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Decided the scope: the Camino integration goes in phase 1, the videos stay, and the dynamic-model simulations go in phase 2, once the cortical networks no longer depend on them ([open decisions](#open-decisions)).
 - 2026-12-14: Removed the Camino integration: 26 files, their resources, and the `camino` pipeline library. The build no longer needs `camino.jar`, and gives the same classes as before, less Camino's. The library was loaded by 1.0.32, but none of its processes could run without the jar ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
 - 2026-12-14: Found two older problems in the pipeline libraries: 40 of their 42 Java processes name classes that exist nowhere we have, and two files declare the same library, so which one is used depends on the order the system lists them. What to do is an open decision ([open decisions](#open-decisions)).
+- 2026-12-14: Decided to remove the 40 broken pipeline processes, as their source wasn't found, and the duplicate `minc-tools.proclib`; done the same day. The Pipelines panel now lists 8 libraries and 47 processes, the same on every system ([plan-phase-0-1.md](plan-phase-0-1.md#14-make-it-run)).
