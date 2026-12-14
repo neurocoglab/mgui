@@ -64,7 +64,8 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | jarchivelib | Central: `org.rauschig:jarchivelib:0.6.0` | Same classes |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
 | JEP Lite | `third-party/`: the old jar | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, which Central's lacks. Central's POM names the LGPL; the jar bundles the GPL 2 text (question 3). |
-| Camino, Open Source Physics, SGT | `third-party/` | Not on Central: no jar with the same checksum, and none by name. |
+| Open Source Physics, SGT | `third-party/` | Not on Central: no jar with the same checksum, and none by name. OSP goes in phase 2, with the dynamic-model simulations. |
+| Camino | not needed | Not on Central. Dropped with the Camino integration, which 1.0.32 can't reach (decided 2026-12-14). |
 | HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
 | Java Advanced Imaging | not needed | Central has its POMs, without jars. Replaced by Java 2D, in phase 1.2. |
 
