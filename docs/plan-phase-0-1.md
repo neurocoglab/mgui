@@ -176,6 +176,7 @@ Make each item its own commit, so any one can be reverted.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
+- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4), `mgui-security` with the data sources (1.2a) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|

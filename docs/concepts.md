@@ -289,6 +289,10 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - What a delay holds up: the items that depend on a late one, directly or through others. The POMs (1.3) are an example: CI, the run command, the tests and the archiving of the old repositories all wait for them.
   - In what order to work: with one person doing the work, the total effort sets the finish date. The dependencies set the order.
 - **What it changed.** The [tracker](tracker/index.html) holds the items, in `docs/tracker/data.js`. An open item shows as blocked until its dependencies are done, without anyone having to mark it.
+- **The graph is only as good as its dependencies.** A missing one makes an item look ready, and the timetable look shorter, than they are.
+  - Here, the tracker showed the POMs (1.3-3) as ready. But a Maven build takes every library from Central or `third-party/`, and three that compiled code still used were in neither: JAI, `mgui-security` and HDF Java. The items that remove them now come first (2026-12-14).
+  - One dependency pointed the wrong way: jHDF (1.2-6) waited for the POMs, which in fact need it.
+  - So before starting an item, check what it really needs, not only what the graph says.
 - **One cost.** The plan's checkboxes and the tracker's statuses say the same thing twice. This duplication is accepted for now: the plan explains, the tracker counts. A pull request that finishes a task updates both.
 
 ### Do the riskiest step first
