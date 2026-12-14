@@ -259,6 +259,7 @@ mgui/                      ← repository root (the base folder)
 - [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md)).
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
+  - The pipeline libraries (`.proclib`) name classes too. Extend the test to them once their broken entries are dealt with: today 40 of their 42 Java processes name classes that don't exist ([open decisions](plan.md#open-decisions)).
 
 ### 1.4 Make it run
 - [x] **Start with a short spike:** launch the current code on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0. This is the riskiest step, so it goes first.
