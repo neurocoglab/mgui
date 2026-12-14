@@ -26,6 +26,10 @@ JEPLite Copyright (C) 2002 Stefan  Kolarov
     along with JEPLite; if not, write to the Free Software
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 
+    Changed for ModelGUI, 2026-12-14: added the functions max and min.
+    ModelGUI's earlier builds of JEP Lite had this change, but its source was
+    lost. It was rewritten from those builds' compiled classes.
+
 *****************************************************************************/
 package org.cheffo.jeplite.function;
 import org.cheffo.jeplite.util.*;
@@ -80,6 +84,8 @@ public abstract class PostfixMathCommand
 
     funTab.put("umin", new UMinus());
     funTab.put("add", new Add());
+    funTab.put("min", new Min());
+    funTab.put("max", new Max());
   }
 
   static class Abs extends PostfixMathCommand
@@ -258,6 +264,44 @@ public abstract class PostfixMathCommand
     {
       stack.push(Math.sqrt(stack.pop()));
     }
+  }
+
+  /** max(a, b). Added for ModelGUI. */
+  public static class Max extends PostfixMathCommand
+  {
+	  public Max()
+	  {
+		  numberOfParameters = 2;
+	  }
+
+	  public final void run(DoubleStack stack) {
+	    stack.push(Math.max(stack.pop(), stack.pop()));
+	  }
+
+	  public final double operation(double[] params)
+		  throws ParseException
+	  {
+	    return Math.max(params[0], params[1]);
+	  }
+  }
+
+  /** min(a, b). Added for ModelGUI. */
+  public static class Min extends PostfixMathCommand
+  {
+	  public Min()
+	  {
+		  numberOfParameters = 2;
+	  }
+
+	  public final void run(DoubleStack stack) {
+	    stack.push(Math.min(stack.pop(), stack.pop()));
+	  }
+
+	  public final double operation(double[] params)
+		  throws ParseException
+	  {
+	    return Math.min(params[0], params[1]);
+	  }
   }
 
   public static class Divide extends PostfixMathCommand

@@ -22,6 +22,10 @@ JEPLite Copyright (C) 2002 Stefan  Kolarov
     You should have received a copy of the GNU General Public License
     along with JEPLite; if not, write to the Free Software
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
+
+    Changed for ModelGUI, 2026-12-14: added setVarValue(String, double).
+    ModelGUI's earlier builds of JEP Lite had this change, but its source was
+    lost. It was rewritten from those builds' compiled classes.
 *****************************************************************************/
 package org.cheffo.jeplite;
 import java.io.*;
@@ -119,6 +123,18 @@ public class JEP {
 
 	public ASTVarNode getVarNode(String var) {
 	  return (ASTVarNode)symTab.get(var);
+	}
+
+	/**
+	  * Sets the value of a variable that has already been added.
+	  * Added for ModelGUI.
+	  * @return false if there is no variable of that name
+	  */
+	public boolean setVarValue(String name, double value) {
+	  if (!symTab.containsKey(name))
+	    return false;
+	  getVarNode(name).setValue(value);
+	  return true;
 	}
 
   public void setVarNode(String var, ASTVarNode node) {
