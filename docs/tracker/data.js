@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-13",
+  asOf: "2026-12-14",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -117,14 +117,14 @@ window.TRACKER_DATA = {
     // ---------- Phase 1: build and run ----------
     { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin)", status: "done", doneOn: "2026-12-08", effort: 0.15, spent: 0.05,
       notes: "Temurin 21.0.13.1, through winget. Its installer also set `JAVA_HOME` and put it first on the `PATH`. The sources compile with it, 0 errors.", ref: "plan-phase-0-1.md#11-toolchain" },
-    { id: "1.1-2", phase: 1, section: "1.1", title: "Commit the Maven wrapper (`mvnw`, `mvnw.cmd`)", status: "done", doneOn: "2026-12-13", pr: 36, effort: 0.25,
+    { id: "1.1-2", phase: 1, section: "1.1", title: "Commit the Maven wrapper (`mvnw`, `mvnw.cmd`)", status: "done", doneOn: "2026-12-13", pr: 36, effort: 0.25, spent: 0.02,
       notes: "Script-only wrapper 3.3.4, pinned to Maven 3.9.16 by version and SHA-256.", ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.1-3", phase: 1, section: "1.1", type: "you", title: "Check that the project imports cleanly in Eclipse and in VS Code", status: "open", needs: ["1.3-3"], effort: 0.5, ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.1-4", phase: 1, section: "1.1", type: "you", title: "Remove Oracle JDK 17", status: "open", needs: ["1.1-1"], effort: 0.1,
       notes: "Oracle JDK 17.0.12 has had no security fixes since October 2024. Kept installed for now; its `PATH` entry was removed on 2026-12-08.", ref: "plan-phase-0-1.md#11-toolchain" },
     { id: "1.2-1", phase: 1, section: "1.2", title: "Replace `GridSampleModel` with the JDK's class, and drop Colt", status: "done", doneOn: "2026-12-04", pr: 4, ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-2", phase: 1, section: "1.2", title: "Drop the unreachable `.vol` volume format", status: "done", doneOn: "2026-12-04", pr: 5, ref: "plan-phase-0-1.md#12-dependencies" },
-    { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "done", doneOn: "2026-12-13", pr: 35, effort: 0.5,
+    { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "done", doneOn: "2026-12-13", pr: 35, effort: 0.5, spent: 0.02,
       notes: "Checked by checksum; recorded in THIRD-PARTY.md. The rest come from Central at the same version, except Camino, OSP, SGT and JEP Lite, which are vendored.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-4", phase: 1, section: "1.2", title: "Replace the one JAI call (the image overlay in `VolumeFunctions`) with Java2D; drop JAI", status: "open", effort: 0.5,
       notes: "Check it with an equivalence test: the old and new overlay on the same images.", ref: "plan-phase-0-1.md#12-dependencies" },
@@ -142,9 +142,9 @@ window.TRACKER_DATA = {
       notes: "About 100 files, including the packages themselves. What is lost goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
     { id: "1.2a-2", phase: 1, section: "1.2a", title: "Remove the data sources, their init commands and menus, `data_sources/` and mgui-security", status: "open", needs: ["1.2a-1"], effort: 1.5,
       notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
-    { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", pr: 33, effort: 0.5,
+    { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", pr: 33, effort: 0.5, spent: 0.02,
       notes: "The Java files were already ASCII or UTF-8. Only 31 of JUNG's HTML files were Latin-1. The class files are unchanged.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
-    { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "done", doneOn: "2026-12-13", pr: 34, effort: 1,
+    { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "done", doneOn: "2026-12-13", pr: 34, effort: 1, spent: 0.02,
       notes: "1,752 files, each an exact rename. The classes and resources build as before, apart from the 4 files removed on purpose.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-3", phase: 1, section: "1.3", title: "Write the parent and module POMs: it builds with `mvnw verify` from a clean clone", status: "open", needs: ["1.1-1", "1.1-2", "1.2-3", "1.2-5", "1.3-1", "1.3-2"], effort: 2,
       notes: "Release 21, UTF-8, `-Xlint` warnings that don't fail the build, JUnit 5, javadoc.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
