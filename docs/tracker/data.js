@@ -165,7 +165,7 @@ window.TRACKER_DATA = {
     { id: "1.4-4", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on Linux (WSLg or a Linux machine)", status: "open", needs: ["1.4-2", "1.2-6"], effort: 1, ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.4-5", phase: 1, section: "1.4", type: "you", title: "Smoke checklist on macOS, ideally Apple Silicon", status: "open", needs: ["1.4-2", "1.2-6"], effort: 1,
       notes: "Needs a Mac. Not required for phase 1, which asks for Windows and one other system.", ref: "plan-phase-0-1.md#14-make-it-run" },
-    { id: "1.4-6", phase: 1, section: "1.4", title: "Remove the 40 pipeline processes that can't run, and the duplicate `minc-tools` library", status: "done", doneOn: "2026-12-14", needs: ["dec-pipelines"], effort: 0.25,
+    { id: "1.4-6", phase: 1, section: "1.4", title: "Remove the 40 pipeline processes that can't run, and the duplicate `minc-tools` library", status: "done", doneOn: "2026-12-14", pr: 42, needs: ["dec-pipelines"], effort: 0.25,
       notes: "5 libraries had nothing else and are gone. The panel lists 8 libraries and 47 processes, the same on every system, and both Java processes left can run.", ref: "plan-phase-0-1.md#14-make-it-run" },
     { id: "1.5-1", phase: 1, section: "1.5", title: "CI: `mvnw verify` on each pull request, with every action pinned to a commit ID", status: "open", needs: ["1.3-3"], effort: 1,
       notes: "Add `github-actions` to `dependabot.yml`.", ref: "plan-phase-0-1.md#15-continuous-integration" },
