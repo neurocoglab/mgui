@@ -138,7 +138,7 @@ window.TRACKER_DATA = {
       notes: "Check its source headers. If GPL 2 only, replace it (4 files in core). Found on 2026-12-13: Central's POM names the LGPL, but the jar bundles the GPL 2 text; and ModelGUI's jar is a modified build.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2-9", phase: 1, section: "1.2", title: "Licence question 4: the Scientific Graphics Toolkit (SGT)", status: "open", effort: 0.5,
       notes: "Find its terms, or plan its replacement (10 files in core).", ref: "../THIRD-PARTY.md#open-licence-questions" },
-    { id: "1.2-10", phase: 1, section: "1.2", title: "Remove the Camino integration (mgui-neuro) and its pipeline library", status: "done", doneOn: "2026-12-14", needs: ["dec-scope"], effort: 0.25,
+    { id: "1.2-10", phase: 1, section: "1.2", title: "Remove the Camino integration (mgui-neuro) and its pipeline library", status: "done", doneOn: "2026-12-14", pr: 40, needs: ["dec-scope"], effort: 0.25,
       notes: "26 files, 5 resources and `camino.proclib`. The library's processes couldn't run in 1.0.32, which didn't include `camino.jar`. `TimedTest` moved out of the package. The build no longer needs the jar.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2a-1", phase: 1, section: "1.2a", title: "List every file that refers to the data sources, and what users lose", status: "open", effort: 0.5,
       notes: "About 100 files, including the packages themselves. What is lost goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
