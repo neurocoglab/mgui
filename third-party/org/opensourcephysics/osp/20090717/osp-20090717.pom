@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vendored in ModelGUI's third-party/ repository: see ../../../../README.md -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.opensourcephysics</groupId>
+  <artifactId>osp</artifactId>
+  <version>20090717</version>
+  <packaging>jar</packaging>
+  <name>Open Source Physics (OSP) core library</name>
+  <description>The OSP core library ModelGUI 1.0.32 shipped as osp.jar. The release isn't recorded; its files are dated 2009-07-17, hence the version. It also contains 3 classes of org.jibble.epsgraphics.</description>
+  <url>https://www.opensourcephysics.org/</url>
+  <licenses>
+    <license>
+      <name>GNU General Public License, version 2 or (at your option) any later version</name>
+      <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.html</url>
+      <distribution>repo</distribution>
+      <comments>The full text is in LICENSE.txt, next to this POM.</comments>
+    </license>
+  </licenses>
+</project>

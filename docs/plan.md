@@ -74,7 +74,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left**, in days before the buffer: phase 0 under 1, phase 1 about 21, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 122 in all.
+**Work left** on 2026-12-14, in days before the buffer: phase 0 under 1, phase 1 about 16, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 116 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -122,6 +122,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
     - **Javadoc:** this repository's GitHub Pages, published by CI once the build makes it (1.3-6).
     - **The subdomain** links to them, wherever they live, and keeps the old paths working ([concepts.md](concepts.md#keep-old-addresses-working)). It could also become the stable address for what the planned web functionality fetches, such as atlases.
 - [ ] **The wiki** (`www.modelgui.org`) is old, and the maintainer will retire it soon. Its broken images don't need fixing.
+- [ ] **SGT's licence** (found 2026-12-14): add a permission to ModelGUI's licence for combining it with SGT, or replace SGT (10 files in core)? Its terms allow redistribution, but add conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions), question 4). Needed before a release ships it (1.6).
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
@@ -188,3 +189,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Found two older problems in the pipeline libraries: 40 of their 42 Java processes name classes that exist nowhere we have, and two files declare the same library, so which one is used depends on the order the system lists them. What to do is an open decision ([open decisions](#open-decisions)).
 - 2026-12-14: Decided to remove the 40 broken pipeline processes, as their source wasn't found, and the duplicate `minc-tools.proclib`; done the same day. The Pipelines panel now lists 8 libraries and 47 processes, the same on every system ([plan-phase-0-1.md](plan-phase-0-1.md#14-make-it-run)).
 - 2026-12-14: Closed the search for the old files of `resources.modelgui.org` as is (1.6-3): the release archives are back, and the Javadoc and the sample data can be revisited ([open decisions](#open-decisions)).
+- 2026-12-14: Vendored SGT and OSP in `third-party/`, a Maven repository the build declares like Central. Found SGT's licence in the Internet Archive, and that JEP Lite is GPL 2 or later. ModelGUI's JEP Lite is a modified build whose source is lost, so it will be built from source (1.2-11) ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).

@@ -186,9 +186,9 @@ Notes on the table:
 | `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, and Java3D because core uses `visualization3d`. The five classes that needed Colt are gone (2026-12-04). Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
-| `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central. Vendor it. |
-| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. Vendor it. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
-| `jeplite.jar` | core 4 | Vendor it. Central's `org.cheffo:jeplite:0.8.7a` lacks the `max` and `min` functions ModelGUI's modified build adds. |
+| `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `gov.noaa.pmel:sgt:3.0`. Whether its licence fits the GPL is open ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions), question 4). |
+| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
+| `jeplite.jar` | core 4 | **Build it from source** (1.2-11). ModelGUI's jar is Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Replace that call with Java2D** and drop JAI, which isn't on Central and is discontinued. |
@@ -204,6 +204,9 @@ Notes on the table:
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
+  - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day. Whether they fit the GPL is open, as is the source of OSP's build (question 5).
+- [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP.
+- [ ] Build JEP Lite from source, with ModelGUI's three changes, and check it against the old jar (1.2-11).
 - [x] Remove the Camino integration (decided 2026-12-14). **Done** on 2026-12-14:
   - 26 files in mgui-neuro, in `mgui.neuro.imaging.camino`, `mgui.interfaces.neuro.imaging.camino` and `mgui.io.foreign.camino`; their 3 icons and 2 init resources; and the commented-out panel line in each init file.
   - The pipeline library `camino.proclib`. 1.0.32 loaded it at startup, so its 20 processes appeared in the Pipelines panel, but the release didn't include `camino.jar`, so none of them could run. Run without the jar, each fails with `NoClassDefFoundError`. The CHANGELOG records it.
