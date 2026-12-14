@@ -107,7 +107,7 @@ window.TRACKER_DATA = {
     { id: "dec-2fa", phase: 0, section: "dec", type: "decision", title: "Require two-factor authentication in neurocoglab?", status: "blocked", effort: null,
       blockedBy: "the maintainer to take it up again (postponed on 2026-12-08)",
       notes: "Postponed on 2026-12-08; about 0.25 days when taken up. It protects every repository in the organisation, but GitHub removes members who haven't set it up: warn the 8 other members first.", ref: "github.md" },
-    { id: "dec-scope", phase: 1, section: "dec", type: "decision", title: "Which subsystems stay: dynamic models and neuron components, Camino integration, videos?", status: "done", doneOn: "2026-12-14", effort: 0.25,
+    { id: "dec-scope", phase: 1, section: "dec", type: "decision", title: "Which subsystems stay: dynamic models and neuron components, Camino integration, videos?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.03,
       notes: "Camino goes in phase 1 (1.2-10); videos stay; the dynamic-model simulations go in phase 2, with OSP (2-8).", ref: "plan.md#open-decisions" },
     { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the data sources are removed (1.2a)?", status: "open", effort: 0.1,
       notes: "Free for public repositories. After 1.2a, its first alerts are about code that stays. Turning it on changes a GitHub setting: your go-ahead.", ref: "github.md#security-features-on-since-2026-12-08" },
