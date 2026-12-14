@@ -130,7 +130,7 @@ window.TRACKER_DATA = {
     { id: "1.2-2", phase: 1, section: "1.2", title: "Drop the unreachable `.vol` volume format", status: "done", doneOn: "2026-12-04", pr: 5, ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-3", phase: 1, section: "1.2", title: "Check every library's Maven coordinates and version on Maven Central", status: "done", doneOn: "2026-12-13", pr: 35, effort: 0.5, spent: 0.02,
       notes: "Checked by checksum; recorded in THIRD-PARTY.md. The rest come from Central at the same version, except Camino, OSP, SGT and JEP Lite, which are vendored.", ref: "plan-phase-0-1.md#12-dependencies" },
-    { id: "1.2-4", phase: 1, section: "1.2", title: "Drop JAI: remove its one use, the image overlay in `VolumeFunctions`", status: "done", doneOn: "2026-12-14", effort: 0.5,
+    { id: "1.2-4", phase: 1, section: "1.2", title: "Drop JAI: remove its one use, the image overlay in `VolumeFunctions`", status: "done", doneOn: "2026-12-14", pr: 49, effort: 0.5, spent: 0.02,
       notes: "Planned as a port to Java 2D. But nothing called the method, and run with JAI it never overlaid anything, so it was removed. Built without JAI's jars, the classes are unchanged apart from the missing method.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-5", phase: 1, section: "1.2", title: "Vendor the jars not on Central in `third-party/`, with their licence files", status: "done", doneOn: "2026-12-14", pr: 46, needs: ["1.2-3", "dec-scope"], effort: 0.5, spent: 0.03,
       notes: "SGT and OSP, as a Maven repository with checksums and licence files. Maven 3.9.16 resolves them, and fails on a checksum mismatch. JEP Lite is built from source instead (1.2-11).", ref: "plan-phase-0-1.md#12-dependencies" },
