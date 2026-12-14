@@ -93,6 +93,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - The applet demos tied the build to the Applet API, which current JDKs deprecate for removal.
 - **Reachable from the app, too.** For features, the starting point is what a user can open. The Camino panel was commented out in every init file. The model panel was never opened by anything, but the network loader still builds on the models' classes, so those wait until phase 2.
   - **Check every way in.** Besides the init files, the pipeline libraries (`.proclib`) name classes to run. 1.0.32 loaded `camino.proclib` at startup, so Camino's programs appeared in the Pipelines panel. The release didn't include `camino.jar`, so none of them could run. Removing them (2026-12-14) took away a list entry, not a working feature, and the CHANGELOG says so.
+  - **Look before you port.** The plan was to rewrite JAI's one use, an image overlay, in Java 2D. Nothing called it, and run on test images it never overlaid anything: it returned an input unchanged or threw. Deleting it changed nothing a user could see. A port would have kept a broken method, and an equivalence test would have checked that the new version is broken in the same way.
   - **Compare the builds class by class.** Deleting a line, even an unused import, moves the line numbers a class file records for stack traces, so the class differs byte for byte. `javap -c` prints the bytecode without them, and shows whether the code itself changed.
 
 ### Don't depend on the order of a directory listing
