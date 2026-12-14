@@ -135,6 +135,13 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Here.** ModelGUI's JEP Lite is a modified build whose source is lost. Publishing that jar would publish GPL code without its source. So ModelGUI builds JEP Lite from source, in `jeplite/`: the published 0.8.7a source, plus ModelGUI's changes, rewritten from the jar and checked against it (2026-12-14).
 - **And OSP.** Its jar is a 2009 build of a release that isn't recorded, so which source matches it is still open.
 
+### Build or borrow
+- **The rule of thumb.** Use a library for what is generic, which many programs need in the same form. Write your own where a feature sets the program apart and has to fit deeply into it.
+- **Borrowing needn't mean a dependency.** A well-known algorithm can be written afresh from its published description, and a small library can cover one generic part. Code copied from another project brings its licence along, so check that it fits.
+- **Here (2026-12-14).** ModelGUI's plots are to appear in plot windows, on 2D sections and in 3D windows, working with its own data and selection.
+  - A charting library such as JFreeChart serves plot windows well. But it decides where data lands on screen, so it can't place a plot in a section's own coordinates, nor in a 3D scene.
+  - So ModelGUI writes its own plotting, and borrows the generic parts: choosing axis ticks, number formats, export to SVG and PDF.
+
 ### Maven, not Gradle
 - **What a build tool does.** It compiles the modules in order, downloads their libraries from Maven Central, runs the tests and packages the result. Maven and Gradle both do all of this. They share the folder layout (`src/main/java`) and the libraries, and both have a wrapper script, so nothing needs installing.
 - **How they differ.**

@@ -80,7 +80,6 @@ loadInterfaceGraphicClass Graphic2D mgui.interfaces.graphics.InterfaceGraphic2D
 loadInterfaceGraphicClass Graph mgui.interfaces.graphs.InterfaceGraphDisplay
 loadInterfaceGraphicClass "Data Table" mgui.interfaces.tables.InterfaceDataTable
 loadInterfaceGraphicClass Console mgui.interfaces.console.InterfaceConsoleDisplay
-loadInterfaceGraphicClass Plot mgui.interfaces.plots.InterfacePlotDisplay
 
 # load interface panel classes
 # This command loads the various interface panels into the session, which will show up as selections in the
@@ -104,10 +103,6 @@ loadInterfacePanelClass "Shapes Panel" mgui.interfaces.shapes.InterfaceShapesPan
 loadInterfacePanelClass "Shape Stats Panel" mgui.interfaces.shapes.ShapeStatsPanel
 loadInterfacePanelClass "Pipelines Panel" mgui.interfaces.pipelines.InterfacePipelinesPanel
 #loadInterfacePanelClass "Projects Panel" mgui.interfaces.projects.InterfaceProjectPanel
-
-# load plot classes
-loadInterfacePlotClass "Multiline Plot" mgui.interfaces.plots.sgt.SgtMultilinePlot
-loadInterfacePlotClass "XY Scatter Plot" mgui.interfaces.plots.sgt.SgtScatterplot
 
 # load video task classes
 # This command loads video task types (instances of VideoTask) available for video processes

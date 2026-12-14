@@ -115,8 +115,8 @@ window.TRACKER_DATA = {
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
     { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.02,
       notes: "Remove both (1.4-6): the missing classes weren't found anywhere. Both problems were older than the revision.", ref: "plan.md#open-decisions" },
-    { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "open", needs: ["1.2-9"], effort: 0.25,
-      notes: "Its terms allow redistribution, so it is vendored. The conditions: not transferable, U.S. export law, U.S. federal law, names and logos. Replacing it touches 10 files in core. Needed before a release ships it (1.6-1).", ref: "../THIRD-PARTY.md#open-licence-questions" },
+    { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["1.2-9"], effort: 0.25, spent: 0.07,
+      notes: "Decided: remove SGT and its two plot types now (1.2-13), and write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. JFreeChart was considered: it would serve plot windows only.", ref: "../THIRD-PARTY.md#open-licence-questions" },
 
     // ---------- Phase 1: build and run ----------
     { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin)", status: "done", doneOn: "2026-12-08", effort: 0.15, spent: 0.05,
@@ -144,6 +144,8 @@ window.TRACKER_DATA = {
       notes: "Found in the Internet Archive: the U.S. Department of Commerce's Software License for EPIC Software. It allows redistribution; whether its conditions fit the GPL is dec-sgt.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2-10", phase: 1, section: "1.2", title: "Remove the Camino integration (mgui-neuro) and its pipeline library", status: "done", doneOn: "2026-12-14", pr: 40, needs: ["dec-scope"], effort: 0.25, spent: 0.05,
       notes: "26 files, 5 resources and `camino.proclib`. The library's processes couldn't run in 1.0.32, which didn't include `camino.jar`. `TimedTest` moved out of the package. The build no longer needs the jar.", ref: "plan-phase-0-1.md#12-dependencies" },
+    { id: "1.2-13", phase: 1, section: "1.2", title: "Remove SGT, its two plot types and the Plot window", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["dec-sgt"], effort: 0.25, spent: 0.02,
+      notes: "18 files in `mgui.interfaces.plots.sgt`, the init-file lines, and SGT in `third-party/`. The plot framework stays for the new code. Built without the jar, the other classes are unchanged.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-11", phase: 1, section: "1.2", title: "Build JEP Lite from source: Central's 0.8.7a, with ModelGUI's `max`, `min` and `JEP.setVarValue`", status: "done", doneOn: "2026-12-14", pr: 47, needs: ["1.2-8"], effort: 0.5, spent: 0.15,
       notes: "In `jeplite/`. A fourth change came to light: a variable named `enum`, renamed so the source compiles. Built with Eclipse's compiler, as the old jar was, the classes match it apart from line numbers; 75 expressions give the same results.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-12", phase: 1, section: "1.2", title: "Licence question 5: find the source of OSP's 2009 build", status: "open", effort: 0.25,
@@ -180,7 +182,7 @@ window.TRACKER_DATA = {
     { id: "1.5-4", phase: 1, section: "1.5", type: "ask", title: "Make the CI checks required in the `main` ruleset", status: "open", needs: ["1.5-1"], effort: 0.1,
       notes: "A GitHub setting: update github.md in the same pull request.", ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
-    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "1.4-6", "dec-sgt", "1.2-12"], effort: 1.5,
+    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "1.4-6", "1.2-13", "1.2-12"], effort: 1.5,
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.1,
       notes: "Closed as is on 2026-12-14; it can be revisited. The old release archives are back, in `release-latest/`. The Javadoc and the sample data weren't found; the build will make the Javadoc (1.3-6). The wiki's images aren't needed, as the wiki is to be retired.", ref: "plan.md#open-decisions" },
@@ -215,7 +217,8 @@ window.TRACKER_DATA = {
     { id: "3-4", phase: 3, section: "3", title: "Split the file readers and writers from their dialogs", status: "open", needs: ["2-6"], effort: 5, ref: "plan.md#direction-draft-phases" },
 
     // ---------- Phase 4: separate model and view ----------
-    { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10, ref: "plan.md#direction-draft-phases" },
+    { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10,
+      notes: "Allow for plot renderers: ModelGUI's own plotting is to draw in 2D and 3D windows.", ref: "plan.md#direction-draft-phases" },
     { id: "4-2", phase: 4, section: "4", title: "Simplify the event and update model", status: "open", needs: ["3-2"], effort: 8, ref: "plan.md#direction-draft-phases" },
     { id: "4-3", phase: 4, section: "4", title: "Fix the open rendering bugs", status: "open", needs: ["4-1", "4-2"], effort: 5,
       notes: "Most of the issues moved from the old repositories (#8 to #20) are rendering bugs.", ref: "plan.md#direction-draft-phases" },
@@ -225,7 +228,7 @@ window.TRACKER_DATA = {
     { id: "dec-volumeviewer", phase: 2, section: "dec", type: "decision", title: "Bring VolumeViewer into this repository as a module, before phase 3?", status: "open", effort: 0.1,
       notes: "Proposed: yes, so that refactoring core keeps it compiling. Its source is missing: the maintainer is checking an external drive. Fallback: decompile the 172 classes in the 1.0.32 jar, which keep line numbers and variable names.", ref: "plan.md#features-under-consideration" },
     { id: "dec-features", phase: 3, section: "dec", type: "decision", title: "Which considered features go ahead, in which phase, and which as plugins?", status: "open", effort: 0.25,
-      notes: "Command-line utilities; web functionality (fetch and push data, atlases, assets); pipeline and project support; plugins for custom configurations. Needed before 3-3 designs how modules register their parts.", ref: "plan.md#features-under-consideration" },
+      notes: "Command-line utilities; web functionality (fetch and push data, atlases, assets); pipeline and project support; plugins for custom configurations. Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14); its phase is open. Needed before 3-3 designs how modules register their parts.", ref: "plan.md#features-under-consideration" },
     { id: "dec-resources", phase: 1, section: "dec", type: "decision", title: "Where do new releases, the sample data and the Javadoc go?", status: "open", effort: 0.25,
       notes: "The subdomain's host is settled: the maintainer's server (1.6-4). Proposed: releases and sample data on GitHub Releases; the Javadoc on GitHub Pages, from CI; `resources.modelgui.org` links to them.", ref: "plan.md#open-decisions" },
     { id: "dec-3d", phase: 5, section: "dec", type: "decision", title: "Choose the 3D library", status: "open", needs: ["5-1"], effort: 0.5, ref: "3d-options.md" },
@@ -234,7 +237,7 @@ window.TRACKER_DATA = {
 
     // ---------- Phase 6: modernize and develop ----------
     { id: "6-1", phase: 6, section: "6", title: "Replace the ageing dependencies, one at a time", status: "open", needs: ["2-6"], effort: 8,
-      notes: "POI 3.10.1, JUNG, Jama, SGT and the rest. Each is a one-line change in the POM, plus its fixes.", ref: "plan.md#direction-draft-phases" },
+      notes: "POI 3.10.1, JUNG, Jama and the rest. Each is a one-line change in the POM, plus its fixes.", ref: "plan.md#direction-draft-phases" },
     { id: "6-2", phase: 6, section: "6", title: "Refresh the UI with FlatLaf", status: "open", effort: 4, ref: "plan.md#direction-draft-phases" },
     { id: "6-3", phase: 6, section: "6", title: "Native installers with a bundled OpenJDK runtime (`jpackage`)", status: "open", needs: ["1.6-1"], effort: 3, ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "6-4", phase: 6, section: "6", title: "New features", status: "open", effort: null, notes: "Open-ended, so not scheduled. The candidates are in plan.md.", ref: "plan.md#features-under-consideration" },

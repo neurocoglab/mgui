@@ -24,6 +24,7 @@ Each phase leaves a working application behind it.
    - Add continuous integration that compiles the code.
    - Remove the database data sources, and `mgui-security` with them ([security.md](security.md)).
    - ~~Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).~~ Done on 2026-12-14.
+   - ~~Remove SGT and its two plot types, whose licence doesn't fit the GPL (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
@@ -49,7 +50,7 @@ Each phase leaves a working application behind it.
    - Then build new features: see [Features under consideration](#features-under-consideration).
 
 ## Features under consideration
-Noted on 2026-12-08; none is scheduled yet. Several could be plugins, so that users can put together their own configuration.
+Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14); none is scheduled yet. Several could be plugins, so that users can put together their own configuration.
 - **Command-line utilities**, for work without the GUI.
 - **Web functionality:** fetch and push data, atlases and other assets.
 - **Pipeline and project support.** Core's `mgui.pipelines` is a starting point.
@@ -59,10 +60,16 @@ Noted on 2026-12-08; none is scheduled yet. Several could be plugins, so that us
   - **Its source is missing** (2026-12-08): it isn't in any repository, on GitHub, or in the old working copies. The maintainer is checking an external drive.
   - Fallback: the 1.0.32 release has it compiled, in `mgui-core-neuro-1.0.31.jar`: 172 classes in `mgui.interfaces.volumeviewer`, built on 2020-11-10 for Java 8. They keep their line numbers and variable names, so decompiling them would recover readable code, though not its comments.
   - What the classes show: a 2D Swing viewer that uses core only. It uses neither neuro nor Java 3D, so it doesn't depend on the 1.4 spike. It already fetches data from NeuroVault and ANIMA, which the web functionality could build on. Those clients use plain `http://` and `org.json`, and no jar in the 1.0.32 bundle provides `org.json`, so they probably failed there. ANIMA has since moved to a new domain, so its addresses in the code need updating.
+- **Plotting, as ModelGUI's own code** (decided 2026-12-14). One plot model, drawn in dedicated plot windows, on 2D sections and in 3D windows. It works with ModelGUI's variables, attributes, colour maps and selection, so that, for example, points selected in a scatter plot can light up on a surface. It replaces the SGT plots removed in phase 1, and is meant to become a central part of ModelGUI.
+  - It builds on the plot framework that phase 1 kept: `InterfacePlot`, the Plot window's class, the data sources, and `mgui.interfaces.plots.mgui`, whose `PlotMap2D` already maps data units to a 2D window's coordinates.
+  - The generic parts, such as choosing axis ticks, number formats, legends and SVG or PDF export, can be borrowed from other plotting libraries: as algorithms, or as libraries whose licences fit ([concepts.md](concepts.md#build-or-borrow)).
+  - Stages: a design note before phase 4's renderer interface, so that it allows for plot renderers; the plot model and a Java 2D renderer, for plot windows and 2D sections, any time after phase 2; the 3D renderer after phase 5 chooses the backend.
+  - Why not a charting library such as JFreeChart: it would serve plot windows well, but it can't place a plot in a section's own coordinates, nor in a 3D scene.
 
 What they mean for the plan:
 - **The build:** they add modules and libraries, but no custom build logic, so Maven still fits (D3, reconfirmed: see [concepts.md](concepts.md#maven-not-gradle)). Reconsider at phase 6 if installers for several applications turn out clumsy.
 - **Phases 3 and 4** make core usable as a framework, by VolumeViewer and by plugins. Their designs should allow for both.
+- **Phase 4's renderer interface** should allow for plot renderers, in 2D and 3D windows.
 - **Web functionality** will handle logins and tokens, so it follows the principles in [security.md](security.md#principles-for-modelguis-security).
 
 ## Timetable
@@ -107,6 +114,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - the geology panel (already gone)
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
+  - Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14). Its phase is open.
 - [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
 - [ ] **Where do the files of `resources.modelgui.org` go?**
   - **Its host is settled** (2026-12-09): the maintainer's own server, from a folder of its own, over HTTPS with a Let's Encrypt certificate. Old addresses keep their paths, and HTTP redirects to HTTPS.
@@ -122,7 +130,9 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
     - **Javadoc:** this repository's GitHub Pages, published by CI once the build makes it (1.3-6).
     - **The subdomain** links to them, wherever they live, and keeps the old paths working ([concepts.md](concepts.md#keep-old-addresses-working)). It could also become the stable address for what the planned web functionality fetches, such as atlases.
 - [ ] **The wiki** (`www.modelgui.org`) is old, and the maintainer will retire it soon. Its broken images don't need fixing.
-- [ ] **SGT's licence** (found 2026-12-14): add a permission to ModelGUI's licence for combining it with SGT, or replace SGT (10 files in core)? Its terms allow redistribution, but add conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions), question 4). Needed before a release ships it (1.6).
+- [x] **SGT's licence** (found 2026-12-14): add a permission to ModelGUI's licence for combining it with SGT, or replace SGT? Its terms allow redistribution, but add conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)).
+  - **Decided** on 2026-12-14: remove SGT and its two plot types now, and write ModelGUI's own plotting code later, as a feature ([Features under consideration](#features-under-consideration)). Plotting is little used today, but should become central, with control over how plots are organised and drawn.
+  - **Done** the same day (1.2-13).
 - [ ] **3D library:** decide after phase 4, through a prototype (see [3d-options.md](3d-options.md)).
 - [ ] **Assets found only in the 1.0.32 bundle** (`OneDrive\java\bin\mgui-1.0.32`). Should they be committed to `mgui-exec`?
   - `node_shapes/default.shapes` (2015): it centres the `cross` shape on 0,0, and adds `cross2`. The repository's file (2020) has the off-centre cross.
@@ -190,4 +200,5 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Decided to remove the 40 broken pipeline processes, as their source wasn't found, and the duplicate `minc-tools.proclib`; done the same day. The Pipelines panel now lists 8 libraries and 47 processes, the same on every system ([plan-phase-0-1.md](plan-phase-0-1.md#14-make-it-run)).
 - 2026-12-14: Closed the search for the old files of `resources.modelgui.org` as is (1.6-3): the release archives are back, and the Javadoc and the sample data can be revisited ([open decisions](#open-decisions)).
 - 2026-12-14: Vendored SGT and OSP in `third-party/`, a Maven repository the build declares like Central. Found SGT's licence in the Internet Archive, and that JEP Lite is GPL 2 or later. ModelGUI's JEP Lite is a modified build whose source is lost, so it will be built from source (1.2-11) ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
+- 2026-12-14: Decided to remove SGT, whose licence doesn't fit the GPL, with its two plot types, and to write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. A charting library would serve only the first. Removed the same day, with the Plot window, which had nothing left to show ([open decisions](#open-decisions), [features](#features-under-consideration)).
 - 2026-12-14: JEP Lite is built from source, in `jeplite/`: Central's 0.8.7a source, with ModelGUI's changes rewritten from the old jar. Compiled with the kind of compiler that built the jar, it gives the same classes, and ModelGUI's build no longer needs `jeplite.jar` ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
