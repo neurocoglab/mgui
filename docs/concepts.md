@@ -132,7 +132,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 
 ### The GPL's other half: shipping the source
 - **What it is.** The GPL lets anyone copy and change a program. In return, whoever distributes it in compiled form must also make its source available, including their own changes.
-- **Here.** ModelGUI's JEP Lite is a modified build whose source is lost. Publishing that jar would publish GPL code without its source. So the build compiles JEP Lite from source: the published 0.8.7a source, plus the three changes, rewritten from the jar and checked against it.
+- **Here.** ModelGUI's JEP Lite is a modified build whose source is lost. Publishing that jar would publish GPL code without its source. So ModelGUI builds JEP Lite from source, in `jeplite/`: the published 0.8.7a source, plus ModelGUI's changes, rewritten from the jar and checked against it (2026-12-14).
 - **And OSP.** Its jar is a 2009 build of a release that isn't recorded, so which source matches it is still open.
 
 ### Maven, not Gradle
@@ -249,6 +249,8 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - The 16 missing files are `$SwitchMap$` helpers. JDK 17 writes one for a `switch` over an enum, so that the switch still works if the enum is changed and recompiled on its own.
   - When the enum is declared in the same class as the switch, the two are always compiled together. So JDK 21 switches on the enum's position directly, and writes no helper.
 - **Why it matters.** The same behaviour doesn't mean the same bytes. Tests show that a change kept the behaviour; comparing class files only works when both builds use the same JDK.
+- **And the same compiler.** Eclipse has its own compiler (ECJ), and its bytecode differs from `javac`'s. It builds a string with `new StringBuilder("text")` where `javac` writes `new StringBuilder().append("text")`, and Eclipse, by default, keeps local variables that are never read. To check that some source matches an old jar, compile it the way the jar was compiled.
+  - **Here (2026-12-14).** Compiled with `javac`, the rebuilt JEP Lite differed from ModelGUI's old jar in 23 of its 49 classes. Compiled with Eclipse's compiler of 2014–2016, for Java 7 and keeping unused variables, all 49 matched, apart from their line numbers. That match shows the changes rewritten from the jar are the ones it contains.
 
 ### Strong encapsulation, and `--add-opens`
 - **What it is.** Since Java 16, the JDK's internal packages, such as `sun.awt`, are closed to other code (JEP 396; Java 17 removed the way around it, JEP 403). Libraries written before then sometimes reach into them.

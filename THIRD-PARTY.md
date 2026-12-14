@@ -9,6 +9,7 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | Code | Where | Copyright | Licence |
 |---|---|---|---|
 | JUNG 2.0.1, as forked by neurocoglab | `jung/` | Regents of the University of California and the JUNG Project, 2003–2009 | BSD: [jung/license.txt](jung/license.txt). The fork's repository added a GPLv3 `LICENSE` ([jung/LICENSE](jung/LICENSE)). |
+| JEP Lite 0.8.7a, with ModelGUI's changes | `jeplite/` | Nathan Funk, 2001 (JEP), and Stefan Kolarov, 2002 (JEP Lite) | GPL 2 or later, in each file. Built from source because ModelGUI's copy is modified: [jeplite/README.md](jeplite/README.md) |
 | Java 3D mouse behaviours, inside JUNG | `jung/src/main/java/edu/uci/ics/jung/visualization3d/control/` (8 files) | Sun Microsystems, 2006 | BSD, in each file |
 | 3D convex hull | `mgui-core/src/main/java/au/edu/unsw/cse/` (23 files) | Tim Lambert, University of New South Wales | **Open:** no licence on record (1) |
 | `Matrix3D`, inside the hull code | as above | Sun Microsystems, 1994–1996 | Permissive: "Permission to use, copy, modify, and distribute this software … for NON-COMMERCIAL or COMMERCIAL purposes and without fee is hereby granted" |
@@ -23,7 +24,7 @@ ModelGUI runs on OpenJDK, for example Eclipse Temurin. OpenJDK is under the GPL 
 
 ## Libraries
 
-The versions are those of the 1.0.32 release. SGT and OSP are in [third-party/](third-party/README.md), with their licence files, and JEP Lite is to be built from source (1.2-11). Phase 1.2 takes the others from Maven Central.
+The versions are those of the 1.0.32 release. SGT and OSP are in [third-party/](third-party/README.md), with their licence files, and JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
 
 | Library | Version | Licence | Fits GPLv3? |
 |---|---|---|---|
@@ -34,7 +35,7 @@ The versions are those of the 1.0.32 release. SGT and OSP are in [third-party/](
 | collections-generic | 4.01 | Apache 2.0 | Yes |
 | Foxtrot | 4.0 | BSD | Yes |
 | Open Source Physics (`osp.jar`) | a build dated 2009-07-17 | GPL 2 or later | Yes. Its source is **open** (5) |
-| JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source (1.2-11) |
+| JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
 | Scientific Graphics Toolkit, NOAA PMEL (`sgt_v30.jar`) | 3.0 | U.S. Department of Commerce Software License for EPIC Software | **Open** (4) |
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.2, 3.2 | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML | 3.10.1 | Apache 2.0 | Yes |
@@ -62,7 +63,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
 | jarchivelib | Central: `org.rauschig:jarchivelib:0.6.0` | Same classes |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
-| JEP Lite | Built from source (1.2-11) | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, and the method `JEP.setVarValue`, which ModelGUI calls. The modified source wasn't found, so the build compiles Central's 0.8.7a source with the three changes (question 3). |
+| JEP Lite | Built from source, in `jeplite/` | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, and the method `JEP.setVarValue`, which ModelGUI calls. The modified source wasn't found, so `jeplite/` holds Central's 0.8.7a source with the changes, rewritten from the jar and checked against it (question 3). |
 | Open Source Physics, SGT | `third-party/`: `org.opensourcephysics:osp:20090717` and `gov.noaa.pmel:sgt:3.0` | Not on Central: no jar with the same checksum, and none by name. Vendored on 2026-12-14. OSP goes in phase 2, with the dynamic-model simulations. |
 | Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
 | HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
@@ -95,7 +96,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 
 - **JEP Lite** (2026-12-14). Its source headers, in Central's source jar for 0.8.7a, say GPL "version 2 of the License, or (at your option) any later version", which fits GPLv3. SourceForge's listing had left out "or later".
   - ModelGUI's jar is a modified build, compiled for Java 7: 0.8.7a plus `max` and `min` functions and the method `JEP.setVarValue`, which ModelGUI calls 7 times. Its source wasn't found.
-  - Distributing a modified GPL build means publishing its source too. So the build compiles JEP Lite from source instead: Central's 0.8.7a source, with the three changes rewritten from the jar (1.2-11).
+  - Distributing a modified GPL build means publishing its source too. So ModelGUI builds JEP Lite from source instead, in `jeplite/`: Central's 0.8.7a source, with the changes rewritten from the jar. Compiled the way the jar was, it gives the same classes (2026-12-14).
 - **`GridSampleModel`** (2026-12-04). It was the JDK's own `java.awt.image.BandedSampleModel`, copied from an older Java: 367 of its 413 lines of code were identical, and the JDK file carries the same Kodak notice. The Classpath exception of OpenJDK's licence covers linking to the JDK, not copying its source.
   - The copy added a pixel mask, but no code ever set it.
   - `WindowedColourModel`, its one user, now creates the JDK's `BandedSampleModel`, and the copy is deleted. A comparison of the two found identical images.

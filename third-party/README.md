@@ -9,7 +9,7 @@ Each jar is the one the 1.0.32 release shipped, byte for byte, renamed to Maven'
 | Scientific Graphics Toolkit (SGT), NOAA PMEL | `gov.noaa.pmel:sgt:3.0` | `sgt_v30.jar` | U.S. Department of Commerce Software License for EPIC Software | Also contains `com.keypoint.PngEncoder`. Whether the licence's conditions sit with the GPL is open: [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions), question 4. |
 | Open Source Physics (OSP) core library | `org.opensourcephysics:osp:20090717` | `osp.jar` | GPL 2 or later | The release isn't recorded; its files are dated 2009-07-17, hence the version. Also contains 3 classes of `org.jibble.epsgraphics`. Phase 2 removes OSP, with the dynamic-model simulations. |
 
-JEP Lite, the third library missing from Central, isn't here. ModelGUI uses a modified version of it, which the build compiles from source.
+JEP Lite, the third library missing from Central, isn't here. ModelGUI uses a modified version of it, which is built from source in [jeplite/](../jeplite/README.md).
 
 ## Source for the GPL libraries
 
