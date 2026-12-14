@@ -132,7 +132,7 @@ window.TRACKER_DATA = {
       notes: "Checked by checksum; recorded in THIRD-PARTY.md. The rest come from Central at the same version, except Camino, OSP, SGT and JEP Lite, which are vendored.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-4", phase: 1, section: "1.2", title: "Replace the one JAI call (the image overlay in `VolumeFunctions`) with Java2D; drop JAI", status: "open", effort: 0.5,
       notes: "Check it with an equivalence test: the old and new overlay on the same images.", ref: "plan-phase-0-1.md#12-dependencies" },
-    { id: "1.2-5", phase: 1, section: "1.2", title: "Vendor the jars not on Central in `third-party/`, with their licence files", status: "done", doneOn: "2026-12-14", needs: ["1.2-3", "dec-scope"], effort: 0.5, spent: 0.03,
+    { id: "1.2-5", phase: 1, section: "1.2", title: "Vendor the jars not on Central in `third-party/`, with their licence files", status: "done", doneOn: "2026-12-14", pr: 46, needs: ["1.2-3", "dec-scope"], effort: 0.5, spent: 0.03,
       notes: "SGT and OSP, as a Maven repository with checksums and licence files. Maven 3.9.16 resolves them, and fails on a checksum mismatch. JEP Lite is built from source instead (1.2-11).", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-6", phase: 1, section: "1.2", title: "Read MINC2 volumes with pure-Java jHDF instead of the native HDF5 library", status: "open", needs: ["1.3-3"], effort: 1.5,
       notes: "One class, `MincVolumeMetadata`. Needs a few MINC2 sample files from you. Fallback: vendor HDF 2.10.1 with its native files (no Apple Silicon).", ref: "plan-phase-0-1.md#12-dependencies" },
