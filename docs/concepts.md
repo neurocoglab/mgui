@@ -125,6 +125,16 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **When the bytes differ.** The same version can be packaged differently, for example with another manifest. Then compare the classes inside: if they match, the code is the same.
 - **Here (2026-12-13).** Ten of ModelGUI's old jars matched Central's byte for byte, and three more class for class. JEP Lite matched neither: ModelGUI's copy is a modified build, with two functions Central's lacks. Taking Central's would have removed `max` and `min` from ModelGUI's expressions without any error.
 
+### Vendored jars: a Maven repository inside the repository
+- **What it is.** A jar that no public repository has is committed to `third-party/`, laid out the way Maven lays out Central (`group/artifact/version/`), with a POM and checksums. The build lists the folder as one more repository.
+- **Why not a plain `lib/` folder.** Declared this way, the jar is a dependency like any other: the POMs name it by its coordinates, and replacing it later changes one line.
+- **Checksums and line endings.** Maven compares each file with its `.sha1`. On Windows, git would give the POMs CRLF line endings, which changes their bytes, so `.gitattributes` stores the folder byte for byte. The build is set to fail on a mismatch, rather than warn.
+
+### The GPL's other half: shipping the source
+- **What it is.** The GPL lets anyone copy and change a program. In return, whoever distributes it in compiled form must also make its source available, including their own changes.
+- **Here.** ModelGUI's JEP Lite is a modified build whose source is lost. Publishing that jar would publish GPL code without its source. So the build compiles JEP Lite from source: the published 0.8.7a source, plus the three changes, rewritten from the jar and checked against it.
+- **And OSP.** Its jar is a 2009 build of a release that isn't recorded, so which source matches it is still open.
+
 ### Maven, not Gradle
 - **What a build tool does.** It compiles the modules in order, downloads their libraries from Maven Central, runs the tests and packages the result. Maven and Gradle both do all of this. They share the folder layout (`src/main/java`) and the libraries, and both have a wrapper script, so nothing needs installing.
 - **How they differ.**
