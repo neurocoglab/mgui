@@ -18,7 +18,7 @@
 */
 
 
-package mgui.neuro.imaging.camino.tasks;
+package mgui.neuro.imaging.tasks;
 
 /**********************************
  * Test process; simply waits for a specified delay
