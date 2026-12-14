@@ -191,7 +191,7 @@ Notes on the table:
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
-| `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
+| `poi`, `poi-ooxml` (3.10.1) | core 1 | **Dropped** with the data sources (1.2a): its one user is the Excel export of data tables (found 2026-12-14). |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
@@ -229,12 +229,17 @@ Notes on the table:
   - Built without `jai_core` and `jai_codec`, the classes match the previous build's. The one difference in the code is the missing method; only recorded line numbers moved otherwise. The application starts and closes as before.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
-- [ ] Remove the JDBC data-source subsystem:
-  - `mgui.datasources.*` and `mgui.interfaces.datasources.*`
-  - their init-file commands and menu entries
+- [x] Before deleting, check every other file that refers to these packages. **Done** on 2026-12-14 (1.2a-1), in [data-sources.md](data-sources.md):
+  - 74 files go, and 11 change. 20 more keep using `DataType` and `DataTypes`, which describe value types and stay.
+  - A trial deletion compiled with errors in those 11 files only. It found one the text search had missed.
+  - Apache POI goes too: its only user is the Excel export of data tables.
+- [ ] Remove the JDBC data-source subsystem (1.2a-2), as [data-sources.md](data-sources.md) lists:
+  - `mgui.datasources.*`, except `DataType` and `DataTypes`; `mgui.interfaces.datasources.*`; and the code built only on them
+  - their parts of 11 other files, including linked vertex data and the Cortical Thickness Panel's data-sources section
+  - their init-file commands, panel, window and file types
   - the `data_sources/` assets
-  - `mgui-security`
-- [ ] Before deleting, check every other file that refers to these packages (about 100 files in all, including the packages themselves). Record what is lost in the CHANGELOG.
+  - `mgui-security`, the database drivers and POI
+  - Record what is lost in the CHANGELOG.
 - This is a deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers instead of carrying it forward.
 
 ### 1.3 Modules and build files

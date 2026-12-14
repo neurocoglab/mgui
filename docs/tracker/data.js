@@ -152,10 +152,10 @@ window.TRACKER_DATA = {
       notes: "In `jeplite/`. A fourth change came to light: a variable named `enum`, renamed so the source compiles. Built with Eclipse's compiler, as the old jar was, the classes match it apart from line numbers; 75 expressions give the same results.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-12", phase: 1, section: "1.2", title: "Licence question 5: find the source of OSP's 2009 build", status: "open", effort: 0.25,
       notes: "GPL 2 or later asks for the source with a compiled copy. GitHub's OSP repository starts in 2013. Phase 2 removes OSP, but the release ships it first.", ref: "../THIRD-PARTY.md#open-licence-questions" },
-    { id: "1.2a-1", phase: 1, section: "1.2a", title: "List every file that refers to the data sources, and what users lose", status: "open", effort: 0.5,
-      notes: "About 100 files, including the packages themselves. What is lost goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
-    { id: "1.2a-2", phase: 1, section: "1.2a", title: "Remove the data sources, their init commands and menus, `data_sources/` and mgui-security", status: "open", needs: ["1.2a-1"], effort: 1.5,
-      notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
+    { id: "1.2a-1", phase: 1, section: "1.2a", title: "List every file that refers to the data sources, and what users lose", status: "done", doneOn: "2026-12-14", effort: 0.5,
+      notes: "In `docs/data-sources.md`: 74 files go, 11 change, 20 keep using `DataType` and `DataTypes`. A trial deletion confirmed the list. POI goes too: its only user is the Excel export of data tables.", ref: "data-sources.md" },
+    { id: "1.2a-2", phase: 1, section: "1.2a", title: "Remove the data sources, their init commands, panel and window, `data_sources/`, mgui-security and POI", status: "open", needs: ["1.2a-1"], effort: 1.5,
+      notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers. The list is in `docs/data-sources.md`; its \"What users lose\" goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
     { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", pr: 33, effort: 0.5, spent: 0.02,
       notes: "The Java files were already ASCII or UTF-8. Only 31 of JUNG's HTML files were Latin-1. The class files are unchanged.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "done", doneOn: "2026-12-13", pr: 34, effort: 1, spent: 0.02,
@@ -217,6 +217,8 @@ window.TRACKER_DATA = {
     { id: "3-3", phase: 3, section: "3", title: "Each module registers its own file types and panels (`ServiceLoader`)", status: "open", needs: ["3-2", "1.3-7", "dec-features"], effort: 4,
       notes: "The init file then no longer names neuro's classes.", ref: "plan.md#direction-draft-phases" },
     { id: "3-4", phase: 3, section: "3", title: "Split the file readers and writers from their dialogs", status: "open", needs: ["2-6"], effort: 5, ref: "plan.md#direction-draft-phases" },
+    { id: "3-5", phase: 3, section: "3", title: "Move `DataType` and `DataTypes` out of `mgui.datasources`, where only they remain", status: "open", needs: ["1.2a-2"], effort: 0.1,
+      notes: "They describe value types, not databases. Only imports change, in 22 files.", ref: "data-sources.md#what-stays" },
 
     // ---------- Phase 4: separate model and view ----------
     { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10,
