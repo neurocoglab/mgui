@@ -30,56 +30,5 @@
 				use_name = 'true'
 			/>
 		</JavaProcess>
-		<JavaProcess name ='calculate-average-volume' main_class = 'mgui.command.ImagingFunctions' input_parameter = 'inputfile' output_parameter = 'output_file' >
-			<TaskParameter
-				name = 'function'
-				optional = 'false'
-				default_value = 'calculate-average-volume'
-				has_value = 'true'
-				use_name = 'false'
-			/>
-			<TaskParameter
-				name = 'instance_dir'
-				optional = 'false'
-				default_value = ''
-				has_value = 'true'
-				use_name = 'true'
-			/>
-			<TaskParameter
-				name = 'input_file_pattern'
-				optional = 'false'
-				default_value = ''
-				has_value = 'true'
-				use_name = 'true'
-			/>
-			<TaskParameter
-				name = 'output_file'
-				optional = 'false'
-				default_value = ''
-				has_value = 'true'
-				use_name = 'true'
-			/>
-			<TaskParameter
-				name = 'instance_list_file'
-				optional = 'true'
-				default_value = ''
-				has_value = 'true'
-				use_name = 'true'
-			/>
-			<TaskParameter
-				name = 'log_file'
-				optional = 'true'
-				default_value = ''
-				has_value = 'true'
-				use_name = 'true'
-			/>
-			<TaskParameter
-				name = 'nifti_format'
-				optional = 'true'
-				default_value = ''
-				has_value = 'true'
-				use_name = 'true'
-			/>
-		</JavaProcess>
 	</Processes>
 </PipelineProcessLibrary>
