@@ -91,6 +91,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - One gap: classes loaded by name, e.g. from the init files, are invisible to the compiler. They were searched for separately, and the init-file check (1.3) will automate that.
 - **Why remove it.** Dead code still has to compile on every new Java, and it misleads readers about what the program does.
   - The applet demos tied the build to the Applet API, which current JDKs deprecate for removal.
+- **Reachable from the app, too.** For features, the starting point is what a user can open. The Camino panel was commented out in every init file, so removing the Camino code (decided 2026-12-14) changes nothing a user can reach. The model panel was never opened by anything, but the network loader still builds on the models' classes, so those wait until phase 2.
 
 ### Pin the behaviour before changing code ("characterisation tests")
 - **What it is.** Before changing code you don't fully know, record what it does now: run it on fixed inputs and keep the outputs. After the change, run it again and compare.

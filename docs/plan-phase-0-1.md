@@ -182,12 +182,12 @@ Notes on the table:
 | `java3d/` (j3dcore, j3dutils, vecmath) | core 63+19+157 files, neuro, minc | Central `org.jogamp.java3d` **1.7.2**. It brings JOGL 2.6.0's Java jars, but not their native files: the POM adds those (checked 2026-12-13). |
 | `jogl/` (2.4.0-rc, about 130 jars) | only through Java3D | Comes in through Java3D. Delete the folder. |
 | Jama (inside `camino.jar`, plus `Jama-1.0.2_2.jar`) | core 20 files | Central (`gov.nist.math:jama`) |
-| `camino.jar` | neuro (Camino integration) only | Not on Central. Vendor it, as a neuro-only dependency. |
+| `camino.jar` | neuro (Camino integration) only | **Dropped** with the Camino integration (decided 2026-12-14). |
 | `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, and Java3D because core uses `visualization3d`. The five classes that needed Colt are gone (2026-12-04). Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
 | `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central. Vendor it. |
-| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. Vendor it. |
+| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. Vendor it. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | Vendor it. Central's `org.cheffo:jeplite:0.8.7a` lacks the `max` and `min` functions ModelGUI's modified build adds. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
@@ -204,6 +204,9 @@ Notes on the table:
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
+- [ ] Remove the Camino integration (decided 2026-12-14): 27 files in mgui-neuro, in `mgui.neuro.imaging.camino`, `mgui.interfaces.neuro.imaging.camino` and `mgui.io.foreign.camino`, and the commented-out init lines.
+  - Its panel is commented out in every init file, so nothing a user can reach changes. Record it in the CHANGELOG all the same.
+  - One other file refers to it, in `mgui.neuro.imaging.tasks`: check it first.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:
@@ -220,7 +223,7 @@ mgui/                      ← repository root (the base folder)
 ├─ pom.xml                 parent: Java release, dependency versions, plugins
 ├─ mgui-core/              jar: src/main/java, src/main/resources (icons, *.p2d, …)
 ├─ jung/                   jar: the JUNG 2.0.1 fork (neurocoglab/jung), imported with history
-├─ mgui-neuro/             jar, depends on core (+ camino, HDF5 for MINC)
+├─ mgui-neuro/             jar, depends on core (+ HDF5 for MINC)
 ├─ mgui-exec/              the application: entry point, launchers, runtime assets (init/, cmaps/, …); depends on core and neuro
 ├─ third-party/            vendored jars as a file-based Maven repository
 └─ docs/

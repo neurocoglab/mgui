@@ -23,9 +23,11 @@ Each phase leaves a working application behind it.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
    - Remove the database data sources, and `mgui-security` with them ([security.md](security.md)).
+   - Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).
    - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
+   - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
    - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
      - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
      - Divide-and-conquer returns part of its result in nested lists, which `getFacesToMesh` skips.
@@ -72,7 +74,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left**, in days before the buffer: phase 0 under 1, phase 1 about 21, phase 2 13, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 120 in all.
+**Work left**, in days before the buffer: phase 0 under 1, phase 1 about 21, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 122 in all.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -97,11 +99,11 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - [x] **mgui-security source:** found inside the jar. It is removed with the data sources (1.2a), and its problems are moot: it was experimental ([security.md](security.md#the-problems-are-moot-2026-12-08)).
 - [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung). It will be imported as a module (phase 1.2).
 - [x] **mgui-exec:** kept as the thin application module on top of core and neuro, rather than absorbed into core (2026-12-03). See [1.3](plan-phase-0-1.md#13-modules-and-build-files) and [concepts.md](concepts.md).
-- [ ] **Scope:** which subsystems are still wanted?
+- [x] **Scope:** which subsystems are still wanted? Decided on 2026-12-14:
   - ~~data sources (JDBC databases)~~: **dropped** on 2026-12-03. They are removed in phase 1.2a, together with `mgui-security`.
-  - dynamic models and neuron components
-  - Camino integration
-  - videos
+  - **Camino integration: dropped** in phase 1. Its panel is commented out in all three init files, so 1.0.32 can't reach it, and `camino.jar` (14 MB) need not be vendored. It could return as a plugin (phase 3).
+  - **Videos: kept.** They are reachable, and write PNG frames with Java's own image library.
+  - **Dynamic models and neuron components: the simulations go in phase 2.** Nothing opens the model panel, so simulations can't be run from the app. But the cortical network loader and the network graphs are built on these classes, so they stay through phase 1. Phase 2 separates what the networks use, then removes the simulation code, and Open Source Physics with it.
   - the geology panel (already gone)
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
@@ -168,3 +170,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-13: The sources are in the Maven layout, each file an exact rename, and each icon is in one module only. The build gives the same classes as before ([plan-phase-0-1.md](plan-phase-0-1.md#13-modules-and-build-files)).
 - 2026-12-13: Checked every library on Maven Central by checksum. The rest come from Central at the same version, except Camino, OSP, SGT and JEP Lite, which are vendored, and the libraries phase 1 upgrades or replaces. ModelGUI's JEP Lite is a modified build, with `max` and `min` added ([THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13)).
 - 2026-12-13: Added the Maven wrapper, pinned to Maven 3.9.16 by version and checksum ([plan-phase-0-1.md](plan-phase-0-1.md#11-toolchain)).
+- 2026-12-14: Decided the scope: the Camino integration goes in phase 1, the videos stay, and the dynamic-model simulations go in phase 2, once the cortical networks no longer depend on them ([open decisions](#open-decisions)).
