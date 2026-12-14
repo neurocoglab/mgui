@@ -33,6 +33,8 @@ The `camino` pipeline process library is removed too. It appeared in the Pipelin
 
 For the same reason, 40 more pipeline processes are removed: they named program code that isn't part of ModelGUI, so they could never run. They were in the libraries `image`, `mgui-civet`, `mgui-core`, `mgui-adni`, `mgui-fsl`, `mgui_fsl` and `mgui-stats`. The last five had nothing else, and are gone.
 
+The two plot types, Multiline Plot and XY Scatter Plot, are removed, with the Plot window that showed them. They were drawn with NOAA's Scientific Graphics Toolkit (SGT), whose licence adds conditions that ModelGUI's licence, the GPL, doesn't allow. ModelGUI is to get its own plotting later. Until then, 1.0.32 still has them.
+
 ### Security
 - Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).
 - The key files, and two stored passwords, are removed from the repository and its history.

@@ -114,7 +114,7 @@ A scene graph for scientific visualization on the JVM, written in Kotlin, with V
   - Swing embedding is not its main use.
 
 ### Also worth knowing
-- **Jzy3d** draws 3D charts (surfaces, scatter plots) on JOGL. It is not a main viewer, but it could replace the old SGT library for 3D plots. Its last release I found is 2.2 (2022).
+- **Jzy3d** draws 3D charts (surfaces, scatter plots) on JOGL. It is not a main viewer. ModelGUI's own plotting is to draw 3D plots in its 3D windows (decided 2026-12-14), so Jzy3d is at most a reference. Its last release I found is 2.2 (2022).
 - **Outside Java: a web viewer.** Drawing could happen with WebGL/WebGPU in an embedded browser, or the front end could become a local web app. NiiVue, for example, is a WebGL neuroimaging viewer that already reads many of the same formats. The web has the most active graphics ecosystem, but this means two languages and a different architecture. It is a strategic choice, not a library swap, and is listed only for completeness.
 
 ## Side by side

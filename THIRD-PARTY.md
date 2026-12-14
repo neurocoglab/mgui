@@ -24,7 +24,7 @@ ModelGUI runs on OpenJDK, for example Eclipse Temurin. OpenJDK is under the GPL 
 
 ## Libraries
 
-The versions are those of the 1.0.32 release. SGT and OSP are in [third-party/](third-party/README.md), with their licence files, and JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
+The versions are those of the 1.0.32 release. OSP is in [third-party/](third-party/README.md), with its licence file, and JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
 
 | Library | Version | Licence | Fits GPLv3? |
 |---|---|---|---|
@@ -36,7 +36,6 @@ The versions are those of the 1.0.32 release. SGT and OSP are in [third-party/](
 | Foxtrot | 4.0 | BSD | Yes |
 | Open Source Physics (`osp.jar`) | a build dated 2009-07-17 | GPL 2 or later | Yes. Its source is **open** (5) |
 | JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
-| Scientific Graphics Toolkit, NOAA PMEL (`sgt_v30.jar`) | 3.0 | U.S. Department of Commerce Software License for EPIC Software | **Open** (4) |
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.2, 3.2 | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML | 3.10.1 | Apache 2.0 | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
@@ -45,7 +44,7 @@ The versions are those of the 1.0.32 release. SGT and OSP are in [third-party/](
 | HDF Java (`jhdf*.jar`), for MINC volumes | 2.10.1 | BSD-style, The HDF Group (text not yet checked) | Yes. Phase 1.2 replaces it with jHDF. |
 | Java Advanced Imaging (`jai_core`, `jai_codec`) | 1.1.3 | Sun's Java Distribution Licence; not open source | No: phase 1.2 replaces its one use with Java 2D |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04 (see [Resolved licence questions](#resolved-licence-questions)), and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04, and the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)), and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -64,7 +63,8 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | jarchivelib | Central: `org.rauschig:jarchivelib:0.6.0` | Same classes |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
 | JEP Lite | Built from source, in `jeplite/` | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, and the method `JEP.setVarValue`, which ModelGUI calls. The modified source wasn't found, so `jeplite/` holds Central's 0.8.7a source with the changes, rewritten from the jar and checked against it (question 3). |
-| Open Source Physics, SGT | `third-party/`: `org.opensourcephysics:osp:20090717` and `gov.noaa.pmel:sgt:3.0` | Not on Central: no jar with the same checksum, and none by name. Vendored on 2026-12-14. OSP goes in phase 2, with the dynamic-model simulations. |
+| Open Source Physics | `third-party/`: `org.opensourcephysics:osp:20090717` | Not on Central: no jar with the same checksum, and none by name. Vendored on 2026-12-14. It goes in phase 2, with the dynamic-model simulations. |
+| SGT | not needed | Not on Central. Vendored on 2026-12-14, and removed the same day, with the two plot types it drew. |
 | Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
 | HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
 | Java Advanced Imaging | not needed | Central has its POMs, without jars. Replaced by Java 2D, in phase 1.2. |
@@ -82,18 +82,17 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
    - `LocalToWindow` and `ScreenSizeCalculator` are Java 3D window helpers, used by one selection tool. They go with Java 3D. Their Sun version stamps date from the same day as VolRend's other files.
    - It covered 10 more files, which read VolRend's `.vol` format. They are removed (see [Resolved licence questions](#resolved-licence-questions)).
 3. **JEP Lite.** **Resolved** on 2026-12-14: GPL 2 or later. See [Resolved licence questions](#resolved-licence-questions).
-4. **The Scientific Graphics Toolkit (SGT).** Its terms were found on 2026-12-14, in the Internet Archive's copies of NOAA's EPIC pages: the U.S. Department of Commerce's *Software License for EPIC Software*. They are reproduced in [LICENSE.txt](third-party/gov/noaa/pmel/sgt/3.0/LICENSE.txt), next to the jar.
-   - It grants royalty-free rights to reproduce, modify and distribute SGT, so the jar can be vendored.
-   - It also sets conditions the GPL doesn't have: the licence isn't transferable, users must comply with U.S. export law, U.S. federal law governs it, and users may not put their own name or logo in place of the Department's.
-   - A program combined with GPL code must be distributable under the GPL's terms alone, and these conditions go beyond them. So whether ModelGUI may combine with SGT under these terms is **open**.
-   - Options: add a permission to ModelGUI's licence for combining it with SGT (GPLv3's section 7 allows additional permissions, granted by the copyright holders of ModelGUI's code), or replace SGT (10 files in core).
-   - The jar also holds `com.keypoint.PngEncoder`, by J. David Eisenberg, whose terms aren't checked yet.
+4. **The Scientific Graphics Toolkit (SGT).** **Resolved** on 2026-12-14, by removing SGT. See [Resolved licence questions](#resolved-licence-questions).
 5. **OSP's source.** OSP is under GPL 2 or later, which asks anyone distributing it in compiled form to make its source available.
    - ModelGUI ships a build dated 2009-07-17, of a release that isn't recorded. The OSP repository on GitHub, [OpenSourcePhysics/osp](https://github.com/OpenSourcePhysics/osp), starts in 2013.
    - Find the matching source, or the closest release, before a release ships OSP (1.6). Phase 2 removes OSP.
 
 ## Resolved licence questions
 
+- **The Scientific Graphics Toolkit (SGT)** (2026-12-14). Its terms were found in the Internet Archive's copies of NOAA's EPIC pages: the U.S. Department of Commerce's *Software License for EPIC Software* ([licence](http://web.archive.org/web/20081221150409/http://www.epic.noaa.gov/java/license.html), [disclaimer](http://web.archive.org/web/20170729171046/http://www.epic.noaa.gov:80/java/disclaimer.html)).
+  - They allow reproducing, changing and redistributing SGT, but add conditions the GPL doesn't have: the licence isn't transferable, users must comply with U.S. export law, U.S. federal law governs it, and users may not put their own name or logo in place of the Department's.
+  - A program combined with GPL code must be distributable under the GPL's terms alone. The options were to add a permission to ModelGUI's licence (GPLv3's section 7), or to stop using SGT.
+  - SGT drew ModelGUI's only two plot types, which were little used. The maintainer chose to remove them, and to write ModelGUI's own plotting code later ([plan](docs/plan.md#features-under-consideration)). That also settles `com.keypoint.PngEncoder`, which came inside SGT's jar.
 - **JEP Lite** (2026-12-14). Its source headers, in Central's source jar for 0.8.7a, say GPL "version 2 of the License, or (at your option) any later version", which fits GPLv3. SourceForge's listing had left out "or later".
   - ModelGUI's jar is a modified build, compiled for Java 7: 0.8.7a plus `max` and `min` functions and the method `JEP.setVarValue`, which ModelGUI calls 7 times. Its source wasn't found.
   - Distributing a modified GPL build means publishing its source too. So ModelGUI builds JEP Lite from source instead, in `jeplite/`: Central's 0.8.7a source, with the changes rewritten from the jar. Compiled the way the jar was, it gives the same classes (2026-12-14).

@@ -186,7 +186,7 @@ Notes on the table:
 | `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, and Java3D because core uses `visualization3d`. The five classes that needed Colt are gone (2026-12-04). Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
-| `sgt_v30.jar` (NOAA plots) | core 10 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `gov.noaa.pmel:sgt:3.0`. Whether its licence fits the GPL is open ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions), question 4). |
+| `sgt_v30.jar` (NOAA plots) | core 10 | **Removed** on 2026-12-14, with the two plot types it drew. Its licence adds conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)). ModelGUI gets its own plotting code later. |
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
@@ -204,8 +204,8 @@ Notes on the table:
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
-  - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day. Whether they fit the GPL is open, as is the source of OSP's build (question 5).
-- [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP.
+  - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below). The source of OSP's build is open (question 5).
+- [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP. SGT was removed the same day, so OSP is the only one.
 - [x] Build JEP Lite from source, with ModelGUI's changes, and check it against the old jar (1.2-11). **Done** on 2026-12-14, in [jeplite/](../jeplite/README.md):
   - Central's 0.8.7a source, imported unchanged. Then ModelGUI's changes, rewritten from the old jar: `JEP.setVarValue`, the functions `max` and `min`, and a variable named `enum` renamed, since `enum` is a keyword from Java 5 on. Each changed file says so in its header, as the GPL asks.
   - The old jar was built by Eclipse's compiler. Built the same way, the source gives the same 49 classes, apart from their line numbers. 75 expressions give the same results with both.
@@ -216,6 +216,12 @@ Notes on the table:
   - `TimedTest`, the `tests` library's one process, needed nothing from Camino. It moved to `mgui.neuro.imaging.tasks`. Saved pipelines name a process as `library.process`, not by class, so they still load.
   - `ConvertRawToPNG` imported `CaminoFunctions` only for a comment. The import is gone.
   - Built without `camino.jar`, the classes match the previous build's, less Camino's 45. `ConvertRawToPNG`'s bytecode is unchanged; only its recorded line numbers moved.
+- [x] Remove SGT and its two plot types (decided 2026-12-14). **Done** on 2026-12-14 (1.2-13):
+  - `mgui.interfaces.plots.sgt`, 18 files: the plot types Multiline Plot and XY Scatter Plot, and their dialogs.
+  - In the init files, those two plot types and the Plot window. With no plot types, its "Set plot..." dialog would have listed nothing, and cancelling it throws a `NullPointerException`.
+  - The plot framework stays, for ModelGUI's own plotting ([plan](plan.md#features-under-consideration)): `InterfacePlot`, the Plot window's class, the data sources and `mgui.interfaces.plots.mgui`. Plots weren't saved with sessions, so no saved file refers to them.
+  - SGT is out of `third-party/`. Its jar stays in the history, from #46, which was merged before the decision.
+  - Built without `sgt_v30.jar`, the classes match the previous build's, less SGT's 23. The application starts and closes as before. The CHANGELOG records the removal.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:
