@@ -6,10 +6,11 @@ Each jar is the one the 1.0.32 release shipped, byte for byte, renamed to Maven'
 
 | Library | Coordinates | 1.0.32 jar | Licence | Notes |
 |---|---|---|---|---|
-| Scientific Graphics Toolkit (SGT), NOAA PMEL | `gov.noaa.pmel:sgt:3.0` | `sgt_v30.jar` | U.S. Department of Commerce Software License for EPIC Software | Also contains `com.keypoint.PngEncoder`. Whether the licence's conditions sit with the GPL is open: [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions), question 4. |
 | Open Source Physics (OSP) core library | `org.opensourcephysics:osp:20090717` | `osp.jar` | GPL 2 or later | The release isn't recorded; its files are dated 2009-07-17, hence the version. Also contains 3 classes of `org.jibble.epsgraphics`. Phase 2 removes OSP, with the dynamic-model simulations. |
 
-JEP Lite, the third library missing from Central, isn't here. ModelGUI uses a modified version of it, which is built from source in [jeplite/](../jeplite/README.md).
+Two more of 1.0.32's libraries are missing from Central, and aren't here:
+- **JEP Lite.** ModelGUI uses a modified version of it, which is built from source in [jeplite/](../jeplite/README.md).
+- **The Scientific Graphics Toolkit (SGT).** It was vendored here on 2026-12-14, and removed the same day, with the two plot types it drew. ModelGUI is to get its own plotting code instead.
 
 ## Source for the GPL libraries
 
@@ -39,7 +40,7 @@ Only for jars that aren't on Maven Central: check by checksum first ([concepts.m
 1. Choose coordinates: the library's own group, if it has one, and its version.
 2. Create `groupId/artifactId/version/` (the group's dots become folders), with:
    - the jar, as `artifactId-version.jar`;
-   - a POM with the same coordinates, its name and licence (copy one of the others);
+   - a POM with the same coordinates, its name and licence (copy OSP's);
    - `LICENSE.txt`.
 3. Write each checksum file with just the hex digest of its file: `sha1sum` and `md5sum` give it as their first word.
 4. Add the library to [THIRD-PARTY.md](../THIRD-PARTY.md).
