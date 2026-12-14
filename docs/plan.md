@@ -23,7 +23,7 @@ Each phase leaves a working application behind it.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
    - Remove the database data sources, and `mgui-security` with them ([security.md](security.md)).
-   - Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).
+   - ~~Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
@@ -101,7 +101,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - [x] **mgui-exec:** kept as the thin application module on top of core and neuro, rather than absorbed into core (2026-12-03). See [1.3](plan-phase-0-1.md#13-modules-and-build-files) and [concepts.md](concepts.md).
 - [x] **Scope:** which subsystems are still wanted? Decided on 2026-12-14:
   - ~~data sources (JDBC databases)~~: **dropped** on 2026-12-03. They are removed in phase 1.2a, together with `mgui-security`.
-  - **Camino integration: dropped** in phase 1. Its panel is commented out in all three init files, so 1.0.32 can't reach it, and `camino.jar` (14 MB) need not be vendored. It could return as a plugin (phase 3).
+  - **Camino integration: dropped** in phase 1. Its panel is commented out in all three init files, so 1.0.32 can't reach it, and `camino.jar` (14 MB) need not be vendored. It could return as a plugin (phase 3). **Removed** on 2026-12-14, with its pipeline library, which listed Camino's programs but couldn't run them: 1.0.32 didn't include `camino.jar`.
   - **Videos: kept.** They are reachable, and write PNG frames with Java's own image library.
   - **Dynamic models and neuron components: the simulations go in phase 2.** Nothing opens the model panel, so simulations can't be run from the app. But the cortical network loader and the network graphs are built on these classes, so they stay through phase 1. Phase 2 separates what the networks use, then removes the simulation code, and Open Source Physics with it.
   - the geology panel (already gone)
@@ -171,3 +171,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-13: Checked every library on Maven Central by checksum. The rest come from Central at the same version, except Camino, OSP, SGT and JEP Lite, which are vendored, and the libraries phase 1 upgrades or replaces. ModelGUI's JEP Lite is a modified build, with `max` and `min` added ([THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13)).
 - 2026-12-13: Added the Maven wrapper, pinned to Maven 3.9.16 by version and checksum ([plan-phase-0-1.md](plan-phase-0-1.md#11-toolchain)).
 - 2026-12-14: Decided the scope: the Camino integration goes in phase 1, the videos stay, and the dynamic-model simulations go in phase 2, once the cortical networks no longer depend on them ([open decisions](#open-decisions)).
+- 2026-12-14: Removed the Camino integration: 26 files, their resources, and the `camino` pipeline library. The build no longer needs `camino.jar`, and gives the same classes as before, less Camino's. The library was loaded by 1.0.32, but none of its processes could run without the jar ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).

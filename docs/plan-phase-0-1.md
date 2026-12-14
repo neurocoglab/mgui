@@ -182,7 +182,7 @@ Notes on the table:
 | `java3d/` (j3dcore, j3dutils, vecmath) | core 63+19+157 files, neuro, minc | Central `org.jogamp.java3d` **1.7.2**. It brings JOGL 2.6.0's Java jars, but not their native files: the POM adds those (checked 2026-12-13). |
 | `jogl/` (2.4.0-rc, about 130 jars) | only through Java3D | Comes in through Java3D. Delete the folder. |
 | Jama (inside `camino.jar`, plus `Jama-1.0.2_2.jar`) | core 20 files | Central (`gov.nist.math:jama`) |
-| `camino.jar` | neuro (Camino integration) only | **Dropped** with the Camino integration (decided 2026-12-14). |
+| `camino.jar` | neuro (Camino integration) only | **Removed** with the Camino integration (2026-12-14). The 1.0.32 release didn't include it. |
 | `jung-fork-2.3.2.jar` | core 18 files | **Done in phase 0:** imported as the `jung` module, with its history, minus its unused `visualization/jai` package (9 files). Its POM needs collections-generic, and Java3D because core uses `visualization3d`. The five classes that needed Colt are gone (2026-12-04). Replacing JUNG with a maintained graph library comes later. |
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
@@ -204,9 +204,12 @@ Notes on the table:
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
-- [ ] Remove the Camino integration (decided 2026-12-14): 27 files in mgui-neuro, in `mgui.neuro.imaging.camino`, `mgui.interfaces.neuro.imaging.camino` and `mgui.io.foreign.camino`, and the commented-out init lines.
-  - Its panel is commented out in every init file, so nothing a user can reach changes. Record it in the CHANGELOG all the same.
-  - One other file refers to it, in `mgui.neuro.imaging.tasks`: check it first.
+- [x] Remove the Camino integration (decided 2026-12-14). **Done** on 2026-12-14:
+  - 26 files in mgui-neuro, in `mgui.neuro.imaging.camino`, `mgui.interfaces.neuro.imaging.camino` and `mgui.io.foreign.camino`; their 3 icons and 2 init resources; and the commented-out panel line in each init file.
+  - The pipeline library `camino.proclib`. 1.0.32 loaded it at startup, so its 20 processes appeared in the Pipelines panel, but the release didn't include `camino.jar`, so none of them could run. Run without the jar, each fails with `NoClassDefFoundError`. The CHANGELOG records it.
+  - `TimedTest`, the `tests` library's one process, needed nothing from Camino. It moved to `mgui.neuro.imaging.tasks`. Saved pipelines name a process as `library.process`, not by class, so they still load.
+  - `ConvertRawToPNG` imported `CaminoFunctions` only for a comment. The import is gone.
+  - Built without `camino.jar`, the classes match the previous build's, less Camino's 45. `ConvertRawToPNG`'s bytecode is unchanged; only its recorded line numbers moved.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:

@@ -26,6 +26,9 @@ None of this was used by the application:
 - the JUNG graph library's JAI-based visualisation package
 - five JUNG classes that needed the Colt library: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI no longer needs Colt.
 - the code for the `.vol` volume format of Sun's Java 3D VolRend demo. No menu or command reached it.
+- the Camino integration, for diffusion MRI. Its panel was switched off in every init file.
+
+The `camino` pipeline process library is removed too. It appeared in the Pipelines panel, but none of its 20 processes could run, because 1.0.32 didn't include Camino itself (`camino.jar`). A saved pipeline that uses one of them now fails when it loads, rather than when it runs.
 
 ### Security
 - Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).
