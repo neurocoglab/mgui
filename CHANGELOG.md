@@ -18,6 +18,7 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
 
 ### Fixed
 - A bug in the surface input dialog (2024).
+- The `minc-tools` pipeline library lists all 11 of its processes on every system. Two files declared it, and which one was used depended on the order the system listed them. On Windows, `mincaverage`, `minccalc` and `mincconvert` were missing.
 
 ### Removed
 None of this was used by the application:
@@ -29,6 +30,8 @@ None of this was used by the application:
 - the Camino integration, for diffusion MRI. Its panel was switched off in every init file.
 
 The `camino` pipeline process library is removed too. It appeared in the Pipelines panel, but none of its 20 processes could run, because 1.0.32 didn't include Camino itself (`camino.jar`). A saved pipeline that uses one of them now fails when it loads, rather than when it runs.
+
+For the same reason, 40 more pipeline processes are removed: they named program code that isn't part of ModelGUI, so they could never run. They were in the libraries `image`, `mgui-civet`, `mgui-core`, `mgui-adni`, `mgui-fsl`, `mgui_fsl` and `mgui-stats`. The last five had nothing else, and are gone.
 
 ### Security
 - Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).

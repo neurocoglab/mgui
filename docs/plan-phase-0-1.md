@@ -259,7 +259,7 @@ mgui/                      ← repository root (the base folder)
 - [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md)).
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
-  - The pipeline libraries (`.proclib`) name classes too. Extend the test to them once their broken entries are dealt with: today 40 of their 42 Java processes name classes that don't exist ([open decisions](plan.md#open-decisions)).
+  - The pipeline libraries (`.proclib`) name classes too, so the test reads them as well. Since 2026-12-14, every class they name exists (1.4).
 
 ### 1.4 Make it run
 - [x] **Start with a short spike:** launch the current code on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0. This is the riskiest step, so it goes first.
@@ -287,6 +287,10 @@ mgui/                      ← repository root (the base folder)
   6. Save the workspace, restart and load it again.
   7. Load a MINC volume. This checks the HDF5 library.
 - [ ] Run the checklist on Windows, then on macOS (Apple Silicon is the most likely to have problems) and Linux.
+- [x] Remove the pipeline processes that can't run, and the duplicate `minc-tools` library (decided 2026-12-14, [open decisions](plan.md#open-decisions)). **Done** on 2026-12-14:
+  - 40 Java processes named classes that exist nowhere. 19 were in `image.proclib` and `mgui_civet.proclib`, which keep their other entries. Five libraries had nothing else, and are gone: `fsl.proclib` (`mgui-fsl`), `mgui-core.proclib`, `mgui_adni.proclib`, `mgui_fsl.proclib` and `mgui_stats.proclib`.
+  - `minc-tools.proclib` is gone. `civet-tools.proclib` declares the same library, with its 8 processes and 3 more, so `minc-tools` has all 11 on every system.
+  - Checked with ModelGUI's own loader: 8 libraries and 47 processes, every Java process's class loads, and the other entries are unchanged. On Windows, the panel showed 13 libraries and 84 processes before. No saved pipeline in the repository or the 1.0.32 bundle used what was removed.
 
 ### 1.5 Continuous integration
 - [ ] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with OpenJDK 21 and 25 (Temurin, through GitHub's own `actions/setup-java`).
