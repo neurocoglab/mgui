@@ -115,7 +115,7 @@ window.TRACKER_DATA = {
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
     { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.02,
       notes: "Remove both (1.4-6): the missing classes weren't found anywhere. Both problems were older than the revision.", ref: "plan.md#open-decisions" },
-    { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "done", doneOn: "2026-12-14", needs: ["1.2-9"], effort: 0.25, spent: 0.07,
+    { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["1.2-9"], effort: 0.25, spent: 0.07,
       notes: "Decided: remove SGT and its two plot types now (1.2-13), and write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. JFreeChart was considered: it would serve plot windows only.", ref: "../THIRD-PARTY.md#open-licence-questions" },
 
     // ---------- Phase 1: build and run ----------
@@ -144,7 +144,7 @@ window.TRACKER_DATA = {
       notes: "Found in the Internet Archive: the U.S. Department of Commerce's Software License for EPIC Software. It allows redistribution; whether its conditions fit the GPL is dec-sgt.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2-10", phase: 1, section: "1.2", title: "Remove the Camino integration (mgui-neuro) and its pipeline library", status: "done", doneOn: "2026-12-14", pr: 40, needs: ["dec-scope"], effort: 0.25, spent: 0.05,
       notes: "26 files, 5 resources and `camino.proclib`. The library's processes couldn't run in 1.0.32, which didn't include `camino.jar`. `TimedTest` moved out of the package. The build no longer needs the jar.", ref: "plan-phase-0-1.md#12-dependencies" },
-    { id: "1.2-13", phase: 1, section: "1.2", title: "Remove SGT, its two plot types and the Plot window", status: "done", doneOn: "2026-12-14", needs: ["dec-sgt"], effort: 0.25, spent: 0.06,
+    { id: "1.2-13", phase: 1, section: "1.2", title: "Remove SGT, its two plot types and the Plot window", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["dec-sgt"], effort: 0.25, spent: 0.02,
       notes: "18 files in `mgui.interfaces.plots.sgt`, the init-file lines, and SGT in `third-party/`. The plot framework stays for the new code. Built without the jar, the other classes are unchanged.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-11", phase: 1, section: "1.2", title: "Build JEP Lite from source: Central's 0.8.7a, with ModelGUI's `max`, `min` and `JEP.setVarValue`", status: "done", doneOn: "2026-12-14", pr: 47, needs: ["1.2-8"], effort: 0.5, spent: 0.15,
       notes: "In `jeplite/`. A fourth change came to light: a variable named `enum`, renamed so the source compiles. Built with Eclipse's compiler, as the old jar was, the classes match it apart from line numbers; 75 expressions give the same results.", ref: "plan-phase-0-1.md#12-dependencies" },
