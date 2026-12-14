@@ -110,7 +110,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
 - [ ] **Where do the files of `resources.modelgui.org` go?**
   - **Its host is settled** (2026-12-09): the maintainer's own server, from a folder of its own, over HTTPS with a Let's Encrypt certificate. Old addresses keep their paths, and HTTP redirects to HTTPS.
-  - In place so far: the old release archives, in `release-latest/`. Still missing: the Javadoc and the sample data.
+  - In place: the old release archives, in `release-latest/`. The search for the rest was closed as is on 2026-12-14, and can be revisited: the Javadoc and the sample data weren't found. The build will make the Javadoc (1.3-6).
   - From the wiki's links, it held:
     - the Javadoc
     - the latest release (`release-latest/`) and the sample data (`mgui-sample-data-1.0.1.zip`)
@@ -187,3 +187,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Removed the Camino integration: 26 files, their resources, and the `camino` pipeline library. The build no longer needs `camino.jar`, and gives the same classes as before, less Camino's. The library was loaded by 1.0.32, but none of its processes could run without the jar ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
 - 2026-12-14: Found two older problems in the pipeline libraries: 40 of their 42 Java processes name classes that exist nowhere we have, and two files declare the same library, so which one is used depends on the order the system lists them. What to do is an open decision ([open decisions](#open-decisions)).
 - 2026-12-14: Decided to remove the 40 broken pipeline processes, as their source wasn't found, and the duplicate `minc-tools.proclib`; done the same day. The Pipelines panel now lists 8 libraries and 47 processes, the same on every system ([plan-phase-0-1.md](plan-phase-0-1.md#14-make-it-run)).
+- 2026-12-14: Closed the search for the old files of `resources.modelgui.org` as is (1.6-3): the release archives are back, and the Javadoc and the sample data can be revisited ([open decisions](#open-decisions)).
