@@ -24,7 +24,6 @@ import java.io.IOException;
 
 import mgui.datasources.DataTypes;
 import mgui.io.imaging.ImagingIOFunctions;
-import mgui.neuro.imaging.camino.CaminoFunctions;
 
 
 /*******************************************

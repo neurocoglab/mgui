@@ -18,30 +18,34 @@
 */
 
 
-package mgui.interfaces.neuro.imaging.camino;
+package mgui.neuro.imaging.tasks;
 
-import java.util.ArrayList;
+/**********************************
+ * Test process; simply waits for a specified delay
+ * 
+ * @author AndrewR
+ *
+ */
 
-import mgui.interfaces.InterfaceDisplayPanel;
-import mgui.interfaces.InterfaceOptions;
-import mgui.neuro.imaging.camino.CaminoProject;
+public class TimedTest {
 
-
-public class CaminoProjectOptions extends InterfaceOptions {
-
-	public InterfaceDisplayPanel display_panel;
-	public CaminoProject project;
+	static long delay = 1000;	//delay in ms
 	
-	public ArrayList<String> subjects;
-	public ArrayList<String> subfolders;
-	
-	public CaminoProjectOptions(){
+	public static void main(String[] args){
 		
-	}
-	
-	public CaminoProjectOptions(CaminoProject project){
-		this.display_panel = display_panel;
-		this.project = project;
+		for (int i = 0; i < args.length; i++){
+			if (args[i].equals("-delay")){
+				delay = Long.valueOf(args[i + 1]).longValue();
+				i++;
+				}
+			}
+		
+		try{
+			Thread.sleep(delay);    
+		}catch (InterruptedException ie){
+			System.out.println(ie.getMessage());
+			}
+		
 	}
 	
 }

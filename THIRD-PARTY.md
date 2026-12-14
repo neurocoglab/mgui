@@ -31,7 +31,6 @@ The versions are those of the 1.0.32 release. None of these jars is in the repos
 | Java 3D: utils | 1.7.0 | Simplified BSD | Yes |
 | JOGL and GlueGen, through Java 3D | 2.4.0-rc | A mix: BSD 2- and 3-clause, SGI Free Software License B, Apache 1.1 and 2.0, Ubuntu Font Licence (as listed for 2.6.0, the version phase 1 moves to) | Check in 1.2: Apache 1.1 is not GPL-compatible, so find which part it covers |
 | Jama | 1.0.2 | Public domain (NIST) | Yes |
-| Camino (`camino.jar`) | not recorded | Artistic License 2.0, University College London. Intended for research use, not clinical use. | Yes |
 | collections-generic | 4.01 | Apache 2.0 | Yes |
 | Foxtrot | 4.0 | BSD | Yes |
 | Open Source Physics (`osp.jar`) | not recorded | GPL 2 or later | Yes |
@@ -65,7 +64,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
 | JEP Lite | `third-party/`: the old jar | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, which Central's lacks. Central's POM names the LGPL; the jar bundles the GPL 2 text (question 3). |
 | Open Source Physics, SGT | `third-party/` | Not on Central: no jar with the same checksum, and none by name. OSP goes in phase 2, with the dynamic-model simulations. |
-| Camino | not needed | Not on Central. Dropped with the Camino integration, which 1.0.32 can't reach (decided 2026-12-14). |
+| Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
 | HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
 | Java Advanced Imaging | not needed | Central has its POMs, without jars. Replaced by Java 2D, in phase 1.2. |
 

@@ -87,7 +87,6 @@ loadInterfacePanelClass "Mesh Panel" mgui.interfaces.shapes.mesh.InterfaceMeshPa
 loadInterfacePanelClass "Maps Panel" mgui.interfaces.maps.InterfaceMapPanel
 loadInterfacePanelClass "Cortical Thickness Panel" mgui.interfaces.neuro.InterfaceCorticalThicknessPanel
 #loadInterfacePanelClass "Geology Panel" mgui.interfaces.geology.InterfaceGeologyPanel
-#loadInterfacePanelClass "Camino Panel" mgui.interfaces.neuro.imaging.camino.InterfaceCaminoPanel
 loadInterfacePanelClass "Selection Panel" mgui.interfaces.InterfaceSelectionPanel
 loadInterfacePanelClass "Queries Panel" mgui.interfaces.queries.InterfaceQueryPanel
 loadInterfacePanelClass "Tools Panel" mgui.interfaces.tools.InterfaceToolPanel

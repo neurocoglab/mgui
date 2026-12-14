@@ -9,7 +9,7 @@ ModelGUI (mgui) is a desktop application, written in Java, for viewing and analy
 | Folder | What it holds |
 |---|---|
 | `mgui-core/` | The framework: 3D and 2D windows (Java 3D), shapes, meshes and volumes, graphs, file input and output, pipelines, and the command interpreter |
-| `mgui-neuro/` | Neuroimaging: FreeSurfer, GIFTI, MINC, Caret and other formats, cortical surfaces, Camino, and neuron and network models |
+| `mgui-neuro/` | Neuroimaging: FreeSurfer, GIFTI, MINC, Caret and other formats, cortical surfaces, and neuron and network models |
 | `mgui-exec/` | The application: the entry point, the init files, colour maps and other runtime assets |
 | `jung/` | A fork of the JUNG 2.0.1 graph library |
 | `docs/` | The revision plan, its decisions, and explanations of the practices used |
