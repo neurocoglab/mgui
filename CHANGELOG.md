@@ -25,6 +25,7 @@ None of this was used by the application:
 - the applet demos in the convex-hull code, and that code's VRML export
 - `Texture3DTest`, a Java 3D sample program
 - the JUNG graph library's JAI-based visualisation package
+- `VolumeFunctions.getOverlayImage`, which never worked. It was the last use of the Java Advanced Imaging (JAI) library, which ModelGUI no longer needs.
 - five JUNG classes that needed the Colt library: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI no longer needs Colt.
 - the code for the `.vol` volume format of Sun's Java 3D VolRend demo. No menu or command reached it.
 - the Camino integration, for diffusion MRI. Its panel was switched off in every init file.

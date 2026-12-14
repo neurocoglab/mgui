@@ -34,8 +34,6 @@ import java.util.Queue;
 import java.util.concurrent.LinkedBlockingQueue;
 
 import org.jogamp.java3d.ImageComponent3D;
-import javax.media.jai.JAI;
-import javax.media.jai.RenderedOp;
 import org.jogamp.vecmath.Matrix4d;
 import org.jogamp.vecmath.Matrix4f;
 import org.jogamp.vecmath.Point2f;
@@ -1417,30 +1415,8 @@ public class VolumeFunctions {
 		return pixel[channel];
 	}
 	
-	/*********************************
-	 * Compiles an overlay from the list of images by adding them one-by-one starting from
-	 * the last element (since this will be on the bottom).
-	 * 
-	 * @param images
-	 * @return the overlaid image
-	 */
-	public static BufferedImage getOverlayImage(ArrayList<BufferedImage> images, WindowedColourModel colour_model){
-		
-		if (images.size() == 1) return images.get(0);
-		
-		BufferedImage image1 = images.get(images.size() - 1);
-		
-		for (int i = images.size() - 2; i > 0; i++){
-			BufferedImage image2 = images.get(i);
-			RenderedOp overlay = JAI.create("overlay", image1, image2);
-			image1 = new BufferedImage(colour_model, overlay.copyData(), false, null);
-			}
-		
-		return image1;
-	}
-	
 	/*******************************************************
-	 * Returns an integer mask of {@code grid}, where a voxel has value = 1, when 
+	 * Returns an integer mask of {@code grid}, where a voxel has value = 1, when
 	 * {@code grid(i,j,k,v) == comp_value} (within tolerance), and 0 otherwise.
 	 * 
 	 * @param grid

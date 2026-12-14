@@ -42,9 +42,8 @@ The versions are those of the 1.0.32 release. OSP is in [third-party/](third-par
 | jarchivelib | 0.6.0 | Apache 2.0 | Yes |
 | Obj (de.javagl) | 0.3.0 | MIT | Yes |
 | HDF Java (`jhdf*.jar`), for MINC volumes | 2.10.1 | BSD-style, The HDF Group (text not yet checked) | Yes. Phase 1.2 replaces it with jHDF. |
-| Java Advanced Imaging (`jai_core`, `jai_codec`) | 1.1.3 | Sun's Java Distribution Licence; not open source | No: phase 1.2 replaces its one use with Java 2D |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04, and the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)), and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -67,7 +66,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | SGT | not needed | Not on Central. Vendored on 2026-12-14, and removed the same day, with the two plot types it drew. |
 | Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
 | HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
-| Java Advanced Imaging | not needed | Central has its POMs, without jars. Replaced by Java 2D, in phase 1.2. |
+| Java Advanced Imaging | not needed | Central has its POMs, without jars. Its one use was a method nothing called, removed on 2026-12-14. |
 
 **For releases (phase 1.6):** the release zip must include each library's licence, and the `NOTICE` files of the Apache-licensed libraries.
 

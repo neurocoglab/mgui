@@ -176,6 +176,7 @@ Make each item its own commit, so any one can be reverted.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
+- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4), `mgui-security` with the data sources (1.2a) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|
@@ -191,7 +192,7 @@ Notes on the table:
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. |
-| `jai_core`, `jai_codec` | core 1 call (image overlay) | **Replace that call with Java2D** and drop JAI, which isn't on Central and is discontinued. |
+| `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
 | `mgui-security.jar` | core 7 | **Removed** together with the data sources (1.2a). It is not vendored, because it contains public keys. |
@@ -222,6 +223,10 @@ Notes on the table:
   - The plot framework stays, for ModelGUI's own plotting ([plan](plan.md#features-under-consideration)): `InterfacePlot`, the Plot window's class, the data sources and `mgui.interfaces.plots.mgui`. Plots weren't saved with sessions, so no saved file refers to them.
   - SGT is out of `third-party/`. Its jar stays in the history, from #46, which was merged before the decision.
   - Built without `sgt_v30.jar`, the classes match the previous build's, less SGT's 23. The application starts and closes as before. The CHANGELOG records the removal.
+- [x] Drop JAI (1.2-4). **Done** on 2026-12-14:
+  - Its one use was `VolumeFunctions.getOverlayImage`. Nothing called it: not the code, the init files or the pipeline libraries.
+  - Run with JAI, it never overlaid anything. With one or two images it returns an input unchanged, and with none it throws. With three or more it throws too, because JAI's "overlay" fails on ModelGUI's colour model. So the method was removed, not ported to Java 2D as planned: a port would have copied a method that doesn't work.
+  - Built without `jai_core` and `jai_codec`, the classes match the previous build's. The one difference in the code is the missing method; only recorded line numbers moved otherwise. The application starts and closes as before.
 
 ### 1.2a Remove the database data sources (decided 2026-12-03)
 - [ ] Remove the JDBC data-source subsystem:

@@ -81,7 +81,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-14, in days before the buffer: phase 0 under 1, phase 1 about 15, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 116 in all. The tracker has the current figures.
+**Work left** on 2026-12-14, in days before the buffer: phase 0 under 1, phase 1 about 15, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 115 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -202,3 +202,5 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Vendored SGT and OSP in `third-party/`, a Maven repository the build declares like Central. Found SGT's licence in the Internet Archive, and that JEP Lite is GPL 2 or later. ModelGUI's JEP Lite is a modified build whose source is lost, so it will be built from source (1.2-11) ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
 - 2026-12-14: Decided to remove SGT, whose licence doesn't fit the GPL, with its two plot types, and to write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. A charting library would serve only the first. Removed the same day, with the Plot window, which had nothing left to show ([open decisions](#open-decisions), [features](#features-under-consideration)).
 - 2026-12-14: JEP Lite is built from source, in `jeplite/`: Central's 0.8.7a source, with ModelGUI's changes rewritten from the old jar. Compiled with the kind of compiler that built the jar, it gives the same classes, and ModelGUI's build no longer needs `jeplite.jar` ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
+- 2026-12-14: Corrected the tracker. The Maven build (1.3-3) can't pass until JAI, `mgui-security` and HDF Java are gone, as none is on Central or in `third-party/`, so it now needs 1.2-4, 1.2a-2 and 1.2-6. jHDF (1.2-6) no longer waits for the build, and needs MINC2 sample files from you (1.2-14) ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
+- 2026-12-14: Dropped JAI (1.2-4). Its one use was a method that nothing called and that never worked, so it was removed rather than ported to Java 2D. The build no longer needs JAI's jars, and the classes are otherwise unchanged ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
