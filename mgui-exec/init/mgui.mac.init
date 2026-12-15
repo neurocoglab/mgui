@@ -33,15 +33,6 @@ loadColourMaps cmaps
 # This command loads all the graph node shapes found in the specified directory
 loadGraphNodeShapes node_shapes
 
-# set data source key file
-# This command sets the current private key for password encryption from the specified file/URL.
-# The command is optional; if not specified, a generic key will be used. Note that this file/URL should be
-# stored in a trusted environment; it is the responsibility of the user to set permissions properly. A
-# file can be generated using the generate_db_key script; see the README file for more.
-# URLs which do not specify a protocol will be treated as files. Files which do not start with "/" will
-# be treated as relative to the mgui home directory. 
-# setDataSourceKey data_sources/.dbkey
-
 # jdbc drivers
 # This command tells the environment to register the given classes as JDBC drivers, and make them available for use
 # in the session. The optional third argument specifies an instance of DataSourceDialogPanel, which will be
