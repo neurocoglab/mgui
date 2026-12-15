@@ -23,6 +23,7 @@ import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.Closeable;
 import java.io.EOFException;
 import java.io.File;
 import java.io.FileFilter;
@@ -37,6 +38,7 @@ import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.channels.FileChannel;
 import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
@@ -308,12 +310,13 @@ public class IoFunctions extends Utility {
 				ZipInputStream zis = new ZipInputStream(new BufferedInputStream(fis));
 				ZipEntry entry;
 				while((entry = zis.getNextEntry()) != null) {
-					String new_entry = path + File.separator + entry.getName();
+					File entry_file = getArchiveEntryFile(path, entry.getName(), zis);
+					String new_entry = entry_file.getPath();
 					InterfaceSession.log("Extracting: " + new_entry);
 		            int count;
 		            byte data[] = new byte[BUFFER];
 		            // write the files to the disk
-		            fos = new FileOutputStream(new_entry);
+		            fos = new FileOutputStream(entry_file);
 		            dest = new BufferedOutputStream(fos, BUFFER);
 		            while ((count = zis.read(data, 0, BUFFER)) != -1) {
 		            	dest.write(data, 0, count);
@@ -322,15 +325,44 @@ public class IoFunctions extends Utility {
 		            dest.close();
 				}
 		        zis.close();
-				
+
 				return new File(path);
-		
+
 			}
-		
+
 		return null;
-		
+
 	}
-	
+
+	/********************************
+	 * Returns the file that the archive entry {@code entry_name} extracts to, in the directory
+	 * {@code dir}. The entry's name is joined to {@code dir} as before, but an entry that would
+	 * end up outside {@code dir}, such as {@code ../../file}, is refused ("Zip Slip"). Otherwise
+	 * a crafted archive could write files anywhere the user can.
+	 *
+	 * @param dir 			The directory to extract to
+	 * @param entry_name 	The entry's name, as stored in the archive
+	 * @param archive_in 	The archive's stream, closed if the entry is refused
+	 * @return the file to write the entry to, inside {@code dir}
+	 * @throws IOException if the entry would end up outside {@code dir}, or its name isn't a valid path
+	 */
+	private static File getArchiveEntryFile(String dir, String entry_name, Closeable archive_in) throws IOException {
+
+		String refused = null;
+		try {
+			Path dir_path = Paths.get(dir).toAbsolutePath().normalize();
+			Path entry_path = Paths.get(dir + File.separator + entry_name).toAbsolutePath().normalize();
+			if (entry_path.startsWith(dir_path) && !entry_path.equals(dir_path))
+				return entry_path.toFile();
+			refused = "Archive entry '" + entry_name + "' doesn't name a file inside '" + dir_path + "'; extraction stopped.";
+		} catch (InvalidPathException ex) {
+			refused = "Archive entry '" + entry_name + "' is not a valid path; extraction stopped.";
+			}
+
+		archive_in.close();
+		throw new IOException(refused);
+	}
+
 	/********************************
 	 * Unzips the contents of <code>archive</code> to a new folder, and returns the path to the folder.
 	 * <code>archive</code> must be either a zip or a gzip archive, as specified by its extension.
@@ -385,12 +417,13 @@ public class IoFunctions extends Utility {
 				ZipInputStream zis = new ZipInputStream(new BufferedInputStream(fis));
 				ZipEntry entry;
 				while((entry = zis.getNextEntry()) != null) {
-					String new_entry = path + File.separator + entry.getName();
+					File entry_file = getArchiveEntryFile(path, entry.getName(), zis);
+					String new_entry = entry_file.getPath();
 					InterfaceSession.log("Extracting: " + new_entry);
 		            int count;
 		            byte data[] = new byte[BUFFER];
 		            // write the files to the disk
-		            fos = new FileOutputStream(new_entry);
+		            fos = new FileOutputStream(entry_file);
 		            dest = new BufferedOutputStream(fos, BUFFER);
 		            while ((count = zis.read(data, 0, BUFFER)) != -1) {
 		            	dest.write(data, 0, count);
@@ -520,7 +553,7 @@ public class IoFunctions extends Utility {
 		
 		while (entry != null) {
 			
-			File file_out = new File(target_dir.getAbsolutePath() + File.separator + entry.getName());
+			File file_out = getArchiveEntryFile(target_dir.getAbsolutePath(), entry.getName(), ain);
 			
 			Path parent = Paths.get(file_out.getParent());
 			if (!Files.isDirectory(parent))
