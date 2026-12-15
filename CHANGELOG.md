@@ -15,9 +15,15 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
 
 ### Changed
 - On macOS, the NIfTI volume dialogs list `.nii` before `.hdr`, and saving no longer offers `.hdr`. Windows and Linux are unchanged.
+- **Database passwords are asked for, not stored.** ModelGUI asks for a database password the first time it connects with a login, and remembers it until it exits. If the database refuses it, ModelGUI asks again next time.
+  - Data-source files and driver files no longer hold passwords. A password stored by 1.0.32 or earlier is ignored, so you type it once more.
+  - A password typed in the data-source or driver dialogs is remembered the same way. The dialogs no longer show stored passwords.
+  - A data source with a login but no stored password used to connect without the login. It now asks for the password; leave it empty to connect with no password.
+  - The `setDataSourceKey` init command, which set the key for stored passwords, is gone. The shipped init files had it commented out, and an init file that still uses it starts as before.
 
 ### Fixed
 - A bug in the surface input dialog (2024).
+- Creating or deleting a database through a driver with no stored password failed with an error (a `NullPointerException`). ModelGUI now asks for the password.
 - The `minc-tools` pipeline library lists all 11 of its processes on every system. Two files declared it, and which one was used depended on the order the system listed them. On Windows, `mincaverage`, `minccalc` and `mincconvert` were missing.
 
 ### Removed
@@ -38,6 +44,7 @@ The two plot types, Multiline Plot and XY Scatter Plot, are removed, with the Pl
 
 ### Security
 - Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).
+- ModelGUI no longer stores database passwords, encrypted or not: it keeps them in memory only (see Changed). The old encryption code, `mgui-security`, is gone. Delete passwords from data-source and driver files you made with 1.0.32: ModelGUI ignores them now, but anyone who can read the files can decrypt them.
 - The key files, and two stored passwords, are removed from the repository and its history.
 
 ## [1.0.32] - 2022-02-15

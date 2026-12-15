@@ -1,6 +1,6 @@
 # Security review: data-source credentials (`mgui-security`)
 
-Status: review, 2026-12-03. **Decision: the data sources stay, and this code is replaced** (2026-12-15, reversing 2026-12-03: see the end). **Since 2026-12-08 its problems are moot**: see the next section. Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: review, 2026-12-03. **Decision: the data sources stay, and this code is replaced** (2026-12-15, reversing 2026-12-03: see the end). **Replaced** on 2026-12-15 (1.2a-2), by [the design below](#the-design-for-phase-12a-adopted-2026-12-15). **Since 2026-12-08 its problems are moot**: see the next section. Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
 
 ## The problems are moot (2026-12-08)
 - **`mgui-security` was experimental.** The maintainer confirms that it was never used to protect real credentials. Its published keys and passwords unlock nothing that matters.
@@ -73,6 +73,16 @@ Proposed on 2026-12-03 and kept for reference while the data sources were due to
   - the jar itself, with all four classes
   - the `setDataSourceKey` init command
 - **Upgrade the JDBC drivers** and turn on TLS by default (1.2a-4, once the Maven build exists).
+
+**Built on 2026-12-15 (1.2a-2),** except the optional keyring store and the drivers:
+- `CredentialStore` and `SessionCredentialStore` are in `mgui.datasources`. The store doesn't show the dialog itself: it is given a `PasswordPrompt`, and the application passes it `PasswordDialog`, in `mgui.interfaces.datasources`. So the store works, and can be tested, without a screen ([concepts.md](concepts.md#let-the-model-say-what-it-needs-and-the-ui-supply-it)).
+- Every connection goes through one method, `DataSourceDriver.openConnection(url, login)`:
+  - With no login, it connects with the URL only, as before.
+  - With a login, it takes the password from the store, which asks the first time. OK with an empty field means an empty password.
+  - If the database refuses the login, the store forgets the password, so the next try asks again. A refusal is an `SQLException` whose SQLState starts with `28`, or that has no SQLState. Other failures, such as a server that is down, keep it.
+- Passwords are kept as `char[]` and wiped after use where the code can. JDBC itself takes a `String`, so a copy lives on until Java's garbage collector clears it.
+- A typed password in the data-source and driver dialogs goes into the store, under that URL and login. The dialogs never show a stored password.
+- The readers ignore a password in files from 1.0.32 and earlier, and the writers write none.
 
 ## Decisions
 - **2026-12-03: the database data sources are dropped,** and this code with them. **Reversed** on 2026-12-15.

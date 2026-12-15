@@ -336,3 +336,17 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Test for failures that give no error
 - **What it is.** Some mistakes don't throw an exception: they just give an empty or wrong result. A test that checks only that nothing failed misses them. A good test uses data with a known answer, and checks that the answer comes back.
 - **Here.** In a test of a CSV driver (2026-12-15), ModelGUI's link query, `WHERE (label = '3')`, found nothing once `label` was declared a number. The key is quoted, so it is text, and text never equals a number. There was no error: in the app, the vertices would simply have got no values. So link columns stay text, and the tests for CSV and Excel data sources check that a link finds its values.
+
+### Let the model say what it needs, and the UI supply it
+- **What it is.** When code in the model needs something from the user interface, it doesn't call the interface. It defines a small interface of its own that says what it needs, and the application hands it something that does that. This is *dependency inversion*: the detail (a Swing dialog) depends on the model's interface, not the other way round.
+- **Why.** The model can then run without a screen: in a test, in a script, on a server. And the way of asking can change without touching the model, for example to a console prompt or the operating system's keyring.
+- **Here (1.2a-2).** `SessionCredentialStore`, in `mgui.datasources`, needs a way to ask for a password. It defines `PasswordPrompt`, with one method, `askPassword(url, login)`. The application passes it `PasswordDialog`, which shows a dialog; a test passes a prompt that answers from a script. Phase 4 separates model and view throughout ModelGUI, and this is the pattern it uses.
+
+### Test with stand-ins ("test doubles")
+- **What it is.** To test code that talks to something you can't or don't want to use in a test, such as a database server or a person at a dialog, replace that thing with a small stand-in that behaves in a known way. Stand-ins are called *test doubles*. A *stub* gives fixed answers; a *fake* is a simple working version; a *mock* also checks how it was called.
+- **Why.** The test runs anywhere, in a second, and can make things happen that are hard to arrange for real: a refused password, a server that is down.
+- **Here (1.2a-2).** The password code was tested with two stand-ins, and no database server:
+  - A JDBC driver for `jdbc:stub:` addresses, which accepts one password and records what it was given. Java's `Proxy` makes its connections, with every method returning an empty answer.
+  - A password prompt that answers from a list and counts the questions.
+
+  So the test could check the things that matter: that ModelGUI asks once, asks again after a refusal but not after a server failure, and sends the password it was given. Phase 2's tests use the same idea.
