@@ -292,8 +292,10 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - The right choice follows what the program reads, and that changes. Today ModelGUI mostly reads files the user opens, so adding local sources may suit it, at the cost of more alerts. But it is meant to become web-enabled, fetching data and reading remote streams, and then much of what it reads comes from a network.
 - **An alert is a lead, not a verdict.** Some are real bugs; some are false alarms, or risks that don't apply here. Each one is looked at (*triaged*): fixed, or dismissed with a reason that GitHub keeps.
 - **Why on every pull request.** A new problem is flagged on the lines that bring it in, while they are fresh, instead of years later.
+- **What it can't see.** It analyses the repository's own code, not the libraries it calls. Known bugs in libraries are Dependabot's job, once the build lists them (1.3). The rest are found by reading, as below.
 - **Here (2026-12-15).** Code scanning was turned on with GitHub's default setup ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts:
-  - 3 point to a security bug, fixed in phase 1 (1.5-6) and described then, as [above](#report-security-problems-privately).
+  - 3 were *Zip Slip* ([below](#a-name-from-a-file-isnt-a-safe-path)). CodeQL traced the name of each file in an archive (the source) to the file ModelGUI wrote (the sink). Fixed the same day (1.5-6), and described in the CHANGELOG then, as [above](#report-security-problems-privately).
+  - Checking the fix turned up the same bug in a library, jarchivelib, where CodeQL doesn't look. Nothing called the one method that used it, so both were removed.
   - 35 flag `x += y` where `y` is the wider type, such as a `double` added to a `float`. Java converts the result back silently, so it can lose precision or overflow, which is why CodeQL rates them highly. In geometry code that works in `float`, it is usually deliberate. Phase 2 looks at each one: writing the cast out changes nothing in the compiled code, but says it is meant.
 
 ## Planning the work
@@ -353,6 +355,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** When code in the model needs something from the user interface, it doesn't call the interface. It defines a small interface of its own that says what it needs, and the application hands it something that does that. This is *dependency inversion*: the detail (a Swing dialog) depends on the model's interface, not the other way round.
 - **Why.** The model can then run without a screen: in a test, in a script, on a server. And the way of asking can change without touching the model, for example to a console prompt or the operating system's keyring.
 - **Here (1.2a-2).** `SessionCredentialStore`, in `mgui.datasources`, needs a way to ask for a password. It defines `PasswordPrompt`, with one method, `askPassword(url, login)`. The application passes it `PasswordDialog`, which shows a dialog; a test passes a prompt that answers from a script. Phase 4 separates model and view throughout ModelGUI, and this is the pattern it uses.
+
+### A name from a file isn't a safe path
+- **What it is.** A file name that comes from data, such as the files listed in an archive, a link in a model file or a download, is untrusted input. Joined to a folder, a name with `..` in it, or an absolute one, can point anywhere. Before using it, normalise the joined path and check that it is still inside the folder. The attack is called *path traversal*; with archives, *Zip Slip*.
+- **Why normalise first.** `folder/a/../../x` starts with `folder/` as text, but leads outside it. Java's `Path.normalize()` removes the `..` steps, so the check sees where the path really goes.
+- **Here (1.5-6).** ModelGUI unpacked compressed shape models (`.smodz`) by writing each file to the folder plus the name stored in the archive. A crafted archive with a name such as `../../file` could write that file anywhere the user can, for example where it would run at the next login. Since 2026-12-15 every extracting function refuses such a name, and stops.
+- **Why it matters more later.** The planned web features bring in names from other people's servers, which need the same check.
 
 ### Test with stand-ins ("test doubles")
 - **What it is.** To test code that talks to something you can't or don't want to use in a test, such as a database server or a person at a dialog, replace that thing with a small stand-in that behaves in a known way. Stand-ins are called *test doubles*. A *stub* gives fixed answers; a *fake* is a simple working version; a *mock* also checks how it was called.

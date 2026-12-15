@@ -41,11 +41,10 @@ The versions are those of the 1.0.32 release. OSP is in [third-party/](third-par
 | MySQL Connector/J | 5.1.7 | GPL 2 with Oracle's exception for open-source software (the jar holds no licence file) | To check: **open** (6) |
 | PostgreSQL JDBC driver | 9.0-801 | BSD | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
-| jarchivelib | 0.6.0 | Apache 2.0 | Yes |
 | Obj (de.javagl) | 0.3.0 | MIT | Yes |
 | HDF Java (`jhdf*.jar`), for MINC volumes | 2.10.1 | BSD-style, The HDF Group (text not yet checked) | Yes. Phase 1.2 replaces it with jHDF. |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -62,7 +61,6 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1 (which brings `poi-ooxml-schemas`) | Identical |
 | MySQL Connector/J, PostgreSQL JDBC driver | Central, at current versions (1.2a-4) | Not checked by checksum: the build adds current versions, because those of 2008 and 2010 have published vulnerabilities. No code compiles against them; ModelGUI loads them by name. |
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
-| jarchivelib | Central: `org.rauschig:jarchivelib:0.6.0` | Same classes |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
 | JEP Lite | Built from source, in `jeplite/` | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, and the method `JEP.setVarValue`, which ModelGUI calls. The modified source wasn't found, so `jeplite/` holds Central's 0.8.7a source with the changes, rewritten from the jar and checked against it (question 3). |
 | Open Source Physics | `third-party/`: `org.opensourcephysics:osp:20090717` | Not on Central: no jar with the same checksum, and none by name. Vendored on 2026-12-14. It goes in phase 2, with the dynamic-model simulations. |
@@ -70,6 +68,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
 | HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
 | Java Advanced Imaging | not needed | Central has its POMs, without jars. Its one use was a method nothing called, removed on 2026-12-14. |
+| jarchivelib | not needed | Central has `org.rauschig:jarchivelib:0.6.0`, with the same classes. Its one use was a method nothing called, removed on 2026-12-15. Version 0.6.0 extracts archives without checking their file names ("Zip Slip"), and bundles its own copy of Commons Compress. |
 
 **For releases (phase 1.6):** the release zip must include each library's licence, and the `NOTICE` files of the Apache-licensed libraries.
 
