@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The application: the entry point, and the runtime assets beside src/. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.modelgui</groupId>
+    <artifactId>mgui-parent</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>mgui-exec</artifactId>
+  <name>ModelGUI application</name>
+  <description>The application: the entry point, the init files, colour maps and other runtime assets.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.modelgui</groupId>
+      <artifactId>mgui-core</artifactId>
+    </dependency>
+    <!-- Not used by the code here, but the init files name its classes. -->
+    <dependency>
+      <groupId>org.modelgui</groupId>
+      <artifactId>mgui-neuro</artifactId>
+    </dependency>
+  </dependencies>
+</project>

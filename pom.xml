@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  The parent POM: what every module shares. It sets the Java release, the
+  encoding and the compiler's warnings, and fixes the version of every library
+  and plugin in one place. The modules name their libraries without versions.
+
+  Build from the repository root with the Maven wrapper:  ./mvnw verify
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.modelgui</groupId>
+  <artifactId>mgui-parent</artifactId>
+  <version>2.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+
+  <name>ModelGUI</name>
+  <description>A desktop application for viewing and analysing 3D models, with a focus on neuroimaging.</description>
+  <url>https://github.com/neurocoglab/mgui</url>
+
+  <licenses>
+    <license>
+      <name>GPL-3.0-or-later</name>
+      <url>https://www.gnu.org/licenses/gpl-3.0.html</url>
+    </license>
+  </licenses>
+
+  <scm>
+    <url>https://github.com/neurocoglab/mgui</url>
+    <connection>scm:git:https://github.com/neurocoglab/mgui.git</connection>
+  </scm>
+
+  <!-- In build order: each module comes after the ones it uses. -->
+  <modules>
+    <module>jeplite</module>
+    <module>jung</module>
+    <module>mgui-core</module>
+    <module>mgui-neuro</module>
+    <module>mgui-exec</module>
+  </modules>
+
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    <!-- Every file in the jars gets this date, so the same source gives the
+         same jars byte for byte (a reproducible build). -->
+    <project.build.outputTimestamp>2026-12-15T00:00:00Z</project.build.outputTimestamp>
+
+    <!-- Library versions: those of the 1.0.32 release where Central has them
+         (decision D6), except Java 3D (1.7.2) and Commons Lang 3 (3.22.0). -->
+    <java3d.version>1.7.2</java3d.version>
+    <poi.version>3.10.1</poi.version>
+  </properties>
+
+  <!-- Vendored libraries that Maven Central doesn't have: see third-party/README.md. -->
+  <repositories>
+    <repository>
+      <id>third-party</id>
+      <url>file:///${maven.multiModuleProjectDirectory}/third-party</url>
+      <releases>
+        <checksumPolicy>fail</checksumPolicy>
+      </releases>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- This repository's own modules -->
+      <dependency>
+        <groupId>org.modelgui</groupId>
+        <artifactId>jeplite</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.modelgui</groupId>
+        <artifactId>jung</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.modelgui</groupId>
+        <artifactId>mgui-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.modelgui</groupId>
+        <artifactId>mgui-neuro</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+
+      <!-- 3D graphics. Java 3D brings JOGL 2.6.0's Java jars; the native
+           files come with the launchers (phase 1.4). -->
+      <dependency>
+        <groupId>org.jogamp.java3d</groupId>
+        <artifactId>java3d-core</artifactId>
+        <version>${java3d.version}</version>
+        <exclusions>
+          <!-- GlueGen's runtime POM names ANTLR, which only GlueGen's code
+               generator uses: no class in gluegen-rt refers to it. -->
+          <exclusion>
+            <groupId>antlr</groupId>
+            <artifactId>antlr</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+      <dependency>
+        <groupId>org.jogamp.java3d</groupId>
+        <artifactId>java3d-utils</artifactId>
+        <version>${java3d.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.jogamp.java3d</groupId>
+        <artifactId>vecmath</artifactId>
+        <version>${java3d.version}</version>
+      </dependency>
+
+      <!-- Maths and collections -->
+      <dependency>
+        <groupId>gov.nist.math</groupId>
+        <artifactId>jama</artifactId>
+        <version>1.0.2</version>
+      </dependency>
+      <dependency>
+        <groupId>net.sourceforge.collections</groupId>
+        <artifactId>collections-generic</artifactId>
+        <version>4.01</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-math3</artifactId>
+        <version>3.2</version>
+      </dependency>
+      <dependency>
+        <groupId>org.opensourcephysics</groupId>
+        <artifactId>osp</artifactId>
+        <version>20090717</version>
+      </dependency>
+
+      <!-- Swing: runs work in the background -->
+      <dependency>
+        <groupId>foxtrot</groupId>
+        <artifactId>foxtrot-core</artifactId>
+        <version>4.0</version>
+      </dependency>
+
+      <!-- Files and formats -->
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-compress</artifactId>
+        <version>1.9</version>
+      </dependency>
+      <dependency>
+        <groupId>commons-io</groupId>
+        <artifactId>commons-io</artifactId>
+        <version>1.4</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.22.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi</artifactId>
+        <version>${poi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.poi</groupId>
+        <artifactId>poi-ooxml</artifactId>
+        <version>${poi.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.google.code.gson</groupId>
+        <artifactId>gson</artifactId>
+        <version>2.3</version>
+      </dependency>
+      <dependency>
+        <groupId>de.javagl</groupId>
+        <artifactId>obj</artifactId>
+        <version>0.3.0</version>
+      </dependency>
+      <dependency>
+        <groupId>io.jhdf</groupId>
+        <artifactId>jhdf</artifactId>
+        <version>0.16.0</version>
+      </dependency>
+
+      <!-- Tests -->
+      <dependency>
+        <groupId>org.junit</groupId>
+        <artifactId>junit-bom</artifactId>
+        <version>6.1.3</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <!-- Every module can have JUnit tests. -->
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- Every plugin at a fixed version, so the build doesn't change when
+         Maven's defaults do. -->
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.5.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-enforcer-plugin</artifactId>
+          <version>3.7.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.5.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.16.0</version>
+          <configuration>
+            <!-- Report the compiler's warnings without failing the build.
+                 Phase 2 works through them. -->
+            <showWarnings>true</showWarnings>
+            <compilerArgs>
+              <arg>-Xlint:all</arg>
+            </compilerArgs>
+            <!-- No annotation processors: the code uses none. -->
+            <proc>none</proc>
+            <!-- Write class files only for what javac compiles: no empty
+                 package-info.class for packages with only a javadoc comment. -->
+            <createMissingPackageInfoClass>false</createMissingPackageInfoClass>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.7.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.5.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-javadoc-plugin</artifactId>
+          <version>3.12.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-dependency-plugin</artifactId>
+          <version>3.11.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>3.2.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>3.2.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>3.22.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+
+    <plugins>
+      <!-- Stop early, with a clear message, on a JDK or Maven that is too old. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>enforce-versions</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireJavaVersion>
+                  <version>[21,)</version>
+                  <message>ModelGUI builds with JDK 21 or later, such as Eclipse Temurin 21.</message>
+                </requireJavaVersion>
+                <requireMavenVersion>
+                  <version>[3.9,)</version>
+                  <message>Build with the Maven wrapper: ./mvnw (or mvnw.cmd on Windows).</message>
+                </requireMavenVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
