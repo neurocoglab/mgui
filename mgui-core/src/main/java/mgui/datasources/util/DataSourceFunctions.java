@@ -35,30 +35,25 @@ import mgui.interfaces.InterfaceSession;
 public class DataSourceFunctions {
 
 	/******************************************
-	 * Attempts to creates a new data source, with the given parameters. The
-	 * password should already be encrypted using 
-	 * <code>SecureDataSourceFunctions.getEncryptedPassword()<code>.
-	 * 
+	 * Attempts to creates a new data source, with the given parameters. Its password, if it
+	 * needs one, comes from the session's credential store.
+	 *
 	 * @param name
 	 * @param url
 	 * @param login
-	 * @param encrypted_password System-encrypted version of the password
 	 * @return the new datasource, if successful; <code>null</code> otherwise.
-	 * @see mgui.datasources.security.SecureDataSourceFunctions#getEncryptedPassword(String)
 	 */
 	public static DataSource createNewDataSource(String driver,
 												 String name,
 												 String url,
-												 String login,
-												 String encrypted_password){
-		
+												 String login){
+
 		DataConnection connection = new DataConnection();
 		connection.setName(name);
 		connection.setUrl(url);
 		connection.setLogin(login);
 		connection.setDriver(driver);
-		connection.setPassword(encrypted_password);
-		
+
 		DataSource source = new DataSource(connection);
 		
 		if (!source.create()) return null;

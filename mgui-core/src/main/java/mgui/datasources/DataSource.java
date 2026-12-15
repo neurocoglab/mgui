@@ -25,7 +25,6 @@ import java.io.IOException;
 import java.io.Writer;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -39,7 +38,6 @@ import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
 import javax.swing.JSeparator;
 
-import mgui.datasources.security.SecureDataSourceFunctions;
 import mgui.datasources.util.DataSourceFunctions;
 import mgui.interfaces.AbstractInterfaceObject;
 import mgui.interfaces.InterfaceEnvironment;
@@ -285,19 +283,9 @@ public class DataSource extends AbstractInterfaceObject implements Cloneable,
 		if (connection == null){
 		      try {
 		        if (!openDriver(conn.getDriver())) return false;
-		        
-		        String login = conn.getLogin();
-		        String pass = conn.getPassword();
-		        if (login == null || login.length() == 0 || pass == null || pass.length() == 0){
-		        	connection = DriverManager.getConnection(conn.getUrl());
-		        	isConnected = true;
-			        return setTableSet();
-		        	}
-		        
-		        //connects using encrypted password
-		        connection = SecureDataSourceFunctions.getSecureConnection(conn.getUrl(),
-		        										 				   conn.getLogin(), 
-		        										 				   conn.getPassword());
+
+		        // With a login, the session's credential store supplies the password
+		        connection = DataSourceDriver.openConnection(conn.getUrl(), conn.getLogin());
 		        isConnected = true;
 		        return setTableSet();
 		      }
@@ -320,9 +308,7 @@ public class DataSource extends AbstractInterfaceObject implements Cloneable,
 	    	isConnected = false;
 	        return false;
 	      	}
-	      connection = DriverManager.getConnection(conn.getUrl(),
-					 							   conn.getLogin(), 
-					 							   conn.getPassword());
+	      connection = DataSourceDriver.openConnection(conn.getUrl(), conn.getLogin());
 	      isConnected = true;
 	      return setTableSet();
 	    }

@@ -130,7 +130,7 @@ public class DataSourceLoader extends FileLoader {
 							dc.getDriver() + " " +
 							dc.getUrl();
 			if (dc.getLogin().length() > 0)
-				params = params + " " + dc.getLogin() + " " + dc.getPassword();
+				params = params + " " + dc.getLogin();
 			if (!InterfaceEnvironment.addDataSourceDriver(params)){
 				InterfaceSession.log("InterfaceEnvironment: error loading data source" + 
 								   " init file '" + dataFile.getAbsolutePath() + "'");

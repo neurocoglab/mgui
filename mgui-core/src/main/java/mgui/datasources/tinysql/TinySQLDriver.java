@@ -34,15 +34,14 @@ import mgui.datasources.mysql.MySQLDriver;
 public class TinySQLDriver extends DataSourceDriver {
 
 	public TinySQLDriver(){
-		this("", "");
+		this("");
 	}
 	
-	public TinySQLDriver(String user, String password){
+	public TinySQLDriver(String user){
 		super("TinySQL", 
 			  "com.sqlmagic.tinysql.dbfFileDriver", 
 			  "jdbc:dbfFile", 
-			  user, 
-			  password);
+			  user);
 	}
 	
 	@Override
@@ -81,7 +80,7 @@ public class TinySQLDriver extends DataSourceDriver {
 	
 	@Override
 	public Object clone(){
-		return new TinySQLDriver(login, password);
+		return new TinySQLDriver(login);
 	}
 	
 }

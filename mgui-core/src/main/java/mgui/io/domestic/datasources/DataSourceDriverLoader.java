@@ -81,9 +81,7 @@ public class DataSourceDriverLoader extends FileLoader {
 				if (tokens.hasMoreTokens()){
 					token = tokens.nextToken();
 					driver.setLogin(token);
-					
-					if (tokens.hasMoreTokens()) 
-						driver.setPassword(tokens.nextToken());
+					// A password after the login, written by 1.0.32 or earlier, is ignored
 					}
 				return driver;
 				

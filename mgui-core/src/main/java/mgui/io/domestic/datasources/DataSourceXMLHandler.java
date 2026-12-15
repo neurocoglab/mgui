@@ -84,7 +84,7 @@ public class DataSourceXMLHandler extends DefaultHandler {
 			DataConnection connection = data_source.getConnection();
 			connection.setName(data_source.getName());
 			connection.setLogin(attributes.getValue("login"));
-			connection.setPassword(attributes.getValue("password"));
+			// A password attribute, written by 1.0.32 or earlier, is ignored
 			connection.setUrl(attributes.getValue("url"));
 			connection.setDriver(attributes.getValue("driver"));
 			String filename = attributes.getValue("file");

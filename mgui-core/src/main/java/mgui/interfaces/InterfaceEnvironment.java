@@ -27,7 +27,6 @@ import java.io.FilenameFilter;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.PrintStream;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -43,12 +42,14 @@ import java.util.StringTokenizer;
 import javax.swing.JPanel;
 import javax.swing.JPopupMenu;
 
+import mgui.datasources.CredentialStore;
 import mgui.datasources.DataSource;
 import mgui.datasources.DataSourceDriver;
-import mgui.datasources.security.SecureDataSourceFunctions;
+import mgui.datasources.SessionCredentialStore;
 import mgui.geometry.util.NodeShape;
 import mgui.geometry.util.SpatialUnit;
 import mgui.interfaces.datasources.DataSourceDialogPanel;
+import mgui.interfaces.datasources.PasswordDialog;
 import mgui.interfaces.graphics.InterfaceGraphic;
 import mgui.interfaces.graphics.InterfaceGraphicWindow;
 import mgui.interfaces.graphics.video.VideoTask;
@@ -108,6 +109,7 @@ public class InterfaceEnvironment implements Environment {
 										new HashMap<String, Class<? extends InterfaceGraphic<?>>>();
 	static HashMap<String, DataSourceDriver> dataSourceDrivers = 
 										new HashMap<String, DataSourceDriver>();
+	static CredentialStore credentialStore = new SessionCredentialStore(new PasswordDialog());
 //	static HashMap<String, Class<?>> interfaceDataSourceDialogPanelClasses = 
 //										new HashMap<String, Class<?>>();
 	static HashMap<String, Class<? extends InterfacePlot<?>>> interfacePlotClasses = 
@@ -440,10 +442,6 @@ public class InterfaceEnvironment implements Environment {
 					logging_timestamp = true;
 				else
 					logging_timestamp = false;
-				}
-			if (command.equals("setDataSourceKey")){
-				String key_urlstr = line.substring(c_index + 1);
-				setDataSourceKey(key_urlstr);
 				}
 			if (command.equals("setLocale")){
 				String language = line.substring(c_index + 1);
@@ -784,32 +782,6 @@ public class InterfaceEnvironment implements Environment {
 	
 	public static String getLookAndFeel(){
 		return look_and_feel;
-	}
-	
-	private static void setDataSourceKey(String key_urlstr){
-		URL key_url = null;
-		try{
-			if (!key_urlstr.contains(":")){
-				// This is a file
-				if (key_urlstr.startsWith("/")){
-					// Absolute address
-					key_url = new URL("file:/" + key_urlstr);
-				}else{
-					// Relative address
-					key_url = InterfaceEnvironment.class.getResource("/" + key_urlstr);
-					}
-			
-		}else{
-			key_url = new URL(key_urlstr);
-			}
-		
-		if (!SecureDataSourceFunctions.setPrivateKey(key_url)){
-			InterfaceSession.log("Could not set data source key from URL: " + key_urlstr, LoggingType.Errors);
-			}
-		
-		}catch (MalformedURLException ex){
-			InterfaceSession.log("Malformed URL for data source key: " + key_urlstr, LoggingType.Errors);
-			}
 	}
 	
 	private static class DataFile {
@@ -1451,6 +1423,25 @@ public class InterfaceEnvironment implements Environment {
 	public static DataSourceDriver getDataSourceDriver(String name){
 		return dataSourceDrivers.get(name);
 	}
+
+	/*****************************
+	 * Returns the store that holds database passwords for this session. By default, it keeps
+	 * them in memory and asks the user for any it doesn't know.
+	 *
+	 * @return
+	 */
+	public static CredentialStore getCredentialStore(){
+		return credentialStore;
+	}
+
+	/*****************************
+	 * Sets the store that holds database passwords for this session.
+	 *
+	 * @param store
+	 */
+	public static void setCredentialStore(CredentialStore store){
+		credentialStore = store;
+	}
 	
 	public static DataSourceDriver getDataSourceDriverByClass(String className){
 		Iterator<DataSourceDriver> itr = dataSourceDrivers.values().iterator();
@@ -1536,7 +1527,10 @@ public class InterfaceEnvironment implements Environment {
 	
 	/*****************************
 	 * Looks for format:
-	 * <p><code>#addDataSourceDriver name_without_spaces driver_class [user] [login]</code></p>
+	 * <p><code>#addDataSourceDriver name_without_spaces driver_class url [login]</code></p>
+	 *
+	 * <p>A password after the login, from an init file of 1.0.32 or earlier, is ignored:
+	 * passwords are never stored.
 	 *
 	 * @param params
 	 * @return
@@ -1558,13 +1552,8 @@ public class InterfaceEnvironment implements Environment {
 			dataSourceDrivers.put(name, new DataSourceDriver(name, driver, url));
 			return true;
 			}
-		token = tokens.nextToken();
-		String user = token;
-		token = tokens.nextToken();
-		String password = "";
-		if (token != null)
-			password = token;
-		dataSourceDrivers.put(name, new DataSourceDriver(name, driver, url, user, password));
+		String user = tokens.nextToken();
+		dataSourceDrivers.put(name, new DataSourceDriver(name, driver, url, user));
 		return true;
 	}
 	
@@ -1678,7 +1667,7 @@ public class InterfaceEnvironment implements Environment {
 				}
 			token = tokens.nextToken();
 			driver.setLogin(token);
-			if (tokens.hasMoreTokens()) driver.setPassword(tokens.nextToken());
+			// A password after the login, written by 1.0.32 or earlier, is ignored
 			dataSourceDrivers.put(driver.getName(), driver);
 			return true;
 			

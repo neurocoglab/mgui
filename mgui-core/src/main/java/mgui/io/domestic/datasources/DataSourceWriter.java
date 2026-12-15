@@ -103,7 +103,7 @@ public class DataSourceWriter extends FileWriter {
 		
 		writer.write("name=" + name);
 		writer.write("\nlogin=" + dc.getLogin());
-		writer.write("\npassword=" + dc.getPassword());
+		// No password: passwords are never written to files
 		writer.write("\ndriver=" + dc.getDriver());
 		writer.write("\nurl=" + dc.getUrl());
 		writer.write("\nfile=" + dc.getFile().getAbsolutePath());
