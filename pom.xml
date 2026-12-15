@@ -52,7 +52,7 @@
     <!-- Library versions: those of the 1.0.32 release where Central has them
          (decision D6), except Java 3D (1.7.2) and Commons Lang 3 (3.22.0). -->
     <java3d.version>1.7.2</java3d.version>
-    <poi.version>3.10.1</poi.version>
+    <poi.version>5.4.0</poi.version>
   </properties>
 
   <!-- Vendored libraries that Maven Central doesn't have: see third-party/README.md. -->
