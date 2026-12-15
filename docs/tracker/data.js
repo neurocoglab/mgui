@@ -120,7 +120,7 @@ window.TRACKER_DATA = {
       notes: "Decided: remove SGT and its two plot types now (1.2-13), and write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. JFreeChart was considered: it would serve plot windows only.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "dec-datasources", phase: 1, section: "dec", type: "decision", title: "Keep the database data sources after all, reversing their removal (decided 2026-12-03)?", status: "done", doneOn: "2026-12-15", pr: 50, needs: ["1.2a-1"], spent: 0.03,
       notes: "Kept. The main reason for the removal, `mgui-security`'s published keys, was moot from 2026-12-08, and the old drivers can be upgraded. 1.2a-2 now replaces only the password code. CSV and Excel files followed (dec-csvexcel).", ref: "data-sources.md#why-they-stay" },
-    { id: "dec-csvexcel", phase: 1, section: "dec", type: "decision", title: "Connect to CSV and Excel files as databases: read-only, or read and write?", status: "done", doneOn: "2026-12-15", pr: 50, needs: ["dec-datasources"],
+    { id: "dec-csvexcel", phase: 1, section: "dec", type: "decision", title: "Connect to CSV and Excel files as databases: read-only, or read and write?", status: "done", doneOn: "2026-12-15", pr: 50, needs: ["dec-datasources"], spent: 0.06,
       notes: "Read and write, in phase 2 (2a): an in-memory HSQLDB database holds the tables while they are open, and saving writes them back, keeping a backup. CsvJdbc (read-only) was tested; HSQLDB's text tables, SQLSheet, DuckDB and commercial drivers were considered.", ref: "data-sources.md#csv-and-excel-files-decided-2026-12-15" },
 
     // ---------- Phase 1: build and run ----------
