@@ -28,7 +28,6 @@ loadGraphNodeShapes node_shapes
 # in the session. The optional third argument specifies an instance of DataSourceDialogPanel, which will be
 # used to provide a specialized set up of the data source (if not specified, the default panel is used).
 #addKnownDataSourceDriver mysql.driver mgui.interfaces.datasources.DataSourceListDialogPanel
-#addKnownDataSourceDriver jdbc_odbc.driver
 #addKnownDataSourceDriver tinysql.driver
 #addKnownDataSourceDriver postgresql.driver mgui.interfaces.datasources.DataSourceListDialogPanel
 addKnownDataSourceDrivers

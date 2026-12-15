@@ -26,7 +26,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import mgui.datasources.DataSourceDriver;
-import mgui.datasources.odbc.JdbcOdbcDriver;
 import mgui.interfaces.InterfaceSession;
 import mgui.interfaces.datasources.DataSourceDialogPanel;
 import mgui.interfaces.datasources.DataSourceListDialogPanel;

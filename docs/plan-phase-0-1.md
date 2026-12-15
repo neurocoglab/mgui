@@ -245,7 +245,11 @@ Their removal was decided on 2026-12-03 and reversed on 2026-12-15: they stay, a
     - A test with a stand-in JDBC driver made 33 checks. It asks once, forgets a refused password and keeps it through other failures, writes no password, and still reads 1.0.32's files.
     - A second test drove the password dialog. The application starts and closes as before.
   - The Maven build (1.3-3) no longer waits for this.
-- [ ] Remove the ODBC driver (1.2a-3). It needs the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either. Its default setting was for CSV files, which come back in phase 2 through HSQLDB ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
+- [x] Remove the ODBC driver (1.2a-3). It needs the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either. Its default setting was for CSV files, which come back in phase 2 through HSQLDB ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)). **Done** on 2026-12-15:
+  - Removed: the class `JdbcOdbcDriver` with its package, its driver file `jdbc_odbc.driver`, an unused import of it, and its commented-out line in the three init files.
+  - The driver lists now offer MySQL and PostgreSQL. The start-up log no longer reports that JDBC-ODBC couldn't load.
+  - Checked: against the previous build, only `JdbcOdbcDriver` is gone, and `MySQLDriver` changed only in its line numbers. The application starts and closes as before.
+  - Also checked with `jdeps`, which lists uses of the JDK's internal classes. ModelGUI's own code uses none; two libraries do, and neither needs action ([concepts.md](concepts.md#the-jdks-internal-classes-can-disappear)).
 - [ ] Add current MySQL and PostgreSQL drivers to the build (1.2a-4), after 1.3-3.
   - Settle [licence question 6](../THIRD-PARTY.md#open-licence-questions), about MySQL's driver, first.
   - Check that connecting works, against a local test server, with TLS.

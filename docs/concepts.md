@@ -350,3 +350,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - A password prompt that answers from a list and counts the questions.
 
   So the test could check the things that matter: that ModelGUI asks once, asks again after a refusal but not after a server failure, and sends the password it was given. Phase 2's tests use the same idea.
+
+### The JDK's internal classes can disappear
+- **What it is.** Java's supported API is the `java.*` and `javax.*` packages. The JDK also contains internal classes, in packages such as `sun.*` and `com.sun.*`, that its own code uses. They carry no promise: any release can change or remove them. Since Java 9, most are also locked away unless a flag such as `--add-opens` opens them ([above](#strong-encapsulation-and---add-opens)).
+- **How to find them.** The JDK's `jdeps` tool reads compiled classes and lists what they use. `jdeps --jdk-internals` lists uses of internal classes, with a suggested replacement where there is one.
+- **What it can't see.** A class named in a string and loaded with `Class.forName` doesn't show up in the compiled code, so no tool flags it. It fails only when it runs.
+- **Here (1.2a-3).** ModelGUI's ODBC driver named the JDBC-ODBC bridge, `sun.jdbc.odbc.JdbcOdbcDriver`, in a string. Oracle removed the bridge in Java 8, so the driver couldn't load in 1.0.32 either: only the start-up log showed it. It was removed on 2026-12-15. `jdeps` was then run on the whole build:
+  - ModelGUI's own code uses no internal classes.
+  - Foxtrot uses `sun.awt`, which the flag JOGL needs already opens.
+  - OSP's encryption tool uses `sun.misc.BASE64Decoder`, removed in Java 9. ModelGUI never calls that tool, and phase 2 removes OSP.

@@ -23,7 +23,7 @@ What keeping them costs:
   - Data-source files and driver files keep the URL and login. A password that 1.0.32 or earlier stored in them is ignored, so it is typed once more.
   - It changes the 7 core files that called `mgui-security`, and 10 more that read, write or pass on passwords. It drops the `setDataSourceKey` init command. The shipped init files had that command commented out, and an init file that still has it starts as before, because ModelGUI ignores commands it doesn't know.
   - This is a behaviour change, made under phase 1's exception for security.
-- **The ODBC driver goes (1.2a-3).** It needs the JDBC-ODBC bridge, which Java 8 removed. It couldn't load in 1.0.32 either, and the start-up log says so on every run. Nobody loses a working connection. Its default setting was Microsoft's driver for CSV files: CSV files come back in phase 2, on every system.
+- **The ODBC driver goes (1.2a-3, done on 2026-12-15).** It needs the JDBC-ODBC bridge, which Java 8 removed. It couldn't load in 1.0.32 either, and the start-up log says so on every run. Nobody loses a working connection. Its default setting was Microsoft's driver for CSV files: CSV files come back in phase 2, on every system.
 - **The build adds current drivers (1.2a-4),** once the Maven build exists. MySQL Connector/J 5.1.7 (2008) and the PostgreSQL driver 9.0 (2010) have published vulnerabilities.
   - ModelGUI loads them by name at run time, so no code compiles against them. The build adds them as run-time dependencies.
   - MySQL's driver class is now `com.mysql.cj.jdbc.Driver`. `MySQLDriver` and `DataTypes` name the old one.
@@ -77,7 +77,7 @@ CsvJdbc 1.0.46 was run, outside ModelGUI, on the queries ModelGUI sends. The fin
 
 ## What they do
 - **The Datasource Panel:**
-  - connecting to MySQL, PostgreSQL or ODBC databases;
+  - connecting to MySQL or PostgreSQL databases (ODBC was offered too, but couldn't load, and was removed on 2026-12-15);
   - browsing their tables and fields, and running queries;
   - creating and editing tables;
   - importing a text file into a table, and exporting a table or query as text or Excel.
@@ -89,7 +89,7 @@ CsvJdbc 1.0.46 was run, outside ModelGUI, on the queries ModelGUI sends. The fin
 - **Six init-file commands:** `setDataSourceKey`, `addKnownDataSourceDrivers`, `addKnownDataSourceDriver`, `addDataSourceDriver`, `loadDataSource` and `loadDataSources`.
 
 ## Where they live: 74 Java files, and more
-This section and the next describe the code as surveyed on 2026-12-14. Since then, 1.2a-2 has added three files (`CredentialStore` and `SessionCredentialStore` in `mgui.datasources`, `PasswordDialog` in `mgui.interfaces.datasources`) and removed the `setDataSourceKey` command.
+This section and the next describe the code as surveyed on 2026-12-14. Since then, 1.2a-2 has added three files (`CredentialStore` and `SessionCredentialStore` in `mgui.datasources`, `PasswordDialog` in `mgui.interfaces.datasources`) and removed the `setDataSourceKey` command. 1.2a-3 has removed the ODBC driver: `mgui.datasources.odbc`, with its one class, and `jdbc_odbc.driver`.
 
 
 | Where | Files | What it is |
