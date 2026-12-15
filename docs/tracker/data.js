@@ -208,7 +208,7 @@ window.TRACKER_DATA = {
       notes: "The licence questions are settled first. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
 
     // ---------- Phase 2: safety net ----------
-    { id: "2-1", phase: 2, section: "2", title: "Test setup: JUnit 5 in each module, and a folder of small sample files", status: "open", needs: ["1.3-3"], effort: 1,
+    { id: "2-1", phase: 2, section: "2", title: "Test setup: JUnit 6 in each module, and a folder of small sample files", status: "open", needs: ["1.3-3"], effort: 1,
       notes: "Only sample files whose licence allows sharing go into the repository.", ref: "plan.md#direction-draft-phases" },
     { id: "2-2", phase: 2, section: "2", title: "Convex hull: tests with known right answers", status: "open", needs: ["2-1"], effort: 1,
       notes: "Expected hulls computed independently, e.g. with SciPy's Qhull.", ref: "plan.md#direction-draft-phases" },
