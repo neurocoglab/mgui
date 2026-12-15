@@ -117,6 +117,8 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Test the test.** A test that finds no differences proves nothing unless it *could* find one.
   - So plant a known fault and check that the test catches it. This is the idea behind *mutation testing*, which tools can automate.
   - Here, masking a single pixel in the old version showed up as 26 differences.
+- **Here again (1.2-6): replacing a library.** HDF Java and its native files read MINC volumes; jHDF and a small netCDF reader replace them. Both readers read 36 files six ways each, and every one of the 422 reported lines matched but one, which turned out to be a quirk of the old HDF4 library. The test also caught a real difference during the work: an old object that the old library let ModelGUI read after closing its file.
+  - The files mixed real data (the ICBM 2009 templates, the CerebrA atlas) with synthetic variants made to reach paths that real files don't: other data types, dimension orders, record layouts, missing attributes. A test is only as good as the cases it covers.
 
 ### Libraries come from a package repository, not from the history
 - **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
@@ -361,6 +363,16 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Why normalise first.** `folder/a/../../x` starts with `folder/` as text, but leads outside it. Java's `Path.normalize()` removes the `..` steps, so the check sees where the path really goes.
 - **Here (1.5-6).** ModelGUI unpacked compressed shape models (`.smodz`) by writing each file to the folder plus the name stored in the archive. A crafted archive with a name such as `../../file` could write that file anywhere the user can, for example where it would run at the next login. Since 2026-12-15 every extracting function refuses such a name, and stops.
 - **Why it matters more later.** The planned web features bring in names from other people's servers, which need the same check.
+
+### Feed a parser broken files ("fuzzing")
+- **What it is.** A *parser* turns bytes from a file into data structures. Fuzzing feeds it many files with random damage, and watches for anything worse than a clean error: a crash, a hang, running out of memory. Tools such as AFL and Jazzer automate it, guided by which code each input reaches.
+- **Why.** A file can come from anywhere. In C, a parser bug on a crafted file can overwrite memory, and attackers use that: the HDF5 C library that ModelGUI 1.0.32 used has published bugs of exactly this kind. In Java, the same bug ends in an exception, but a size read from the file can still make the program allocate gigabytes or loop for ever.
+- **Here (1.2-6).** ModelGUI's new netCDF reader checks every count and offset in a header against the file's length before using it. A short program then damaged the headers of two small MINC 1.0 files at random, 10,000 times, with a 256 MB heap. Every damaged file either read or failed with an `IOException`. Through the whole volume reader, 6,000 more took at most 130 ms each.
+
+### Keep the interface, change what's behind it (an adapter)
+- **What it is.** When a library is replaced, the code that used it can stay as it is if something new presents the old library's interface, built on the new one. That something is an *adapter*.
+- **Why.** The code that used the library is then unchanged, so its behaviour can't have changed, and a reviewer reads a small diff. Cleaning up the interface can come later, as its own change.
+- **Here (1.2-6).** `MincVolumeMetadata` used HDF Java's groups, datasets and attributes, and HDF Java's habits: members in name order, values always as arrays, unsigned numbers in signed types. `MincFile` gives it the same, read by jHDF or by the netCDF reader. Its diff is the imports, how the file is opened, and two lines that close it. Phase 2 can then give MINC reading a cleaner design, with tests.
 
 ### Test with stand-ins ("test doubles")
 - **What it is.** To test code that talks to something you can't or don't want to use in a test, such as a database server or a person at a dialog, replace that thing with a small stand-in that behaves in a known way. Stand-ins are called *test doubles*. A *stub* gives fixed answers; a *fake* is a simple working version; a *mock* also checks how it was called.

@@ -52,7 +52,7 @@ All seven were confirmed as recommended on 2026-12-03. The repository lives at `
 | D3 | Build tool | **Maven**, with the Maven wrapper (`mvnw`) committed | It is declarative and conventional, Eclipse imports it natively, and nothing needs installing because the wrapper downloads Maven. Reconfirmed on 2026-12-08 with the features under consideration in mind ([concepts](concepts.md#maven-not-gradle)). |
 | D4 | Java version | **OpenJDK 21 LTS** as the target, e.g. Eclipse Temurin, with CI also run on 25 LTS. Not Oracle's JDK builds (confirmed 2026-12-04). | Java3D and JOGL are widely used on 21. Moving to 25 later is trivial. JDK 17, already installed, works for the first steps. OpenJDK builds are free for any use, and may be bundled with ModelGUI; Oracle's terms are not ([concepts](concepts.md#openjdk-not-oracles-jdk)). |
 | D5 | Version and naming | `2.0.0-SNAPSHOT`. **Keep the `mgui.*` package names** for now. | 2.0 signals the reorganization. Renaming packages would touch every file for no functional gain, so it is deferred. |
-| D6 | Library versions in phase 1 | **The same versions as today** wherever they are on Maven Central, then upgrade one at a time in later phases. Exception: Java3D and JOGL must move to 1.7.2 and 2.6.0. | Keeps "it builds" separate from "it behaves differently". |
+| D6 | Library versions in phase 1 | **The same versions as today** wherever they are on Maven Central, then upgrade one at a time in later phases. Exceptions: Java3D and JOGL must move to 1.7.2 and 2.6.0, and Commons Lang 3 to 3.22.0, which jHDF needs (2026-12-15). | Keeps "it builds" separate from "it behaves differently". |
 | D7 | GitHub | Create a new repository, e.g. `neurocoglab/mgui`. Archive the three old repositories, with a pointer in their READMEs, right after the new one goes public (changed 2026-12-08 from "once the new one builds"). | The old history stays readable, and there is one place for issues. The 13 open issues would move over. Waiting for the build gained nothing: the old repositories don't build on current Java either. |
 
 ---
@@ -125,7 +125,7 @@ Make each item its own commit, so any one can be reverted.
   - Open: the 1.0.32 bundle has a few assets that were never committed (see [plan.md](plan.md#open-decisions)).
 - [x] **MINC in one place:** the volume classes joined mgui-neuro's existing `mgui.io.foreign.minc` package, next to the MINC surface and transform I/O.
   - MINC is now registered like any other format, and there is no separate mgui-minc module.
-  - mgui-neuro now needs the HDF5 library (see 1.2).
+  - mgui-neuro now needs the HDF5 library (see 1.2). Since 2026-12-15 it reads MINC in pure Java (1.2-6).
   - The two test programs wait in `mgui-neuro/src/test/java/tests/`.
 - [x] Apply the known fixes, each as its own commit. The repository now compiles with JDK 17's `javac`: 1,282 files, 0 errors.
   - the init-line split
@@ -176,7 +176,7 @@ Make each item its own commit, so any one can be reverted.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
-- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4, done), `mgui-security` (replaced in 1.2a-2, done) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
+- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4, done), `mgui-security` (replaced in 1.2a-2, done) and HDF Java (1.2-6, done on 2026-12-15). Found on 2026-12-14; the tracker had shown the POMs as ready.
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|
@@ -190,11 +190,11 @@ Notes on the table:
 | `sgt_v30.jar` (NOAA plots) | core 10 | **Removed** on 2026-12-14, with the two plot types it drew. Its licence adds conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)). ModelGUI gets its own plotting code later. |
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
-| `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `obj` (javagl) | 1–3 files each | Central, same versions |
+| `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `obj` (javagl) | 1–3 files each | Central, same versions, except `commons-lang3` at 3.22.0, which jHDF needs (1.2-6) |
 | `jarchivelib-0.6.0` | core 1 method, which nothing called | **Removed** on 2026-12-15 (1.5-6), with the method. It extracts archives without checking their file names, the bug 1.5-6 fixed in ModelGUI's own code, and it bundled a second copy of Commons Compress (1.8). |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. Its one user is the Excel export of data tables (found 2026-12-14). In 1.0.32 the `.xlsx` export fails, because POI's `xmlbeans` isn't in the bundles; from Central, POI brings it, which fixes the export (found 2026-12-15). |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
-| `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
+| `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | **Replaced** on 2026-12-15 (1.2-6): pure-Java **jHDF** 0.16.0 (`io.jhdf`) reads MINC 2.0, and ModelGUI's own reader reads MINC 1.0 (netCDF). No native files are needed. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
 | `mgui-security.jar` | core 7 | **Replaced** on 2026-12-15 (1.2a-2): ModelGUI asks for database passwords when it connects. It is not vendored, because it contains public keys. |
 | `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Kept**, at current versions from Central (1.2a-4), after the Maven build. MySQL's driver class has a new name, and its licence is [question 6](../THIRD-PARTY.md#open-licence-questions). |
@@ -228,6 +228,14 @@ Notes on the table:
   - Its one use was `VolumeFunctions.getOverlayImage`. Nothing called it: not the code, the init files or the pipeline libraries.
   - Run with JAI, it never overlaid anything. With one or two images it returns an input unchanged, and with none it throws. With three or more it throws too, because JAI's "overlay" fails on ModelGUI's colour model. So the method was removed, not ported to Java 2D as planned: a port would have copied a method that doesn't work.
   - Built without `jai_core` and `jai_codec`, the classes match the previous build's. The one difference in the code is the missing method; only recorded line numbers moved otherwise. The application starts and closes as before.
+- [x] Read MINC volumes without HDF Java's native files (1.2-6). **Done** on 2026-12-15:
+  - **MINC 1.0 too.** The old reader also read MINC 1.0 files, which are netCDF, through HDF Java's HDF4 library. jHDF reads only HDF5, so a small netCDF reader in ModelGUI's MINC package keeps them readable (`MincNetcdfFile`). It reads only the classic format, as HDF4 did. Found while testing; the tracker had said ModelGUI doesn't read MINC 1.0.
+  - **The class's logic is unchanged.** `MincFile` presents a file the way HDF Java did: members in the same order, attribute values as one-dimensional arrays of the same types, unsigned integers in the signed type of their size, and the same hyperslab selection. `MincVolumeMetadata` changed only in how it opens and closes the file. Its old bugs are in phase 2 (2-16 to 2-19).
+  - **Equivalence test** ([concepts](concepts.md#pin-the-behaviour-before-changing-code-characterisation-tests)): the old reader, with the 1.0.32 bundle's native files, and the new one read 36 files, each six ways. The files: the ICBM 2009 linear templates as MINC 2.0 and as MINC 1.0, the CerebrA atlas (MINC 2.0, float), and 25 synthetic variants of other types, orders and layouts. All 422 reported lines are the same, including the old errors, but for one value: in a MINC 1.0 file whose last record ends mid-way through a 4-byte word, HDF4 read the file's last value as 0.
+  - **The netCDF reader reads untrusted files.** Every count and offset in the header is checked against the file's length before anything is allocated. Of 10,000 files with corrupted headers, read with a 256 MB heap, each either read or failed with an `IOException` ([concepts](concepts.md#feed-a-parser-broken-files-fuzzing)).
+  - The file is now closed after a volume is read; it was left open. Reading is faster than before: 25 s instead of 42 s for the MINC 2.0 test files, as the new reader keeps the chunks around the slice being read.
+  - **Commons Lang 3 moves from 3.2 to 3.22.0,** an exception to D6: jHDF needs 3.5 or later. ModelGUI's one use, `StringUtils` in one file, compiles to the same bytecode. jHDF also brings SLF4J, Compress-LZF and lz4-java ([THIRD-PARTY.md](../THIRD-PARTY.md#libraries)). With no SLF4J provider, it prints a 3-line warning once; 1.3 decides whether to add `slf4j-nop`.
+  - Built without the five `jhdf*.jar`, only `MincVolumeMetadata` changed among the existing classes. The application starts and closes as before. The test tool `Hdf5Tests` prints HDF5 files with jHDF; its HDF4 and write modes are gone.
 
 ### 1.2a Keep the database data sources (decided 2026-12-15)
 Their removal was decided on 2026-12-03 and reversed on 2026-12-15: they stay, and only their password code is replaced. [data-sources.md](data-sources.md#why-they-stay) explains why.
@@ -262,7 +270,7 @@ mgui/                      ← repository root (the base folder)
 ├─ mgui-core/              jar: src/main/java, src/main/resources (icons, *.p2d, …)
 ├─ jung/                   jar: the JUNG 2.0.1 fork (neurocoglab/jung), imported with history
 ├─ jeplite/                jar: JEP Lite 0.8.7a, an expression parser, with ModelGUI's changes
-├─ mgui-neuro/             jar, depends on core (+ HDF5 for MINC)
+├─ mgui-neuro/             jar, depends on core (+ jHDF for MINC)
 ├─ mgui-exec/              the application: entry point, launchers, runtime assets (init/, cmaps/, …); depends on core and neuro
 ├─ third-party/            vendored jars as a file-based Maven repository
 └─ docs/
@@ -322,7 +330,7 @@ mgui/                      ← repository root (the base folder)
   4. Change a colour or transparency attribute; both windows update.
   5. Load vertex data and apply a colour map.
   6. Save the workspace, restart and load it again.
-  7. Load a MINC volume. This checks the HDF5 library.
+  7. Load a MINC volume. This checks the pure-Java MINC readers (1.2-6).
 - [ ] Run the checklist on Windows, then on macOS (Apple Silicon is the most likely to have problems) and Linux.
 - [x] Remove the pipeline processes that can't run, and the duplicate `minc-tools` library (decided 2026-12-14, [open decisions](plan.md#open-decisions)). **Done** on 2026-12-14:
   - 40 Java processes named classes that exist nowhere. 19 were in `image.proclib` and `mgui_civet.proclib`, which keep their other entries. Five libraries had nothing else, and are gone: `fsl.proclib` (`mgui-fsl`), `mgui-core.proclib`, `mgui_adni.proclib`, `mgui_fsl.proclib` and `mgui_stats.proclib`.
@@ -365,7 +373,7 @@ mgui/                      ← repository root (the base folder)
 |---|---|
 | Java3D 1.7.2 / JOGL 2.6.0 misbehaves on modern JDKs: HiDPI scaling on Windows, threading on macOS | This is the first task of 1.4. Fallback: temporarily stay on JDK 17 with the current JOGL. |
 | A removal takes away a feature someone still uses | Each removal in phase 1 is decided with you, and the CHANGELOG records it; the 1.0.32 release keeps the old features. The data sources, once due to go, stay (2026-12-15) |
-| HDF5 natives are old (2.10.1) and missing for Apple Silicon | Switch to jHDF in 1.2. Fallback: MINC volumes are unavailable where the natives are missing. Later candidate: **jHDF** (`io.jhdf`), a pure-Java HDF5 reader that needs no native files. MINC2 is HDF5-based. |
+| HDF5 natives are old (2.10.1) and missing for Apple Silicon | **Resolved** on 2026-12-15 (1.2-6): MINC volumes are read in pure Java, with jHDF and ModelGUI's own netCDF reader. |
 | Licence problems in vendored jars | Covered by `THIRD-PARTY.md` (1.2) before the first public pre-release |
 | Classes loaded by name that compile fine but are missing | The init-file check (1.3) |
 | git and OneDrive sync conflicts | Decision D2 |

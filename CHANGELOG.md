@@ -20,11 +20,14 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
   - A password typed in the data-source or driver dialogs is remembered the same way. The dialogs no longer show stored passwords.
   - A data source with a login but no stored password used to connect without the login. It now asks for the password; leave it empty to connect with no password.
   - The `setDataSourceKey` init command, which set the key for stored passwords, is gone. The shipped init files had it commented out, and an init file that still uses it starts as before.
+- **MINC volumes are read in pure Java,** both MINC 2.0 and MINC 1.0. ModelGUI no longer needs the HDF library's native files (`bin/amd64` and `bin/i586` in 1.0.32), so MINC volumes can be read on every platform Java runs on, including Macs with Apple silicon. The values read are the same.
+  - ModelGUI closes a MINC file once it has read the volume; it used to leave it open.
 
 ### Fixed
 - A bug in the surface input dialog (2024).
 - Creating or deleting a database through a driver with no stored password failed with an error (a `NullPointerException`). ModelGUI now asks for the password.
 - The `minc-tools` pipeline library lists all 11 of its processes on every system. Two files declared it, and which one was used depended on the order the system listed them. On Windows, `mincaverage`, `minccalc` and `mincconvert` were missing.
+- In a MINC 1.0 volume stored as netCDF records, which is rare, the file's very last value could be read as 0. It is now read as stored.
 
 ### Removed
 None of this was used by the application:
@@ -50,6 +53,7 @@ The two plot types, Multiline Plot and XY Scatter Plot, are removed, with the Pl
 - The key files, and two stored passwords, are removed from the repository and its history.
 - Opening a compressed shape model (`.smodz`) can no longer write files outside its temporary folder. In 1.0.32 and earlier, a crafted archive with a file name such as `../../file` could write that file anywhere the user can write ("Zip Slip"). ModelGUI now stops extracting at such a name and reports an error. The same check covers its other archive functions. Found by code scanning (2026-12-15).
   - Only open `.smodz` files from people you trust with 1.0.32 and earlier.
+- MINC files are no longer read by the HDF5 and HDF4 C libraries that came with 1.0.32 (versions 1.8.12 and 4.2.9, from 2013). Security bugs in how HDF5 1.8 reads crafted files have been published since, some of them heap overflows (for example CVE-2016-4330 and CVE-2018-13872). ModelGUI now reads MINC files with Java code, where such a bug can't overwrite memory.
 
 ## [1.0.32] - 2022-02-15
 

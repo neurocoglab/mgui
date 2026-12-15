@@ -24,7 +24,7 @@ ModelGUI runs on OpenJDK, for example Eclipse Temurin. OpenJDK is under the GPL 
 
 ## Libraries
 
-The versions are those of the 1.0.32 release. OSP is in [third-party/](third-party/README.md), with its licence file, and JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
+The versions are those of the 1.0.32 release, unless the table says otherwise. OSP is in [third-party/](third-party/README.md), with its licence file, and JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
 
 | Library | Version | Licence | Fits GPLv3? |
 |---|---|---|---|
@@ -36,15 +36,18 @@ The versions are those of the 1.0.32 release. OSP is in [third-party/](third-par
 | Foxtrot | 4.0 | BSD | Yes |
 | Open Source Physics (`osp.jar`) | a build dated 2009-07-17 | GPL 2 or later | Yes. Its source is **open** (5) |
 | JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
-| Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.2, 3.2 | Apache 2.0 | Yes |
+| Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.22.0, 3.2. Lang 3 was 3.2 in 1.0.32: jHDF needs 3.5 or later (2026-12-15) | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML | 3.10.1 | Apache 2.0 | Yes |
 | MySQL Connector/J | 5.1.7 | GPL 2 with Oracle's exception for open-source software (the jar holds no licence file) | To check: **open** (6) |
 | PostgreSQL JDBC driver | 9.0-801 | BSD | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
 | Obj (de.javagl) | 0.3.0 | MIT | Yes |
-| HDF Java (`jhdf*.jar`), for MINC volumes | 2.10.1 | BSD-style, The HDF Group (text not yet checked) | Yes. Phase 1.2 replaces it with jHDF. |
+| jHDF (`io.jhdf:jhdf`), for MINC 2.0 volumes | 0.16.0 | MIT | Yes |
+| SLF4J API, through jHDF | 2.0.20 | MIT | Yes |
+| Compress-LZF, through jHDF | 1.2.1 | Apache 2.0 | Yes |
+| lz4-java, through jHDF | 1.14.1 | Apache 2.0 | Yes. Its jar also holds native files, which jHDF doesn't use: it asks for the pure-Java implementation |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; HDF Java and its native files, replaced by jHDF and ModelGUI's own reader for MINC 1.0, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -57,7 +60,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Jama | Central: `gov.nist.math:jama:1.0.2` | Same classes |
 | collections-generic | Central: `net.sourceforge.collections:collections-generic:4.01` | Identical |
 | Foxtrot | Central: `foxtrot:foxtrot-core:4.0` | Same classes |
-| Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical |
+| Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical. Lang 3 moves to 3.22.0 for jHDF (below) |
 | POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1 (which brings `poi-ooxml-schemas`) | Identical |
 | MySQL Connector/J, PostgreSQL JDBC driver | Central, at current versions (1.2a-4) | Not checked by checksum: the build adds current versions, because those of 2008 and 2010 have published vulnerabilities. No code compiles against them; ModelGUI loads them by name. |
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
@@ -66,7 +69,8 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Open Source Physics | `third-party/`: `org.opensourcephysics:osp:20090717` | Not on Central: no jar with the same checksum, and none by name. Vendored on 2026-12-14. It goes in phase 2, with the dynamic-model simulations. |
 | SGT | not needed | Not on Central. Vendored on 2026-12-14, and removed the same day, with the two plot types it drew. |
 | Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
-| HDF Java | not needed | Not on Central. Replaced by pure-Java jHDF (`io.jhdf:jhdf`, 0.16.0 at the time), in phase 1.2. |
+| jHDF, and what it needs | Central: `io.jhdf:jhdf:0.16.0`, which brings `org.slf4j:slf4j-api:2.0.20`, `org.apache.commons:commons-lang3:3.22.0`, `com.ning:compress-lzf:1.2.1` and `at.yawk.lz4:lz4-java:1.14.1` | Checked by checksum on 2026-12-15 (1.2-6) |
+| HDF Java | not needed | Not on Central. Replaced on 2026-12-15 (1.2-6) by jHDF, for MINC 2.0, and ModelGUI's own reader for MINC 1.0, which is netCDF. |
 | Java Advanced Imaging | not needed | Central has its POMs, without jars. Its one use was a method nothing called, removed on 2026-12-14. |
 | jarchivelib | not needed | Central has `org.rauschig:jarchivelib:0.6.0`, with the same classes. Its one use was a method nothing called, removed on 2026-12-15. Version 0.6.0 extracts archives without checking their file names ("Zip Slip"), and bundles its own copy of Commons Compress. |
 
