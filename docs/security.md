@@ -60,6 +60,7 @@ They come from the problems above, and apply to any secret ModelGUI handles from
   - TLS to the database server, with the server's certificate checked
   - accounts with only the rights they need, never `root`
 - **Keep secrets out of the repository automatically:** `.gitignore`, plus GitHub's secret scanning and push protection, on since 2026-12-08.
+- **Check the code automatically:** GitHub's code scanning (CodeQL) looks for security bugs in every pull request, on since 2026-12-15 ([github.md](github.md#code-scanning-on-since-2026-12-15)).
 - **Keep dependencies current:** automated alerts (Dependabot) flag libraries with known vulnerabilities.
 
 ## The design for phase 1.2a (adopted 2026-12-15)

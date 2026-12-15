@@ -283,6 +283,18 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Report security problems privately
 - **What it is.** `SECURITY.md` asks people to report a vulnerability privately, not in a public issue. The maintainer fixes it, and only then is it published, as a security advisory. This is called *coordinated disclosure*.
 - **Why.** A public report tells attackers about the problem before users can install the fix.
+- **The same goes for problems the project finds itself,** for example through code scanning. The public docs and the tracker say that there is one, and when it will be fixed; its details are published with the fix, in the CHANGELOG's Security section.
+
+### Static analysis: finding bugs without running the code
+- **What it is.** A tool reads the source code, without running it, and flags code that looks like a known kind of bug. Compiler warnings are a simple form. GitHub's *code scanning* runs a thorough one, CodeQL: it turns the code into a database, then runs queries over it, each written for one kind of bug.
+- **Following the data.** Many security queries trace data from a *source* an attacker could control to a *sink* where it can do harm: an SQL statement, a file path, an XML parser. Data that reaches a sink without being checked raises an alert. This is called *taint tracking*.
+  - Which sources count is the *threat model*. GitHub's default counts only data from a network; the other choice adds local sources, such as files.
+  - The right choice follows what the program reads, and that changes. Today ModelGUI mostly reads files the user opens, so adding local sources may suit it, at the cost of more alerts. But it is meant to become web-enabled, fetching data and reading remote streams, and then much of what it reads comes from a network.
+- **An alert is a lead, not a verdict.** Some are real bugs; some are false alarms, or risks that don't apply here. Each one is looked at (*triaged*): fixed, or dismissed with a reason that GitHub keeps.
+- **Why on every pull request.** A new problem is flagged on the lines that bring it in, while they are fresh, instead of years later.
+- **Here (2026-12-15).** Code scanning was turned on with GitHub's default setup ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts:
+  - 3 point to a security bug, fixed in phase 1 (1.5-6) and described then, as [above](#report-security-problems-privately).
+  - 35 flag `x += y` where `y` is the wider type, such as a `double` added to a `float`. Java converts the result back silently, so it can lose precision or overflow, which is why CodeQL rates them highly. In geometry code that works in `float`, it is usually deliberate. Phase 2 looks at each one: writing the cast out changes nothing in the compiled code, but says it is meant.
 
 ## Planning the work
 
