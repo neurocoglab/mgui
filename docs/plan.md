@@ -54,7 +54,7 @@ Each phase leaves a working application behind it.
 ## Features under consideration
 Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled. CSV and Excel data sources go ahead in phase 2 (decided 2026-12-15). Several could be plugins, so that users can put together their own configuration.
 - **Command-line utilities**, for work without the GUI.
-- **Web functionality:** fetch and push data, atlases and other assets.
+- **Web functionality:** fetch and push data, atlases and other assets, and read remote streams.
 - **Pipeline and project support.** Core's `mgui.pipelines` is a starting point.
 - **Plugins** for custom configurations. They build on phase 3, where each module registers its own parts through `ServiceLoader`.
 - **VolumeViewer:** a simplified neuroimage viewer, already written on mgui-core, with mgui as its framework.
@@ -76,6 +76,7 @@ What they mean for the plan:
 - **Phases 3 and 4** make core usable as a framework, by VolumeViewer and by plugins. Their designs should allow for both.
 - **Phase 4's renderer interface** should allow for plot renderers, in 2D and 3D windows.
 - **Web functionality** will handle logins and tokens, so it follows the principles in [security.md](security.md#principles-for-modelguis-security).
+  - It also makes network data one of ModelGUI's main inputs. Code scanning treats that data as untrusted, so its alerts on the new code matter, and its threat model should be checked again then ([github.md](github.md#code-scanning-on-since-2026-12-15)).
 
 ## Timetable
 Suggested 2026-12-08. The action items, their status, dependencies and estimates are in the [tracker](tracker/index.html). It is online at https://neurocoglab.github.io/mgui/tracker/, or open `docs/tracker/index.html` from a clone in a browser. It projects the dates below from the estimates, and shows when the projection drifts from the targets.

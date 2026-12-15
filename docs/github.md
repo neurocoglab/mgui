@@ -54,7 +54,9 @@ CodeQL, GitHub's static analysis, reads the code without running it and raises a
   - It needs no build: CodeQL reads the Java sources directly (build mode `none`), so it works before the Maven build. Until the POMs list the libraries (1.3), it can't see their classes, and understands calls into them less well.
   - It runs on every push to `main`, on every pull request into `main`, and once a week. The weekly run applies CodeQL's newest queries to code that hasn't changed.
   - **Queries:** the `default` suite, which gives few false alarms. The `security-extended` suite adds more queries, with more false alarms.
-  - **Threat model:** `remote`. Only data from a network counts as untrusted. ModelGUI is a desktop program that mostly reads files the user opens. The `local` threat model would count those too, and find more, with more noise: worth a look once the first alerts are dealt with.
+  - **Threat model:** `remote`. Only data from a network counts as untrusted.
+    - Today ModelGUI mostly reads files the user opens. The other choice, `remote and local`, would count those too, and find more, with more noise: worth a look once the first alerts are dealt with.
+    - ModelGUI is meant to become web-enabled: fetching data and atlases, and reading remote streams ([plan.md](plan.md#features-under-consideration)). Network data then becomes one of its main inputs, so the `remote` checks matter more as that work lands. Keep them in either choice.
 - **On a pull request** it adds a check, "CodeQL", and marks new alerts on the lines changed. Passing it isn't required to merge yet (1.5-4).
 - **Alerts** are listed on the Security tab. Each one is fixed, or dismissed with a reason, which GitHub keeps.
 - **The first scan** (2026-12-15, CodeQL 2.27.7, 76 queries, under 3 minutes) raised 38 alerts:
