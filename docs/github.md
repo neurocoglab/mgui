@@ -4,7 +4,7 @@ Status: 2026-12-08. The settings live on GitHub, not in the repository, so this 
 
 ## Access
 - The repository is [neurocoglab/mgui](https://github.com/neurocoglab/mgui). The organisation is on the GitHub Team plan.
-- It is **private**, which here means visible to the organisation's 9 members: the organisation's base permission gives every member read access. Only the maintainer (admin) can write.
+- It is **public** since 2026-12-08: anyone can read it. Only the maintainer (admin) can write. Before then it was private, and visible to the organisation's 9 members through the organisation's base permission, which gives every member read access.
 - The organisation does not require two-factor authentication. That decision is postponed (2026-12-08): see [plan.md](plan.md#open-decisions).
 
 ## Rules for branches and tags (rulesets)
