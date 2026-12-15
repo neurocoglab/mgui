@@ -93,6 +93,9 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - The applet demos tied the build to the Applet API, which current JDKs deprecate for removal.
 - **Reachable from the app, too.** For features, the starting point is what a user can open. The Camino panel was commented out in every init file. The model panel was never opened by anything, but the network loader still builds on the models' classes, so those wait until phase 2.
   - **Check every way in.** Besides the init files, the pipeline libraries (`.proclib`) name classes to run. 1.0.32 loaded `camino.proclib` at startup, so Camino's programs appeared in the Pipelines panel. The release didn't include `camino.jar`, so none of them could run. Removing them (2026-12-14) took away a list entry, not a working feature, and the CHANGELOG says so.
+  - **For a large removal, delete in a scratch copy and compile first.** The compile errors list every file that needs editing, which a text search can only estimate.
+    - `git worktree add` makes the scratch copy: a second working folder of the same repository, on its own commit. Deleting files there leaves the branch alone, and `git worktree remove` throws it away.
+    - For the data sources (2026-12-14), the trial confirmed the 10 files a search had found, and added an 11th. `DataTypes` uses `DataSourceException`, from its own package, which needs no import, so the search for imports couldn't see it.
   - **Look before you port.** The plan was to rewrite JAI's one use, an image overlay, in Java 2D. Nothing called it, and run on test images it never overlaid anything: it returned an input unchanged or threw. Deleting it changed nothing a user could see. A port would have kept a broken method, and an equivalence test would have checked that the new version is broken in the same way.
   - **Compare the builds class by class.** Deleting a line, even an unused import, moves the line numbers a class file records for stack traces, so the class differs byte for byte. `javap -c` prints the bytecode without them, and shows whether the code itself changed.
 
@@ -316,3 +319,20 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Why keep them apart.** The gap between them is the news. A milestone projected after its target is slipping; one projected before it is ahead. If the targets moved with the projection, every milestone would always look on track, and the drift would be hidden.
 - **When the baseline does change.** When the plan changes, not when the estimates do: a change of scope (a subsystem dropped, a phase split), or of the time available (a different number of days a week). The plan's log then records the old and the new targets.
 - **What it decided here.** The last phase 0 tasks were done on 2026-12-08, and phases 2 and 3 were then projected a month ahead of their targets. The targets were kept: being ahead is what the tracker should show.
+
+### Record why a decision was made, so it can be revisited
+- **What it is.** A decision is written down with its reasons and its date: here, in the plan's log and in the document it concerns. Larger projects keep *architecture decision records* (ADRs), one short file per decision, for the same purpose.
+- **Why.** A decision rests on what was known when it was made. When one of its reasons stops holding, the decision deserves a second look. Without the reasons written down, nobody notices.
+- **What it changed here.** The database data sources were to be removed (2026-12-03), for two reasons: `mgui-security`'s published keys, and drivers from 2008 and 2010. On 2026-12-08 the keys turned out to be moot, but the removal stayed on the list. The survey for it (2026-12-14) prompted a second look, and the decision was reversed (2026-12-15): the data sources stay, and only the password code is replaced.
+- **Reversing is cheaper before the work is done.** The survey cost a little time and still serves as a map of the code. The removal itself would have cost more to undo.
+
+## Designing features
+
+### Save a file by writing a new one and swapping it in
+- **What it is.** To change a file, write the new version to a temporary file in the same folder. Then move it over the original in one step: in Java, `Files.move` with `ATOMIC_MOVE`. Keep the previous version as a backup.
+- **Why.** Writing over a file in place leaves it half-written if the program crashes, the disk fills up or the power fails part-way. A move within one folder happens completely or not at all, so the file is always either the old version or the new one.
+- **Here.** CSV and Excel files opened as data sources (2-11, 2-12) hold users' own data. Their tables are edited in a copy, in an in-memory database, and saving uses this pattern, with a backup. HSQLDB's text tables, which write into the CSV file directly, weren't chosen partly because a crash can leave the file half-written.
+
+### Test for failures that give no error
+- **What it is.** Some mistakes don't throw an exception: they just give an empty or wrong result. A test that checks only that nothing failed misses them. A good test uses data with a known answer, and checks that the answer comes back.
+- **Here.** In a test of a CSV driver (2026-12-15), ModelGUI's link query, `WHERE (label = '3')`, found nothing once `label` was declared a number. The key is quoted, so it is text, and text never equals a number. There was no error: in the app, the vertices would simply have got no values. So link columns stay text, and the tests for CSV and Excel data sources check that a link finds its values.

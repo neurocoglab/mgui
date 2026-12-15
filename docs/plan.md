@@ -22,13 +22,14 @@ Each phase leaves a working application behind it.
    - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
-   - Remove the database data sources, and `mgui-security` with them ([security.md](security.md)).
+   - Keep the database data sources, but replace their password code, `mgui-security`, which the build can't use (decided 2026-12-15, reversing 2026-12-03: [data-sources.md](data-sources.md#why-they-stay)).
    - ~~Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Remove SGT and its two plot types, whose licence doesn't fit the GPL (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
+   - Straight after the test setup, the first new feature: CSV and Excel files as data sources, for reading and writing, through an in-memory HSQLDB database (decided 2026-12-15; [data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
    - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
      - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
      - Divide-and-conquer returns part of its result in nested lists, which `getFacesToMesh` skips.
@@ -50,7 +51,7 @@ Each phase leaves a working application behind it.
    - Then build new features: see [Features under consideration](#features-under-consideration).
 
 ## Features under consideration
-Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14); none is scheduled yet. Several could be plugins, so that users can put together their own configuration.
+Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled. CSV and Excel data sources go ahead in phase 2 (decided 2026-12-15). Several could be plugins, so that users can put together their own configuration.
 - **Command-line utilities**, for work without the GUI.
 - **Web functionality:** fetch and push data, atlases and other assets.
 - **Pipeline and project support.** Core's `mgui.pipelines` is a starting point.
@@ -65,6 +66,9 @@ Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14); none is scheduled
   - The generic parts, such as choosing axis ticks, number formats, legends and SVG or PDF export, can be borrowed from other plotting libraries: as algorithms, or as libraries whose licences fit ([concepts.md](concepts.md#build-or-borrow)).
   - Stages: a design note before phase 4's renderer interface, so that it allows for plot renderers; the plot model and a Java 2D renderer, for plot windows and 2D sections, any time after phase 2; the 3D renderer after phase 5 chooses the backend.
   - Why not a charting library such as JFreeChart: it would serve plot windows well, but it can't place a plot in a section's own coordinates, nor in a 3D scene.
+- **Tables of data.** The database data sources stay (decided 2026-12-15).
+  - **CSV and Excel files go ahead** as data sources, for reading and writing (decided 2026-12-15), in phase 2 ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back. It also gives a local database without a server.
+  - Linking vertex data to tables could feed the plotting above.
 
 What they mean for the plan:
 - **The build:** they add modules and libraries, but no custom build logic, so Maven still fits (D3, reconfirmed: see [concepts.md](concepts.md#maven-not-gradle)). Reconsider at phase 6 if installers for several applications turn out clumsy.
@@ -81,7 +85,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-14, in days before the buffer: phase 0 under 1, phase 1 about 15, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 115 in all. The tracker has the current figures.
+**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 14, phase 2 about 18 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 119 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -103,11 +107,11 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 
 ## Open decisions
 - [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
-- [x] **mgui-security source:** found inside the jar. It is removed with the data sources (1.2a), and its problems are moot: it was experimental ([security.md](security.md#the-problems-are-moot-2026-12-08)).
+- [x] **mgui-security source:** found inside the jar. Phase 1.2a replaces it, as the data sources stay, and its problems are moot: it was experimental ([security.md](security.md#the-problems-are-moot-2026-12-08)).
 - [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung). It will be imported as a module (phase 1.2).
 - [x] **mgui-exec:** kept as the thin application module on top of core and neuro, rather than absorbed into core (2026-12-03). See [1.3](plan-phase-0-1.md#13-modules-and-build-files) and [concepts.md](concepts.md).
 - [x] **Scope:** which subsystems are still wanted? Decided on 2026-12-14:
-  - ~~data sources (JDBC databases)~~: **dropped** on 2026-12-03. They are removed in phase 1.2a, together with `mgui-security`.
+  - **Data sources (JDBC databases): kept** (2026-12-15). Dropped on 2026-12-03, but the main reason, `mgui-security`'s published keys, was moot from 2026-12-08, and users would lose working features. Phase 1.2a replaces only their password code ([data-sources.md](data-sources.md#why-they-stay)).
   - **Camino integration: dropped** in phase 1. Its panel is commented out in all three init files, so 1.0.32 can't reach it, and `camino.jar` (14 MB) need not be vendored. It could return as a plugin (phase 3). **Removed** on 2026-12-14, with its pipeline library, which listed Camino's programs but couldn't run them: 1.0.32 didn't include `camino.jar`.
   - **Videos: kept.** They are reachable, and write PNG frames with Java's own image library.
   - **Dynamic models and neuron components: the simulations go in phase 2.** Nothing opens the model panel, so simulations can't be run from the app. But the cortical network loader and the network graphs are built on these classes, so they stay through phase 1. Phase 2 separates what the networks use, then removes the simulation code, and Open Source Physics with it.
@@ -115,6 +119,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
   - Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14). Its phase is open.
+  - The database data sources stay, and CSV and Excel files become data sources in phase 2, through HSQLDB (both decided 2026-12-15).
 - [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
 - [ ] **Where do the files of `resources.modelgui.org` go?**
   - **Its host is settled** (2026-12-09): the maintainer's own server, from a folder of its own, over HTTPS with a Let's Encrypt certificate. Old addresses keep their paths, and HTTP redirects to HTTPS.
@@ -204,3 +209,6 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: JEP Lite is built from source, in `jeplite/`: Central's 0.8.7a source, with ModelGUI's changes rewritten from the old jar. Compiled with the kind of compiler that built the jar, it gives the same classes, and ModelGUI's build no longer needs `jeplite.jar` ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
 - 2026-12-14: Corrected the tracker. The Maven build (1.3-3) can't pass until JAI, `mgui-security` and HDF Java are gone, as none is on Central or in `third-party/`, so it now needs 1.2-4, 1.2a-2 and 1.2-6. jHDF (1.2-6) no longer waits for the build, and needs MINC2 sample files from you (1.2-14) ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
 - 2026-12-14: Dropped JAI (1.2-4). Its one use was a method that nothing called and that never worked, so it was removed rather than ported to Java 2D. The build no longer needs JAI's jars, and the classes are otherwise unchanged ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
+- 2026-12-14: Surveyed the data sources (1.2a-1), to plan their removal: 74 files, and 11 more that refer to them, checked by a trial deletion. 20 other files use only `DataType` and `DataTypes`. Apache POI's only user is the Excel export of data tables ([data-sources.md](data-sources.md)).
+- 2026-12-15: Decided to keep the database data sources (the maintainer), reversing 2026-12-03. The main reason for dropping them, `mgui-security`'s published keys, was moot from 2026-12-08; the old drivers can be upgraded; and users keep working features, such as linking vertex data to tables. Phase 1.2a now replaces `mgui-security` (1.2a-2), removes the ODBC driver, which couldn't load (1.2a-3), and adds current drivers after the Maven build (1.2a-4). What the feature becomes is decided with the other considered features ([data-sources.md](data-sources.md#why-they-stay)).
+- 2026-12-15: Decided that CSV and Excel files become data sources, for reading and writing (the maintainer). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back through ModelGUI's own export, keeping a backup. It comes in phase 2, straight after the test setup (2-9 to 2-12, about 3.25 days). A test of CsvJdbc found two things: a quoted key never matches a numeric column, so link columns stay text; and 1.0.32's `.xlsx` export fails, which the Maven build fixes ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).

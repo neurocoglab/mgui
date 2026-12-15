@@ -1,10 +1,10 @@
 # Security review: data-source credentials (`mgui-security`)
 
-Status: review, 2026-12-03. **Decision: the data sources are dropped, so this code is removed** (see the end). **Since 2026-12-08 its problems are moot**: see the next section. Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
+Status: review, 2026-12-03. **Decision: the data sources stay, and this code is replaced** (2026-12-15, reversing 2026-12-03: see the end). **Since 2026-12-08 its problems are moot**: see the next section. Linked from [plan.md](plan.md) and step 1.2 of [plan-phase-0-1.md](plan-phase-0-1.md).
 
 ## The problems are moot (2026-12-08)
 - **`mgui-security` was experimental.** The maintainer confirms that it was never used to protect real credentials. Its published keys and passwords unlock nothing that matters.
-- **So nothing needs doing.** No password needs changing, and nothing published needs taking back. The data-source code still goes in phase 1.2a, as decided.
+- **So nothing needs doing.** No password needs changing, and nothing published needs taking back. The code is still replaced in phase 1.2a, because the Maven build can't use it.
 - **The review stays as a record** of what to avoid. Its [principles](#principles-for-modelguis-security) are the basis for ModelGUI's security from here on.
 
 ## What the code does today
@@ -62,19 +62,20 @@ They come from the problems above, and apply to any secret ModelGUI handles from
 - **Keep secrets out of the repository automatically:** `.gitignore`, plus GitHub's secret scanning and push protection, on since 2026-12-08.
 - **Keep dependencies current:** automated alerts (Dependabot) flag libraries with known vulnerabilities.
 
-## Proposed design (not needed now; kept for reference)
+## The design for phase 1.2a (adopted 2026-12-15)
+Proposed on 2026-12-03 and kept for reference while the data sources were due to go. Now that they stay, it replaces `mgui-security` (1.2a-2).
 - **A small `CredentialStore` interface in core:** get, store or forget the password for one data source. Two implementations:
-  - `SessionCredentialStore` (default): asks for the password when connecting and remembers it in memory until the program exits.
-  - `KeyringCredentialStore` (optional): saves it in the operating system's store, for example through the `java-keyring` library. Check that it is still maintained when this is built.
-- **Data-source files keep the URL and login, never a password.**
+  - `SessionCredentialStore` (default, in 1.2a-2): asks for the password when connecting and remembers it in memory until the program exits.
+  - `KeyringCredentialStore` (optional, later if wanted): saves it in the operating system's store, for example through the `java-keyring` library. Check that it is still maintained when this is built.
+- **Data-source files and driver files keep the URL and login, never a password.**
 - **Old stored passwords are not migrated:** you re-enter them once. They are exposed already, so migrating them would carry no benefit.
 - **Delete:**
-  - `StringEncrypter`, `SecurityFunctions` and `GenerateDataSourceKey`
+  - the jar itself, with all four classes
   - the `setDataSourceKey` init command
-  - the jar itself
-- **Upgrade the JDBC drivers** and turn on TLS by default.
+- **Upgrade the JDBC drivers** and turn on TLS by default (1.2a-4, once the Maven build exists).
 
-## Decision (2026-12-03)
-- **The database data sources are dropped.** The data-source subsystem and this code are removed together in phase 1.2a, and the JDBC drivers go with them.
-- The proposed design above stays here for reference, in case ModelGUI ever needs to handle credentials again. The principles apply to any secret it handles in future.
+## Decisions
+- **2026-12-03: the database data sources are dropped,** and this code with them. **Reversed** on 2026-12-15.
+- **2026-12-15: the data sources stay,** and this code is replaced by the design above. The main reason for dropping them, the published keys, was moot from 2026-12-08, and the old drivers can be upgraded ([data-sources.md](data-sources.md#why-they-stay)).
+- The principles apply to any secret ModelGUI handles.
 - **The jar is not vendored.** Committing it would publish the keys again.

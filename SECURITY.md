@@ -17,4 +17,4 @@ ModelGUI is maintained in spare time, so a reply may take a while, but every rep
 
 ## Known issues
 
-- **Stored database passwords (1.0.32 and earlier).** The encryption of data-source passwords was experimental, and was never used to protect real credentials. Its key is published with the program, so it offers no protection: don't rely on it. The database data sources are being removed. See [docs/security.md](docs/security.md).
+- **Stored database passwords (1.0.32 and earlier).** The encryption of data-source passwords was experimental, and was never used to protect real credentials. Its key is published with the program, so it offers no protection: don't rely on it. The revision replaces it: ModelGUI will ask for a database password when it connects, and keep it only in memory. See [docs/security.md](docs/security.md).
