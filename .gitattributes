@@ -11,6 +11,11 @@ mvnw     text eol=lf
 *.bat    text eol=crlf
 *.cmd    text eol=crlf
 
+# Text files that the build copies into the jars are checked out with LF on
+# every system, so the same commit gives the same jars everywhere.
+pom.xml                  eol=lf
+/*/src/main/resources/** eol=lf
+
 # Diff headers name the enclosing method or section.
 *.java   text diff=java
 *.html   text diff=html
