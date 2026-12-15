@@ -110,7 +110,7 @@ window.TRACKER_DATA = {
       notes: "Postponed on 2026-12-08; about 0.25 days when taken up. It protects every repository in the organisation, but GitHub removes members who haven't set it up: warn the 8 other members first.", ref: "github.md" },
     { id: "dec-scope", phase: 1, section: "dec", type: "decision", title: "Which subsystems stay: dynamic models and neuron components, Camino integration, videos?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.03,
       notes: "Camino goes in phase 1 (1.2-10); videos stay; the dynamic-model simulations go in phase 2, with OSP (2-8).", ref: "plan.md#open-decisions" },
-    { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the password code is replaced (1.2a-2)?", status: "done", doneOn: "2026-12-15", pr: 53, effort: 0.1, spent: 0.03,
+    { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the password code is replaced (1.2a-2)?", status: "done", doneOn: "2026-12-15", pr: 53, effort: 0.1, spent: 0.02,
       notes: "Turned on on 2026-12-15, once the password code was replaced: GitHub's default setup, on every pull request, every push to `main` and weekly. The first scan raised 38 alerts: 3 for a security bug (1.5-6) and 35 narrowing conversions (2-13).", ref: "github.md#code-scanning-on-since-2026-12-15" },
     { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "open", effort: 0.25,
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
