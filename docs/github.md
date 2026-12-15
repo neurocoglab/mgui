@@ -51,7 +51,7 @@ While the repository was private, secret scanning and code scanning would have b
 CodeQL, GitHub's static analysis, reads the code without running it and raises an alert for code that looks like a known kind of bug, security bugs above all ([concepts.md](concepts.md#static-analysis-finding-bugs-without-running-the-code)). It is free for public repositories.
 - **GitHub's default setup:** GitHub keeps the configuration, so there is no workflow file in the repository. It is changed in the repository's settings, under code scanning.
   - It analyses the Java code (CodeQL's `java-kotlin`), the only language it found.
-  - It needs no build: CodeQL reads the Java sources directly (build mode `none`), so it works before the Maven build. Until the POMs list the libraries (1.3), it can't see their classes, and understands calls into them less well.
+  - It needs no build: CodeQL reads the Java sources directly (build mode `none`). It asks Maven for the libraries the POMs list, so it sees their classes and understands calls into them. That started with the POMs (1.3-3): #56's scan ran the Maven wrapper and found every library, OSP from `third-party/` included. Before, it saw only ModelGUI's own sources.
   - It runs on every push to `main`, on every pull request into `main`, and once a week. The weekly run applies CodeQL's newest queries to code that hasn't changed.
   - **Queries:** the `default` suite, which gives few false alarms. The `security-extended` suite adds more queries, with more false alarms.
   - **Threat model:** `remote`. Only data from a network counts as untrusted.
