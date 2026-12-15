@@ -319,3 +319,9 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Why keep them apart.** The gap between them is the news. A milestone projected after its target is slipping; one projected before it is ahead. If the targets moved with the projection, every milestone would always look on track, and the drift would be hidden.
 - **When the baseline does change.** When the plan changes, not when the estimates do: a change of scope (a subsystem dropped, a phase split), or of the time available (a different number of days a week). The plan's log then records the old and the new targets.
 - **What it decided here.** The last phase 0 tasks were done on 2026-12-08, and phases 2 and 3 were then projected a month ahead of their targets. The targets were kept: being ahead is what the tracker should show.
+
+### Record why a decision was made, so it can be revisited
+- **What it is.** A decision is written down with its reasons and its date: here, in the plan's log and in the document it concerns. Larger projects keep *architecture decision records* (ADRs), one short file per decision, for the same purpose.
+- **Why.** A decision rests on what was known when it was made. When one of its reasons stops holding, the decision deserves a second look. Without the reasons written down, nobody notices.
+- **What it changed here.** The database data sources were to be removed (2026-12-03), for two reasons: `mgui-security`'s published keys, and drivers from 2008 and 2010. On 2026-12-08 the keys turned out to be moot, but the removal stayed on the list. The survey for it (2026-12-14) prompted a second look, and the decision was reversed (2026-12-15): the data sources stay, and only the password code is replaced.
+- **Reversing is cheaper before the work is done.** The survey cost a little time and still serves as a map of the code. The removal itself would have cost more to undo.

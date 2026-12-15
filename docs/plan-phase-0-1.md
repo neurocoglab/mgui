@@ -176,7 +176,7 @@ Make each item its own commit, so any one can be reverted.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
-- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4), `mgui-security` with the data sources (1.2a) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
+- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4), `mgui-security` (replaced in 1.2a-2) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|
@@ -191,12 +191,12 @@ Notes on the table:
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
-| `poi`, `poi-ooxml` (3.10.1) | core 1 | **Dropped** with the data sources (1.2a): its one user is the Excel export of data tables (found 2026-12-14). |
+| `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. Its one user is the Excel export of data tables (found 2026-12-14). |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
-| `mgui-security.jar` | core 7 | **Removed** together with the data sources (1.2a). It is not vendored, because it contains public keys. |
-| `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Dropped** with the data sources (1.2a) |
+| `mgui-security.jar` | core 7 | **Replaced** (1.2a-2): ModelGUI asks for database passwords when it connects. It is not vendored, because it contains public keys. |
+| `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Kept**, at current versions from Central (1.2a-4), after the Maven build. MySQL's driver class has a new name, and its licence is [question 6](../THIRD-PARTY.md#open-licence-questions). |
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
 | `colt` | nothing, since 2026-12-04 | Drop. Its only users were five JUNG classes that nothing used; they are gone, because part of Colt's jar has a licence the GPL doesn't allow. |
 | `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
@@ -228,19 +228,21 @@ Notes on the table:
   - Run with JAI, it never overlaid anything. With one or two images it returns an input unchanged, and with none it throws. With three or more it throws too, because JAI's "overlay" fails on ModelGUI's colour model. So the method was removed, not ported to Java 2D as planned: a port would have copied a method that doesn't work.
   - Built without `jai_core` and `jai_codec`, the classes match the previous build's. The one difference in the code is the missing method; only recorded line numbers moved otherwise. The application starts and closes as before.
 
-### 1.2a Remove the database data sources (decided 2026-12-03)
-- [x] Before deleting, check every other file that refers to these packages. **Done** on 2026-12-14 (1.2a-1), in [data-sources.md](data-sources.md):
-  - 74 files go, and 11 change. 20 more keep using `DataType` and `DataTypes`, which describe value types and stay.
+### 1.2a Keep the database data sources (decided 2026-12-15)
+Their removal was decided on 2026-12-03 and reversed on 2026-12-15: they stay, and only their password code is replaced. [data-sources.md](data-sources.md#why-they-stay) explains why.
+- [x] Survey the data sources: what they do, and every file that refers to them. **Done** on 2026-12-14 (1.2a-1), in [data-sources.md](data-sources.md), to plan the removal:
+  - 74 files, and 11 more that refer to them. 20 other files use only `DataType` and `DataTypes`, which describe value types.
   - A trial deletion compiled with errors in those 11 files only. It found one the text search had missed.
-  - Apache POI goes too: its only user is the Excel export of data tables.
-- [ ] Remove the JDBC data-source subsystem (1.2a-2), as [data-sources.md](data-sources.md) lists:
-  - `mgui.datasources.*`, except `DataType` and `DataTypes`; `mgui.interfaces.datasources.*`; and the code built only on them
-  - their parts of 11 other files, including linked vertex data and the Cortical Thickness Panel's data-sources section
-  - their init-file commands, panel, window and file types
-  - the `data_sources/` assets
-  - `mgui-security`, the database drivers and POI
-  - Record what is lost in the CHANGELOG.
-- This is a deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers instead of carrying it forward.
+  - Apache POI's only user is the Excel export of data tables.
+- [ ] Replace `mgui-security` (1.2a-2), as [security.md](security.md#the-design-for-phase-12a-adopted-2026-12-15) describes. The Maven build (1.3-3) waits for this.
+  - ModelGUI asks for a database password when it connects, and keeps it in memory only.
+  - The 7 core files that call `mgui-security` change, and the `setDataSourceKey` init command goes.
+  - Passwords stored by 1.0.32 and earlier are ignored, so they are typed once more.
+  - This is a behaviour change, under the exception for security. The CHANGELOG records it.
+- [ ] Remove the ODBC driver (1.2a-3). It needs the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either.
+- [ ] Add current MySQL and PostgreSQL drivers to the build (1.2a-4), after 1.3-3.
+  - Settle [licence question 6](../THIRD-PARTY.md#open-licence-questions), about MySQL's driver, first.
+  - Check that connecting works, against a local test server, with TLS.
 
 ### 1.3 Modules and build files
 ```
@@ -338,14 +340,14 @@ mgui/                      ← repository root (the base folder)
 | Risk | Mitigation |
 |---|---|
 | Java3D 1.7.2 / JOGL 2.6.0 misbehaves on modern JDKs: HiDPI scaling on Windows, threading on macOS | This is the first task of 1.4. Fallback: temporarily stay on JDK 17 with the current JOGL. |
-| Removing the data sources breaks a feature someone still uses | Decided 2026-12-03. The 1.0.32 release keeps the feature, and the CHANGELOG records the removal |
+| A removal takes away a feature someone still uses | Each removal in phase 1 is decided with you, and the CHANGELOG records it; the 1.0.32 release keeps the old features. The data sources, once due to go, stay (2026-12-15) |
 | HDF5 natives are old (2.10.1) and missing for Apple Silicon | Switch to jHDF in 1.2. Fallback: MINC volumes are unavailable where the natives are missing. Later candidate: **jHDF** (`io.jhdf`), a pure-Java HDF5 reader that needs no native files. MINC2 is HDF5-based. |
 | Licence problems in vendored jars | Covered by `THIRD-PARTY.md` (1.2) before the first public pre-release |
 | Classes loaded by name that compile fine but are missing | The init-file check (1.3) |
 | git and OneDrive sync conflicts | Decision D2 |
 
 ## Suggested order of work
-1. ~~Your input on D1–D7 and 0.2~~ Done 2026-12-03. This includes the JUNG source and dropping the data sources.
+1. ~~Your input on D1–D7 and 0.2~~ Done 2026-12-03. This includes the JUNG source, and dropping the data sources, reversed on 2026-12-15.
 2. 0.1, then 0.3 and 0.4: the repository is created, history imported and cleaned up.
 3. 1.1 to 1.3: it builds with Maven from a clean clone.
 4. 1.4: it runs (spike first) and passes the smoke checklist.

@@ -38,12 +38,14 @@ The versions are those of the 1.0.32 release. OSP is in [third-party/](third-par
 | JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.2, 3.2 | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML | 3.10.1 | Apache 2.0 | Yes |
+| MySQL Connector/J | 5.1.7 | GPL 2 with Oracle's exception for open-source software (the jar holds no licence file) | To check: **open** (6) |
+| PostgreSQL JDBC driver | 9.0-801 | BSD | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
 | jarchivelib | 0.6.0 | Apache 2.0 | Yes |
 | Obj (de.javagl) | 0.3.0 | MIT | Yes |
 | HDF Java (`jhdf*.jar`), for MINC volumes | 2.10.1 | BSD-style, The HDF Group (text not yet checked) | Yes. Phase 1.2 replaces it with jHDF. |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; and the jars phase 1 drops: the database drivers (MySQL, PostgreSQL), `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; and the jars phase 1 drops: `mgui-security`, `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -58,6 +60,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Foxtrot | Central: `foxtrot:foxtrot-core:4.0` | Same classes |
 | Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical |
 | POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1 (which brings `poi-ooxml-schemas`) | Identical |
+| MySQL Connector/J, PostgreSQL JDBC driver | Central, at current versions (1.2a-4) | Not checked by checksum: the build adds current versions, because those of 2008 and 2010 have published vulnerabilities. No code compiles against them; ModelGUI loads them by name. |
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
 | jarchivelib | Central: `org.rauschig:jarchivelib:0.6.0` | Same classes |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
@@ -85,6 +88,9 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 5. **OSP's source.** OSP is under GPL 2 or later, which asks anyone distributing it in compiled form to make its source available.
    - ModelGUI ships a build dated 2009-07-17, of a release that isn't recorded. The OSP repository on GitHub, [OpenSourcePhysics/osp](https://github.com/OpenSourcePhysics/osp), starts in 2013.
    - Find the matching source, or the closest release, before a release ships OSP (1.6). Phase 2 removes OSP.
+6. **MySQL Connector/J.** It is under GPL 2 with Oracle's exception for open-source software, and ModelGUI is under GPL 3. GPL 2 alone doesn't fit GPL 3.
+   - Check that the exception covers shipping the driver with ModelGUI, for the version the build adds (1.2a-4).
+   - If it doesn't, MariaDB's Connector/J, under LGPL 2.1, also connects to MySQL servers.
 
 ## Resolved licence questions
 

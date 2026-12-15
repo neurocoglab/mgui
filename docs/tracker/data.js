@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-14",
+  asOf: "2026-12-15",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -49,7 +49,7 @@ window.TRACKER_DATA = {
     ["dec", "Open decisions"],
     ["1.1", "Toolchain"],
     ["1.2", "Dependencies"],
-    ["1.2a", "Remove the data sources"],
+    ["1.2a", "Keep the data sources"],
     ["1.3", "Modules and build files"],
     ["1.4", "Make it run"],
     ["1.5", "Continuous integration"],
@@ -109,14 +109,16 @@ window.TRACKER_DATA = {
       notes: "Postponed on 2026-12-08; about 0.25 days when taken up. It protects every repository in the organisation, but GitHub removes members who haven't set it up: warn the 8 other members first.", ref: "github.md" },
     { id: "dec-scope", phase: 1, section: "dec", type: "decision", title: "Which subsystems stay: dynamic models and neuron components, Camino integration, videos?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.03,
       notes: "Camino goes in phase 1 (1.2-10); videos stay; the dynamic-model simulations go in phase 2, with OSP (2-8).", ref: "plan.md#open-decisions" },
-    { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the data sources are removed (1.2a)?", status: "open", effort: 0.1,
-      notes: "Free for public repositories. After 1.2a, its first alerts are about code that stays. Turning it on changes a GitHub setting: your go-ahead.", ref: "github.md#security-features-on-since-2026-12-08" },
+    { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the password code is replaced (1.2a-2)?", status: "open", effort: 0.1,
+      notes: "Free for public repositories. The data sources stay (dec-datasources), so its alerts on them matter; only the password code goes. Turning it on changes a GitHub setting: your go-ahead.", ref: "github.md#security-features-on-since-2026-12-08" },
     { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "open", effort: 0.25,
       notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
     { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.02,
       notes: "Remove both (1.4-6): the missing classes weren't found anywhere. Both problems were older than the revision.", ref: "plan.md#open-decisions" },
     { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["1.2-9"], effort: 0.25, spent: 0.07,
       notes: "Decided: remove SGT and its two plot types now (1.2-13), and write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. JFreeChart was considered: it would serve plot windows only.", ref: "../THIRD-PARTY.md#open-licence-questions" },
+    { id: "dec-datasources", phase: 1, section: "dec", type: "decision", title: "Keep the database data sources after all, reversing their removal (decided 2026-12-03)?", status: "done", doneOn: "2026-12-15", pr: 50, needs: ["1.2a-1"],
+      notes: "Kept. The main reason for the removal, `mgui-security`'s published keys, was moot from 2026-12-08, and the old drivers can be upgraded. 1.2a-2 now replaces only the password code. What the feature becomes is part of dec-features.", ref: "data-sources.md#why-they-stay" },
 
     // ---------- Phase 1: build and run ----------
     { id: "1.1-1", phase: 1, section: "1.1", type: "you", title: "Install OpenJDK 21 (Eclipse Temurin)", status: "done", doneOn: "2026-12-08", effort: 0.15, spent: 0.05,
@@ -152,10 +154,14 @@ window.TRACKER_DATA = {
       notes: "In `jeplite/`. A fourth change came to light: a variable named `enum`, renamed so the source compiles. Built with Eclipse's compiler, as the old jar was, the classes match it apart from line numbers; 75 expressions give the same results.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-12", phase: 1, section: "1.2", title: "Licence question 5: find the source of OSP's 2009 build", status: "open", effort: 0.25,
       notes: "GPL 2 or later asks for the source with a compiled copy. GitHub's OSP repository starts in 2013. Phase 2 removes OSP, but the release ships it first.", ref: "../THIRD-PARTY.md#open-licence-questions" },
-    { id: "1.2a-1", phase: 1, section: "1.2a", title: "List every file that refers to the data sources, and what users lose", status: "done", doneOn: "2026-12-14", pr: 50, effort: 0.5, spent: 0.02,
-      notes: "In `docs/data-sources.md`: 74 files go, 11 change, 20 keep using `DataType` and `DataTypes`. A trial deletion confirmed the list. POI goes too: its only user is the Excel export of data tables.", ref: "data-sources.md" },
-    { id: "1.2a-2", phase: 1, section: "1.2a", title: "Remove the data sources, their init commands, panel and window, `data_sources/`, mgui-security and POI", status: "open", needs: ["1.2a-1"], effort: 1.5,
-      notes: "A deliberate behaviour change in phase 1: it removes code with public keys and outdated JDBC drivers. The list is in `docs/data-sources.md`; its \"What users lose\" goes in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-remove-the-database-data-sources-decided-2026-12-03" },
+    { id: "1.2a-1", phase: 1, section: "1.2a", title: "Survey the data sources: what they do, and every file that refers to them", status: "done", doneOn: "2026-12-14", pr: 50, effort: 0.5, spent: 0.02,
+      notes: "In `docs/data-sources.md`: 74 files, and 11 more that refer to them; 20 others use only `DataType` and `DataTypes`. A trial deletion confirmed the list. Done to plan the removal, it led to keeping them (dec-datasources).", ref: "data-sources.md" },
+    { id: "1.2a-2", phase: 1, section: "1.2a", title: "Replace `mgui-security`: ask for database passwords when connecting, and keep them in memory only", status: "open", needs: ["1.2a-1", "dec-datasources"], effort: 1,
+      notes: "The design is in `security.md`. 7 core files change, and the `setDataSourceKey` init command goes. Passwords stored by 1.0.32 are ignored, so they are typed once more: a behaviour change under the exception for security, recorded in the CHANGELOG.", ref: "plan-phase-0-1.md#12a-keep-the-database-data-sources-decided-2026-12-15" },
+    { id: "1.2a-3", phase: 1, section: "1.2a", title: "Remove the ODBC driver: the JDBC-ODBC bridge it needs left Java in version 8", status: "open", needs: ["dec-datasources"], effort: 0.1,
+      notes: "It couldn't load in 1.0.32 either: the start-up log says so on every run. Its class, its driver file and the init-file lines that name it.", ref: "plan-phase-0-1.md#12a-keep-the-database-data-sources-decided-2026-12-15" },
+    { id: "1.2a-4", phase: 1, section: "1.2a", title: "Add current MySQL and PostgreSQL drivers to the build; check that connecting works", status: "open", needs: ["1.3-3"], effort: 0.75,
+      notes: "Run-time dependencies: ModelGUI loads them by name. Settle licence question 6 (MySQL Connector/J, GPL 2 with an exception) first; MariaDB's driver is the fallback. MySQL's driver class has a new name. Check against a local test server, with TLS.", ref: "plan-phase-0-1.md#12a-keep-the-database-data-sources-decided-2026-12-15" },
     { id: "1.3-1", phase: 1, section: "1.3", title: "Add a root `.gitattributes`; convert the sources to UTF-8 in one commit", status: "done", doneOn: "2026-12-13", pr: 33, effort: 0.5, spent: 0.02,
       notes: "The Java files were already ASCII or UTF-8. Only 31 of JUNG's HTML files were Latin-1. The class files are unchanged.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-2", phase: 1, section: "1.3", title: "Move the sources into the Maven layout with `git mv`; keep one copy of each icon", status: "done", doneOn: "2026-12-13", pr: 34, effort: 1, spent: 0.02,
@@ -184,7 +190,7 @@ window.TRACKER_DATA = {
     { id: "1.5-4", phase: 1, section: "1.5", type: "ask", title: "Make the CI checks required in the `main` ruleset", status: "open", needs: ["1.5-1"], effort: 0.1,
       notes: "A GitHub setting: update github.md in the same pull request.", ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
-    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "1.4-6", "1.2-13", "1.2-12"], effort: 1.5,
+    { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "1.4-6", "1.2-13", "1.2-12", "1.2a-4"], effort: 1.5,
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.1,
       notes: "Closed as is on 2026-12-14; it can be revisited. The old release archives are back, in `release-latest/`. The Javadoc and the sample data weren't found; the build will make the Javadoc (1.3-6). The wiki's images aren't needed, as the wiki is to be retired.", ref: "plan.md#open-decisions" },
@@ -217,8 +223,6 @@ window.TRACKER_DATA = {
     { id: "3-3", phase: 3, section: "3", title: "Each module registers its own file types and panels (`ServiceLoader`)", status: "open", needs: ["3-2", "1.3-7", "dec-features"], effort: 4,
       notes: "The init file then no longer names neuro's classes.", ref: "plan.md#direction-draft-phases" },
     { id: "3-4", phase: 3, section: "3", title: "Split the file readers and writers from their dialogs", status: "open", needs: ["2-6"], effort: 5, ref: "plan.md#direction-draft-phases" },
-    { id: "3-5", phase: 3, section: "3", title: "Move `DataType` and `DataTypes` out of `mgui.datasources`, where only they remain", status: "open", needs: ["1.2a-2"], effort: 0.1,
-      notes: "They describe value types, not databases. Only imports change, in 22 files.", ref: "data-sources.md#what-stays" },
 
     // ---------- Phase 4: separate model and view ----------
     { id: "4-1", phase: 4, section: "4", title: "A renderer interface, implemented first by wrapping Java3D", status: "open", needs: ["3-2"], effort: 10,
@@ -232,7 +236,7 @@ window.TRACKER_DATA = {
     { id: "dec-volumeviewer", phase: 2, section: "dec", type: "decision", title: "Bring VolumeViewer into this repository as a module, before phase 3?", status: "open", effort: 0.1,
       notes: "Proposed: yes, so that refactoring core keeps it compiling. Its source is missing: the maintainer is checking an external drive. Fallback: decompile the 172 classes in the 1.0.32 jar, which keep line numbers and variable names.", ref: "plan.md#features-under-consideration" },
     { id: "dec-features", phase: 3, section: "dec", type: "decision", title: "Which considered features go ahead, in which phase, and which as plugins?", status: "open", effort: 0.25,
-      notes: "Command-line utilities; web functionality (fetch and push data, atlases, assets); pipeline and project support; plugins for custom configurations. Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14); its phase is open. Needed before 3-3 designs how modules register their parts.", ref: "plan.md#features-under-consideration" },
+      notes: "Command-line utilities; web functionality (fetch and push data, atlases, assets); pipeline and project support; plugins for custom configurations. Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14); its phase is open. The database data sources stay (decided 2026-12-15): what they become, as they are, tables from files or an embedded database, is decided here. Needed before 3-3 designs how modules register their parts.", ref: "plan.md#features-under-consideration" },
     { id: "dec-resources", phase: 1, section: "dec", type: "decision", title: "Where do new releases, the sample data and the Javadoc go?", status: "open", effort: 0.25,
       notes: "The subdomain's host is settled: the maintainer's server (1.6-4). Proposed: releases and sample data on GitHub Releases; the Javadoc on GitHub Pages, from CI; `resources.modelgui.org` links to them.", ref: "plan.md#open-decisions" },
     { id: "dec-3d", phase: 5, section: "dec", type: "decision", title: "Choose the 3D library", status: "open", needs: ["5-1"], effort: 0.5, ref: "3d-options.md" },
