@@ -61,10 +61,6 @@ import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorInputStream;
 import org.apache.commons.compress.compressors.gzip.GzipCompressorOutputStream;
 import org.apache.commons.io.IOUtils;
-import org.rauschig.jarchivelib.ArchiveFormat;
-import org.rauschig.jarchivelib.Archiver;
-import org.rauschig.jarchivelib.ArchiverFactory;
-import org.rauschig.jarchivelib.CompressionType;
 
 import mgui.datasources.DataType;
 import mgui.datasources.DataTypes;
@@ -110,27 +106,6 @@ public class IoFunctions extends Utility {
 		
 		return new File(System.getProperty("java.io.tmpdir"));
 		
-	}
-	
-	/******************************
-	 * Extracts the tar archive {@code tar_file} into the directory {@code target_dir}.
-	 * 
-	 * @param tar_file
-	 * @param target_dir
-	 * @return
-	 */
-	public static boolean extractTar(File tar_file, File target_dir){
-		
-		Archiver archiver = ArchiverFactory.createArchiver(ArchiveFormat.TAR, CompressionType.GZIP);
-		
-		try{
-			archiver.extract(tar_file, target_dir);
-		}catch (IOException ex){
-			InterfaceSession.handleException(ex, LoggingType.Errors);
-			return false;
-			}
-		
-		return true;
 	}
 	
 	/*******************************
