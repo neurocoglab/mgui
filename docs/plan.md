@@ -18,8 +18,8 @@ Each phase leaves a working application behind it.
    - Absorb mgui-minc into mgui-neuro's MINC package.
    - Review `mgui-security` ([security.md](security.md)).
 1. **Build and run.**
-   - Create a Maven multi-module build with a current LTS OpenJDK (D3; why Maven: [concepts.md](concepts.md#maven-not-gradle)).
-   - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
+   - ~~Create a Maven multi-module build with a current LTS OpenJDK (D3; why Maven: [concepts.md](concepts.md#maven-not-gradle)).~~ Done on 2026-12-15.
+   - ~~Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.~~ Done on 2026-12-15, with the build.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
    - Keep the database data sources, but replace their password code, `mgui-security`, which the build can't use (decided 2026-12-15, reversing 2026-12-03: [data-sources.md](data-sources.md#why-they-stay)). The password code was replaced on 2026-12-15.
@@ -30,6 +30,7 @@ Each phase leaves a working application behind it.
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
    - Deal with the alerts code scanning raised that phase 1 leaves: at first, 35 narrowing conversions ([github.md](github.md#code-scanning-on-since-2026-12-15)).
+   - Fix the compiler warnings that can break on a future JDK, 230 of 3,509, then make them errors ([concepts.md](concepts.md#compiler-warnings-report-them-now-fail-on-them-later)).
    - Straight after the test setup, the first new feature: CSV and Excel files as data sources, for reading and writing, through an in-memory HSQLDB database (decided 2026-12-15; [data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
    - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
      - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
@@ -87,7 +88,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 12, phase 2 about 22 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 119 in all. The tracker has the current figures.
+**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 10, phase 2 about 23 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 118 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -219,3 +220,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-15: Turned on code scanning (CodeQL), with GitHub's default setup: on every pull request, every push to `main` and weekly ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts. 3 point to a security bug, fixed in phase 1 under the exception for security (1.5-6) and described with the fix. 35 are narrowing conversions, for phase 2 (2-13).
 - 2026-12-15: Fixed Zip Slip (1.5-6), the security bug code scanning found. Unpacking a compressed shape model (`.smodz`) wrote each file to the folder plus the name stored in the archive, so a crafted archive could write anywhere the user can. Each extracting function now refuses a name that leaves its folder. jarchivelib had the same bug, and nothing called the one method that used it, so both went. Testing found two older `.smodz` bugs, for phase 2 (2-14, 2-15).
 - 2026-12-15: MINC volumes are read in pure Java (1.2-6), so ModelGUI no longer needs HDF Java's native files, the HDF5 1.8.12 and HDF4 4.2.9 C libraries from 2013. MINC 2.0 is read with jHDF. The old reader also read MINC 1.0, through HDF4, so a small netCDF reader keeps that. On 36 sample files the new readers give the same output as the old, apart from one value the old reader got wrong. Commons Lang 3 moves to 3.22.0, which jHDF needs, an exception to D6. Four older MINC problems found on the way are for phase 2 (2-16 to 2-19) ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies), [concepts.md](concepts.md#keep-the-interface-change-whats-behind-it-an-adapter)).
+- 2026-12-15: ModelGUI builds with Maven (1.3-3): `./mvnw verify` builds the five modules from a fresh clone, with JDK 21, in about 25 s. The classes match a `javac` build of the same sources against 1.0.32's jars, and every build of a commit gives the same jars. POI now brings the library its `.xlsx` export lacked in 1.0.32, so that export works. Found on the way: licence question 7, on Apache 1.1-style terms in JOGL, GlueGen and dom4j, to resolve before the first release (1.2-15); and 3,509 compiler warnings, of which phase 2 fixes the 230 that can break on a future JDK first (2-20) ([plan-phase-0-1.md](plan-phase-0-1.md#13-modules-and-build-files), [concepts.md](concepts.md#one-parent-pom-one-pom-per-module)).

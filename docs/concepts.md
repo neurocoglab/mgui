@@ -49,6 +49,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - text is stored as LF, and checked out with the platform's own ending;
   - scripts keep one ending everywhere, because a shell can't run a script with the other platform's endings;
   - images and jars are marked binary, so git never converts them.
+  - since 2026-12-15, the POMs and the files in `src/main/resources` are checked out with LF on every system, because the build copies them into the jars ([Reproducible builds](#reproducible-builds)).
 
 ### Text encodings
 - **What an encoding is.** A file holds bytes. The encoding says which character each byte, or group of bytes, means. ASCII's 128 characters have the same bytes in nearly every encoding; the others don't. Windows-1252 writes `©` as one byte, and UTF-8 as two.
@@ -134,7 +135,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Vendored jars: a Maven repository inside the repository
 - **What it is.** A jar that no public repository has is committed to `third-party/`, laid out the way Maven lays out Central (`group/artifact/version/`), with a POM and checksums. The build lists the folder as one more repository.
 - **Why not a plain `lib/` folder.** Declared this way, the jar is a dependency like any other: the POMs name it by its coordinates, and replacing it later changes one line.
-- **Checksums and line endings.** Maven compares each file with its `.sha1`. On Windows, git would give the POMs CRLF line endings, which changes their bytes, so `.gitattributes` stores the folder byte for byte. The build is set to fail on a mismatch, rather than warn.
+- **Checksums and line endings.** Maven compares each file with its `.sha1`. On Windows, git would give the POMs CRLF line endings, which changes their bytes, so `.gitattributes` stores the folder byte for byte. The build is set to fail on a mismatch, rather than warn: tried on 2026-12-15 with a wrong `.sha1`, it stopped with "Checksum validation failed".
 
 ### The GPL's other half: shipping the source
 - **What it is.** The GPL lets anyone copy and change a program. In return, whoever distributes it in compiled form must also make its source available, including their own changes.
@@ -182,6 +183,36 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it decided here.** Absorbing mgui-exec into core was considered and turned down. The init files name 51 classes from neuro, so moving them into core would make core depend on neuro. mgui-exec stays as the application module, cut down to that job (1.3).
 - **A leak found on the way.** Core's `PipelineFork` loads an icon that only mgui-exec had: a dependency pointing upward. It worked only because the release puts every module on one classpath.
   - Maven builds and tests each module with only the dependencies it declares, which makes leaks like this easier to catch.
+
+### One parent POM, one POM per module
+- **What it is.** The root `pom.xml` is the *parent*. Each module's `pom.xml` names it, and inherits its settings: the Java release, the encoding, the compiler's options. The parent also lists the modules, so `./mvnw verify` at the root builds all five, in dependency order (Maven calls this the *reactor*).
+- **Versions in one place.** The parent's `dependencyManagement` fixes the version of every library, and `pluginManagement` that of every Maven plugin. A module names a library without a version, so the whole build uses one version of each, and an upgrade is a one-line change.
+- **Why pin the plugins.** Maven picks a default version of its plugins for the steps a build always runs: compiling, testing, packaging. The defaults change with Maven's version. Pinned, the build behaves the same until someone changes it on purpose.
+- **Fail early, with a clear message.** The build starts by checking the JDK (21 or later) and Maven's version (the Maven Enforcer plugin). On JDK 17 it stops at once and says to use JDK 21, instead of failing later with a puzzling compiler error.
+- **Here (2026-12-15, 1.3-3).** Built from a fresh clone, with no libraries downloaded, the five modules gave the same classes as `javac` on the same sources with 1.0.32's jars. The one difference was the debug names of a constructor that `javac` generates. Compiled against JUNG's jar rather than its source, `javac` doesn't know the parameters' names, and writes `arg0`.
+
+### What a library brings along (transitive dependencies)
+- **What it is.** Each library on Maven Central has a POM that names the libraries *it* needs. Maven reads them and adds those too, level by level: `./mvnw dependency:tree` shows the result.
+- **Why it beats a hand-made `lib/` folder.** ModelGUI 1.0.32's folder was collected by hand, and it missed XMLBeans, which POI needs to write `.xlsx` files. So that export failed, with `NoClassDefFoundError`. Declared through Maven, POI brings XMLBeans, and the export works.
+- **Scopes.** A dependency is needed to compile (*compile*), only to run (*runtime*: jHDF's compression libraries), or only for tests (*test*: JUnit). Each scope puts the library on the right classpaths, and keeps test libraries out of the release.
+- **Exclusions.** A library's POM can name more than it needs. An *exclusion* leaves such a dependency out.
+  - GlueGen's runtime POM names ANTLR, which only GlueGen's code generator uses.
+  - POI brings copies of XML APIs that the JDK has had since Java 6. Java 9 and later ignore such copies on the classpath anyway, and one of them, xml-apis, is under a licence that doesn't fit the GPL.
+  - Leave something out only after checking it isn't used: here, the `.xlsx` export wrote the same file without them.
+
+### Reproducible builds
+- **What it is.** The same source gives the same jars, byte for byte, whoever builds it and wherever.
+- **Why it matters.** Anyone can then check that a released jar was built from the published source, by building it again and comparing checksums. A difference means something was added along the way. Phase 1.6 can publish the jars' checksums with each release.
+- **What usually spoils it.**
+  - *Timestamps.* A jar is a zip file, and each entry records when it was written. The parent POM sets one fixed date for every entry (`project.build.outputTimestamp`).
+  - *Line endings.* The build copies the POMs and resources into the jars as they are checked out: CRLF on Windows, LF elsewhere. So `.gitattributes` checks those files out with LF on every system ([Line endings](#line-endings)).
+- **Here (2026-12-15).** The working copy, a fresh clone checked out the Windows way and one checked out with LF throughout, as on Linux, gave identical jars.
+
+### Compiler warnings: report them now, fail on them later
+- **What they are.** With `-Xlint:all`, `javac` reports code that compiles but is suspect: raw generic types, unchecked casts, methods the JDK has deprecated or will remove.
+- **Here.** The sources give 3,509 warnings. Making them fail the build would stop everything, so the build reports them and phase 2 works through them. 230 come first, because they can break on a future JDK: constructors such as `new Integer(5)`, `finalize()`, `Class.newInstance()` and old mouse-event masks, all deprecated or due for removal.
+- **Then turn them into errors, a kind at a time,** once a kind is down to zero (`-Werror` with `-Xlint:` naming only those kinds). The count can then only go down.
+- Maven shows the first 100 warnings of each module, the compiler's default. The full count comes from running `javac` with a higher `-Xmaxwarns`.
 
 ### Java modules (JPMS), and why they wait
 - **What it is.** Since Java 9, a jar can carry a `module-info.java` that gives it a name and states two things:

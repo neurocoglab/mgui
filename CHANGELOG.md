@@ -14,6 +14,7 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
 - Twelve colour maps: BuGn, BuPu, OrRd, OrRd_trans, Pastel2, PuBu, RdBu, YlGnBu, YlOrBr, YlOrRd, bleg and red_inv_trans2 (2024).
 
 ### Changed
+- **ModelGUI needs Java 21 or later.** 1.0.32 needed Java 8 to 11.
 - On macOS, the NIfTI volume dialogs list `.nii` before `.hdr`, and saving no longer offers `.hdr`. Windows and Linux are unchanged.
 - **Database passwords are asked for, not stored.** ModelGUI asks for a database password the first time it connects with a login, and remembers it until it exits. If the database refuses it, ModelGUI asks again next time.
   - Data-source files and driver files no longer hold passwords. A password stored by 1.0.32 or earlier is ignored, so you type it once more.
@@ -28,6 +29,7 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
 - Creating or deleting a database through a driver with no stored password failed with an error (a `NullPointerException`). ModelGUI now asks for the password.
 - The `minc-tools` pipeline library lists all 11 of its processes on every system. Two files declared it, and which one was used depended on the order the system listed them. On Windows, `mincaverage`, `minccalc` and `mincconvert` were missing.
 - In a MINC 1.0 volume stored as netCDF records, which is rare, the file's very last value could be read as 0. It is now read as stored.
+- Exporting a data table as an Excel `.xlsx` file works. In 1.0.32 it failed with an error (`NoClassDefFoundError`), because a library it needs, XMLBeans, was missing. The `.xls` export worked, and still does.
 
 ### Removed
 None of this was used by the application:

@@ -176,7 +176,7 @@ Make each item its own commit, so any one can be reverted.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
-- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4, done), `mgui-security` (replaced in 1.2a-2, done) and HDF Java (1.2-6, done on 2026-12-15). Found on 2026-12-14; the tracker had shown the POMs as ready.
+- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4, done), `mgui-security` (replaced in 1.2a-2, done) and HDF Java (1.2-6, done on 2026-12-15). Found on 2026-12-14; the tracker had shown the POMs as ready. The POMs followed on 2026-12-15 (1.3-3).
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|
@@ -200,7 +200,8 @@ Notes on the table:
 | `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Kept**, at current versions from Central (1.2a-4), after the Maven build. MySQL's driver class has a new name, and its licence is [question 6](../THIRD-PARTY.md#open-licence-questions). |
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
 | `colt` | nothing, since 2026-12-04 | Drop. Its only users were five JUNG classes that nothing used; they are gone, because part of Colt's jar has a licence the GPL doesn't allow. |
-| `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them. |
+| `commons-codec`, `commons-collections`, `commons_logging` | nothing directly | Drop. Maven pulls them in automatically wherever another library needs them: POI brings Commons Codec, at 1.5 (1.0.32 had 1.4). Nothing needs the other two. |
+| `miglayout15-swing.jar`, `java3d/j3dexamples.jar` | nothing | Drop. They were in the 1.0.32 bundles, but not in `lib/` (found 2026-12-15). |
 
 - [ ] Complete [THIRD-PARTY.md](../THIRD-PARTY.md): confirm each library's version and source, and resolve its open licence questions. Code whose terms don't allow GPLv3 is replaced or rewritten.
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
@@ -292,12 +293,18 @@ mgui/                      ← repository root (the base folder)
   - The code loads these through `getResource` (160 places), so they keep working.
   - mgui-exec's sources repeat 19 icons from core and neuro, all identical. Keep one copy of each, since two jars holding the same resource path is ambiguous.
   - Four more icons exist only in mgui-exec. Core's `PipelineFork` loads one of them (`pipelines/pipeline_ns_20.png`), so it moves to core. Nothing loads the other three, so they are deleted.
-- [ ] The parent POM sets:
+- [x] Write the parent POM and one POM per module (1.3-3). **Done** on 2026-12-15: `./mvnw verify` builds the five modules from a clean clone ([README](../README.md#building-from-source)). The parent POM sets:
   - `maven.compiler.release=21`
   - the encoding, UTF-8 (converted on 2026-12-13, above)
-  - `-Xlint` warnings reported but not failing the build
-  - surefire (JUnit 5) and the javadoc plugin
-- [ ] POI from Central brings `xmlbeans`, which 1.0.32 lacked, so the `.xlsx` export starts working. Check it, and record the fix in the CHANGELOG.
+  - `-Xlint:all` warnings reported but not failing the build. There are 3,509; Maven shows the first 100 of each module. Phase 2 starts with the 230 that can break on a future JDK (2-20) ([concepts](concepts.md#compiler-warnings-report-them-now-fail-on-them-later)).
+  - surefire with JUnit 6, JUnit 5's successor with the same API, for every module's tests. The javadoc plugin's version is fixed; generating the javadoc is 1.3-6.
+  - the version of every library and plugin, in one place ([concepts](concepts.md#one-parent-pom-one-pom-per-module)); `third-party/` as a repository that fails on a wrong checksum; and a check that the JDK is 21 or later.
+  - one date for every file in the jars, so the same commit gives the same jars. With `.gitattributes` checking out the POMs and resources with LF everywhere, builds on Windows and with Linux's line endings give identical jars ([concepts](concepts.md#reproducible-builds)).
+  - **Checked:**
+    - **The classes** match a `javac` build of the same sources against 1.0.32's jars, but for the debug names of one constructor that `javac` generates. The 144 resources are copied unchanged.
+    - **The libraries** are those of the table in 1.2. The libraries' own POMs add 3 more: POI brings XMLBeans and dom4j, and Java 3D's utilities bring JOAL (1.0.32's `jogl/` folder had it too). POI's copies of the JDK's XML APIs (xml-apis, stax-api) and GlueGen's ANTLR are excluded, as nothing uses them ([concepts](concepts.md#what-a-library-brings-along-transitive-dependencies)).
+    - **The app** starts and closes, run from the jars and the build's classpath, with JOGL's Windows native files and the two `--add-opens` flags (1.4). The log is as before, but MySQL's and PostgreSQL's drivers aren't found: they come back in 1.2a-4.
+- [x] POI from Central brings `xmlbeans`, which 1.0.32 lacked, so the `.xlsx` export starts working. **Checked** on 2026-12-15, with the POI calls the export makes: on the build's classpath, the `.xlsx` file is written and an independent reader (openpyxl) reads the same values back. On 1.0.32's jars, the same calls fail with `NoClassDefFoundError: org/apache/xmlbeans/XmlException`. The `.xls` export worked in both. The CHANGELOG records it.
 - [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.
   - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has.
   - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk.

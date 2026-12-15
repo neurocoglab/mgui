@@ -25,14 +25,16 @@ Phase 1 makes ModelGUI build and run on OpenJDK 21, on Windows, macOS and Linux.
 
 ## Building from source
 
-There is no build tool yet; the Maven build arrives in phase 1.3. Until then, the sources compile with `javac` from an OpenJDK build, version 17 or later, such as [Eclipse Temurin](https://adoptium.net):
+ModelGUI builds with Maven. You need only an OpenJDK build, version 21 or later, such as [Eclipse Temurin](https://adoptium.net): the Maven wrapper in the repository downloads Maven itself. From the repository's root folder:
 
-1. Take the jars from the 1.0.32 release's `lib/` folder, including its `java3d/` and `jogl/` subfolders. Leave out `jung-fork-2.3.2.jar` and `jeplite.jar`: the `jung/` and `jeplite/` modules replace them.
-2. List every `.java` file under the modules' `src/main/java` folders in `sources.txt`.
-3. Compile. The sources are encoded as UTF-8.
-   ```
-   javac --release 17 -encoding UTF-8 -proc:none -cp "<the jars, separated by ; or :>" -d out @sources.txt
-   ```
+```
+./mvnw verify
+```
+
+On Windows, run `.\mvnw.cmd verify` in PowerShell, or `mvnw verify` in the Command Prompt; `./mvnw` works in Git Bash.
+
+- The first run downloads Maven and the libraries, from Maven Central and the repository's own [third-party/](third-party/README.md) folder. Later runs reuse them.
+- The build compiles the five modules in order, runs their tests, and leaves each module's jar in its `target/` folder.
 
 Running from source comes with phase 1.4.
 
