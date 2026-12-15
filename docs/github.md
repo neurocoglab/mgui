@@ -60,7 +60,7 @@ CodeQL, GitHub's static analysis, reads the code without running it and raises a
 - **On a pull request** it adds a check, "CodeQL", and marks new alerts on the lines changed. Passing it isn't required to merge yet (1.5-4).
 - **Alerts** are listed on the Security tab. Each one is fixed, or dismissed with a reason, which GitHub keeps.
 - **The first scan** (2026-12-15, CodeQL 2.27.7, 76 queries, under 3 minutes) raised 38 alerts:
-  - 3 point to a security bug. It is fixed in phase 1, under the exception for security (1.5-6). Its details are published with the fix, as for any security problem ([concepts.md](concepts.md#report-security-problems-privately)).
+  - 3 were *Zip Slip*: extracting an archive could write files outside its folder. **Fixed** on 2026-12-15, under the exception for security (1.5-6). The details went public with the fix, in the CHANGELOG's Security section, as for any security problem ([concepts.md](concepts.md#report-security-problems-privately)).
   - 35 flag a *narrowing conversion* in a compound assignment: `x += y` where `y` is the wider type, such as a `double` added to a `float`. Java converts the result silently, so it can lose precision or overflow. Those checked so far are deliberate. They are looked at in phase 2 (2-13).
 
 ## GitHub Pages (on since 2026-12-08)

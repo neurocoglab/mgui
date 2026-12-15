@@ -190,7 +190,8 @@ Notes on the table:
 | `sgt_v30.jar` (NOAA plots) | core 10 | **Removed** on 2026-12-14, with the two plot types it drew. Its licence adds conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)). ModelGUI gets its own plotting code later. |
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
-| `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
+| `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `obj` (javagl) | 1–3 files each | Central, same versions |
+| `jarchivelib-0.6.0` | core 1 method, which nothing called | **Removed** on 2026-12-15 (1.5-6), with the method. It extracts archives without checking their file names, the bug 1.5-6 fixed in ModelGUI's own code, and it bundled a second copy of Commons Compress (1.8). |
 | `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. Its one user is the Excel export of data tables (found 2026-12-14). In 1.0.32 the `.xlsx` export fails, because POI's `xmlbeans` isn't in the bundles; from Central, POI brings it, which fixes the export (found 2026-12-15). |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
@@ -336,8 +337,16 @@ mgui/                      ← repository root (the base folder)
   - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)).
 - ~~Run a secret scan (gitleaks) on every pull request.~~ Not needed: GitHub's own secret scanning and push protection are on (2026-12-08).
 - [x] Code scanning (CodeQL) on every pull request, every push to `main` and once a week. **Turned on** on 2026-12-15, with GitHub's default setup, which needs no build ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts.
-- [ ] Fix the security bug behind 3 of those alerts (1.5-6). Its details are published with the fix ([concepts.md](concepts.md#report-security-problems-privately)).
-  - This is a behaviour change, under the exception for security. The CHANGELOG will record it.
+- [x] Fix the security bug behind 3 of those alerts (1.5-6). **Done** on 2026-12-15:
+  - **The bug ("Zip Slip"):** `IoFunctions`' three extracting functions wrote each file to the target folder plus the name stored in the archive, unchecked. A crafted archive with a name such as `../../file` could write anywhere the user can. Opening a compressed shape model (`.smodz`) reached it.
+  - **The fix:** a new helper joins the name to the folder as before, normalises the path, and refuses a name that doesn't land on a file inside the folder. Extraction stops with an `IOException`, which the callers already report. Names that stay inside go exactly where they went before.
+  - **The same bug in a library:** jarchivelib 0.6.0 extracts without checking names. Its one use, `IoFunctions.extractTar`, was called by nothing, so both are removed ([concepts.md](concepts.md#static-analysis-finding-bugs-without-running-the-code)).
+  - This is a behaviour change, under the exception for security. The CHANGELOG records it.
+  - Checked:
+    - Built without jarchivelib, only `IoFunctions` changed from the previous build.
+    - A test ran 17 cases through the three functions and the shape-model loader, on 10 zip and `.smodz` archives: 2 well-formed, 5 crafted to escape their folder, and 3 with names that fail either way. On the previous build, every crafted archive wrote a file outside its folder, also through the loader. Now each is refused and nothing is written outside. The well-formed archives give the same files as before.
+    - The application starts and closes as before.
+  - Found while testing, for phase 2: `.smodz` files written on Windows hold full paths, so saving one fails when a path is long (2-14); and extraction reads each file with a single `read` call, which isn't promised to read it all (2-15).
   - The other 35 alerts are narrowing conversions, such as a `double` added to a `float`. They wait for phase 2 (2-13).
 - [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass. Code scanning's results can be required the same way.
 - [ ] Add a build-status badge to the README.

@@ -61,6 +61,7 @@ They come from the problems above, and apply to any secret ModelGUI handles from
   - accounts with only the rights they need, never `root`
 - **Keep secrets out of the repository automatically:** `.gitignore`, plus GitHub's secret scanning and push protection, on since 2026-12-08.
 - **Check the code automatically:** GitHub's code scanning (CodeQL) looks for security bugs in every pull request, on since 2026-12-15 ([github.md](github.md#code-scanning-on-since-2026-12-15)).
+- **Check paths built from data:** a file name taken from an archive, a model file or a download must not lead outside the folder it belongs in. Done for archives on 2026-12-15 ([concepts.md](concepts.md#a-name-from-a-file-isnt-a-safe-path)).
 - **Keep dependencies current:** automated alerts (Dependabot) flag libraries with known vulnerabilities.
 
 ## The design for phase 1.2a (adopted 2026-12-15)

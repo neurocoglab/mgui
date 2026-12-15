@@ -48,6 +48,8 @@ The two plot types, Multiline Plot and XY Scatter Plot, are removed, with the Pl
 - Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).
 - ModelGUI no longer stores database passwords, encrypted or not: it keeps them in memory only (see Changed). The old encryption code, `mgui-security`, is gone. Delete passwords from data-source and driver files you made with 1.0.32: ModelGUI ignores them now, but anyone who can read the files can decrypt them.
 - The key files, and two stored passwords, are removed from the repository and its history.
+- Opening a compressed shape model (`.smodz`) can no longer write files outside its temporary folder. In 1.0.32 and earlier, a crafted archive with a file name such as `../../file` could write that file anywhere the user can write ("Zip Slip"). ModelGUI now stops extracting at such a name and reports an error. The same check covers its other archive functions. Found by code scanning (2026-12-15).
+  - Only open `.smodz` files from people you trust with 1.0.32 and earlier.
 
 ## [1.0.32] - 2022-02-15
 
