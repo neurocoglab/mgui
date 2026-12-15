@@ -40,6 +40,8 @@ The `camino` pipeline process library is removed too. It appeared in the Pipelin
 
 For the same reason, 40 more pipeline processes are removed: they named program code that isn't part of ModelGUI, so they could never run. They were in the libraries `image`, `mgui-civet`, `mgui-core`, `mgui-adni`, `mgui-fsl`, `mgui_fsl` and `mgui-stats`. The last five had nothing else, and are gone.
 
+The JDBC-ODBC data-source driver is removed. It was in the driver lists, but couldn't connect: it needs the JDBC-ODBC bridge, which Java 8 removed, and the start-up log reported the failure on every run. If your ModelGUI folder still has `data_sources/jdbc_odbc.driver` from 1.0.32, delete it; otherwise the start-up log reports an error for it, though the other drivers load. CSV files, its default use, are planned as data sources, with Excel files ([details](docs/data-sources.md#csv-and-excel-files-decided-2026-12-15)).
+
 The two plot types, Multiline Plot and XY Scatter Plot, are removed, with the Plot window that showed them. They were drawn with NOAA's Scientific Graphics Toolkit (SGT), whose licence adds conditions that ModelGUI's licence, the GPL, doesn't allow. ModelGUI is to get its own plotting later. Until then, 1.0.32 still has them.
 
 ### Security
