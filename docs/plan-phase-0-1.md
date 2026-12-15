@@ -335,7 +335,11 @@ mgui/                      ← repository root (the base folder)
   - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
   - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)).
 - ~~Run a secret scan (gitleaks) on every pull request.~~ Not needed: GitHub's own secret scanning and push protection are on (2026-12-08).
-- [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass.
+- [x] Code scanning (CodeQL) on every pull request, every push to `main` and once a week. **Turned on** on 2026-12-15, with GitHub's default setup, which needs no build ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts.
+- [ ] Fix the security bug behind 3 of those alerts (1.5-6). Its details are published with the fix ([concepts.md](concepts.md#report-security-problems-privately)).
+  - This is a behaviour change, under the exception for security. The CHANGELOG will record it.
+  - The other 35 alerts are narrowing conversions, such as a `double` added to a `float`. They wait for phase 2 (2-13).
+- [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass. Code scanning's results can be required the same way.
 - [ ] Add a build-status badge to the README.
 
 ### 1.6 Packaging (minimal)

@@ -29,6 +29,7 @@ Each phase leaves a working application behind it.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
+   - Deal with the alerts code scanning raised that phase 1 leaves: at first, 35 narrowing conversions ([github.md](github.md#code-scanning-on-since-2026-12-15)).
    - Straight after the test setup, the first new feature: CSV and Excel files as data sources, for reading and writing, through an in-memory HSQLDB database (decided 2026-12-15; [data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
    - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
      - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
@@ -85,7 +86,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 13.5, phase 2 about 18 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 117 in all. The tracker has the current figures.
+**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 13.5, phase 2 about 18.5 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 118 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -214,3 +215,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-15: Decided that CSV and Excel files become data sources, for reading and writing (the maintainer). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back through ModelGUI's own export, keeping a backup. It comes in phase 2, straight after the test setup (2-9 to 2-12, about 3.25 days). A test of CsvJdbc found two things: a quoted key never matches a numeric column, so link columns stay text; and 1.0.32's `.xlsx` export fails, which the Maven build fixes ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
 - 2026-12-15: Replaced `mgui-security` (1.2a-2). ModelGUI asks for a database password when it connects with a login, and keeps it in memory until it exits; data-source and driver files no longer hold passwords, and those stored by 1.0.32 are ignored. Built without the jar, only the changed classes differ, and a test with a stand-in database driver passed 33 checks. The Maven build (1.3-3) now waits only for jHDF (1.2-6), which needs MINC2 sample files from you (1.2-14) ([plan-phase-0-1.md](plan-phase-0-1.md#12a-keep-the-database-data-sources-decided-2026-12-15), [security.md](security.md#the-design-for-phase-12a-adopted-2026-12-15)).
 - 2026-12-15: Removed the ODBC driver (1.2a-3). It named the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either; the driver lists now offer MySQL and PostgreSQL, and the start-up log no longer reports the failure. `jdeps` found no other use of the JDK's internal classes in ModelGUI's own code ([plan-phase-0-1.md](plan-phase-0-1.md#12a-keep-the-database-data-sources-decided-2026-12-15), [concepts.md](concepts.md#the-jdks-internal-classes-can-disappear)).
+- 2026-12-15: Turned on code scanning (CodeQL), with GitHub's default setup: on every pull request, every push to `main` and weekly ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts. 3 point to a security bug, fixed in phase 1 under the exception for security (1.5-6) and described with the fix. 35 are narrowing conversions, for phase 2 (2-13).

@@ -1,6 +1,6 @@
 # GitHub: repository settings, and why
 
-Status: 2026-12-08. The settings live on GitHub, not in the repository, so this file records them. When a setting changes, change this file in the same pull request.
+Status: 2026-12-15. The settings live on GitHub, not in the repository, so this file records them. When a setting changes, change this file in the same pull request.
 
 ## Access
 - The repository is [neurocoglab/mgui](https://github.com/neurocoglab/mgui). The organisation is on the GitHub Team plan.
@@ -26,9 +26,10 @@ Nobody can bypass these, not even an admin.
 - The branch is deleted after merging. The "Update branch" button is on.
 
 ## GitHub Actions
-No workflows yet; CI arrives in phase 1.5.
-- Only GitHub's own actions (`actions/*`) may run. Any other action must be allowed by name.
+No workflows of our own yet; CI arrives in phase 1.5. GitHub runs two workflows of its own, for [Pages](#github-pages-on-since-2026-12-08) and [code scanning](#code-scanning-on-since-2026-12-15).
+- Only GitHub's own actions (`actions/*` and `github/*`) may run. Any other action must be allowed by name.
 - Every action must be **pinned to a full commit ID**, not a tag such as `@v4`. A tag can be moved to other code; a commit ID can't. Dependabot keeps the pins up to date.
+  - The rule covers the workflows in the repository. Code scanning's workflow, which GitHub manages, names its actions by tag and still runs.
 - The token that workflows receive is **read-only** by default. A workflow that needs more asks for it in its own `permissions:` block.
 - Workflows can't approve pull requests.
 
@@ -43,9 +44,22 @@ The repository went public on 2026-12-08, which makes these free.
   - **Validity checks** are on: for a token it finds, GitHub asks the issuer whether it still works, so a live secret stands out.
 - **Push protection:** a push that contains a recognised secret is refused. The person pushing can override it by giving a reason, and that raises an alert.
 - **Private vulnerability reporting:** people report a security problem on the Security tab without making it public, as `SECURITY.md` asks.
-- **Not on yet: code scanning (CodeQL),** static analysis that flags security bugs in the code. It is free for public repositories too.
 
 While the repository was private, secret scanning and code scanning would have been paid add-ons (GitHub Secret Protection, $19, and GitHub Code Security, $30, a month per active committer, as of December 2026). **Decided 2026-12-04: nothing is bought**, so they waited for the repository to go public.
+
+## Code scanning (on since 2026-12-15)
+CodeQL, GitHub's static analysis, reads the code without running it and raises an alert for code that looks like a known kind of bug, security bugs above all ([concepts.md](concepts.md#static-analysis-finding-bugs-without-running-the-code)). It is free for public repositories.
+- **GitHub's default setup:** GitHub keeps the configuration, so there is no workflow file in the repository. It is changed in the repository's settings, under code scanning.
+  - It analyses the Java code (CodeQL's `java-kotlin`), the only language it found.
+  - It needs no build: CodeQL reads the Java sources directly (build mode `none`), so it works before the Maven build. Until the POMs list the libraries (1.3), it can't see their classes, and understands calls into them less well.
+  - It runs on every push to `main`, on every pull request into `main`, and once a week. The weekly run applies CodeQL's newest queries to code that hasn't changed.
+  - **Queries:** the `default` suite, which gives few false alarms. The `security-extended` suite adds more queries, with more false alarms.
+  - **Threat model:** `remote`. Only data from a network counts as untrusted. ModelGUI is a desktop program that mostly reads files the user opens. The `local` threat model would count those too, and find more, with more noise: worth a look once the first alerts are dealt with.
+- **On a pull request** it adds a check, "CodeQL", and marks new alerts on the lines changed. Passing it isn't required to merge yet (1.5-4).
+- **Alerts** are listed on the Security tab. Each one is fixed, or dismissed with a reason, which GitHub keeps.
+- **The first scan** (2026-12-15, CodeQL 2.27.7, 76 queries, under 3 minutes) raised 38 alerts:
+  - 3 point to a security bug. It is fixed in phase 1, under the exception for security (1.5-6). Its details are published with the fix, as for any security problem ([concepts.md](concepts.md#report-security-problems-privately)).
+  - 35 flag a *narrowing conversion* in a compound assignment: `x += y` where `y` is the wider type, such as a `double` added to a `float`. Java converts the result silently, so it can lose precision or overflow. Those checked so far are deliberate. They are looked at in phase 2 (2-13).
 
 ## GitHub Pages (on since 2026-12-08)
 - Pages serves the `docs` folder of `main` at https://neurocoglab.github.io/mgui/, so the [tracker](tracker/index.html) is online at https://neurocoglab.github.io/mgui/tracker/.
