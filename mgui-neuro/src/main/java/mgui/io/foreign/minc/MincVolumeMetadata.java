@@ -25,8 +25,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.tree.DefaultMutableTreeNode;
-
 import org.jogamp.vecmath.Point3f;
 import org.jogamp.vecmath.Vector3f;
 
@@ -39,22 +37,22 @@ import mgui.interfaces.ProgressUpdater;
 import mgui.interfaces.logs.LoggingType;
 import mgui.interfaces.shapes.Volume3DInt;
 import mgui.interfaces.shapes.volume.VolumeMetadata;
+import mgui.io.foreign.minc.MincFile.Attribute;
+import mgui.io.foreign.minc.MincFile.Dataset;
+import mgui.io.foreign.minc.MincFile.Datatype;
+import mgui.io.foreign.minc.MincFile.Group;
 import mgui.numbers.MguiDouble;
 import mgui.numbers.MguiFloat;
 import mgui.numbers.MguiInteger;
 import mgui.numbers.MguiNumber;
 import mgui.numbers.MguiShort;
-import ncsa.hdf.object.Attribute;
-import ncsa.hdf.object.Dataset;
-import ncsa.hdf.object.Datatype;
-import ncsa.hdf.object.FileFormat;
-import ncsa.hdf.object.Group;
-import ncsa.hdf.object.h4.H4File;
-import ncsa.hdf.object.h5.H5File;
 
 
 /***************************************************************
  * Metadata for a Medical Imaging NetCDF (MINC) 2.0 format file.
+ * 
+ * <p>It reads MINC 2.0 (HDF5) and MINC 1.0 (netCDF) files through {@link MincFile}, in pure
+ * Java. Until 2.0 it used HDF Java and its native libraries.
  * 
  * @author typically
  * @version 1.0
@@ -76,7 +74,7 @@ public class MincVolumeMetadata implements VolumeMetadata {
 	Point3f origin;					// Origin, in world coordinates
 	
 	// HDF5 objects
-	FileFormat hdfile; 				// HDF4 or HDF5 format file	
+	MincFile hdfile; 				// MINC 1.0 (netCDF) or 2.0 (HDF5) file
 	Group root; 					// Root of HDF5 data structure
 	Group images_group; 			// Group containing the image data
 	Dataset image_ds; 				// Image dataset, for malformed files
@@ -110,14 +108,12 @@ public class MincVolumeMetadata implements VolumeMetadata {
 			return false;
 			}
 		try{
-			hdfile = new H5File(file.getAbsolutePath(), H5File.READ);
-			hdfile.open();
+			hdfile = MincFile.openMinc2(file.getAbsoluteFile());
 			format = 5;
 			InterfaceSession.log("MINC-2.0 format detected.", LoggingType.Debug);
 		}catch (Exception ex){
 			try{
-				hdfile = new H4File(file.getAbsolutePath(), H4File.READ);
-				hdfile.open();
+				hdfile = MincFile.openMinc1(file.getAbsoluteFile());
 				format = 4;
 				InterfaceSession.log("MINC-1.0 format detected.", LoggingType.Debug);
 			}catch (Exception ex2){
@@ -129,7 +125,7 @@ public class MincVolumeMetadata implements VolumeMetadata {
 		
 		try{
 			
-			root = (Group)(( DefaultMutableTreeNode)hdfile.getRootNode()).getUserObject();
+			root = hdfile.getRoot();
 			format = 5;
 			
 			// Search the tree, populate as we go
@@ -155,6 +151,7 @@ public class MincVolumeMetadata implements VolumeMetadata {
 			
 		}catch (Exception ex){
 			InterfaceSession.handleException(ex);
+			hdfile.close();
 			return false;
 			}
 	}
@@ -907,6 +904,8 @@ public class MincVolumeMetadata implements VolumeMetadata {
 		
 		}catch (Exception ex){
 			throw new IOException(ex);
+		}finally{
+			hdfile.close();
 			}
 		
 	}

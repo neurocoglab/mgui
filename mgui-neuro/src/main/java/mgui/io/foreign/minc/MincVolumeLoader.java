@@ -40,12 +40,10 @@ import mgui.stats.StatFunctions;
 
 
 /************************************
- * Loads Medical Imaging NetCDF (MINC) 2.0 format files, which are based on the HDF5 library.
- * Note that this loader requires the HDF5 Java library (see <a href="http://www.hdfgroup.org/hdf-java-html/hdfview/">
- * http://www.hdfgroup.org/hdf-java-html/hdfview/</a>). This requires a JNI binding, and is therefore not OS
- * independent. Since this violates the platform independence of ModelGUI (based on a "pure Java" implementation),
- * inclusion of this loader will be made available as a non-core functionality of the Project.
- * 
+ * Loads Medical Imaging NetCDF (MINC) 2.0 format files, which are based on the HDF5 library, and
+ * MINC 1.0 files, which are netCDF.
+ * Since 2.0 it reads them in pure Java (see {@link MincVolumeMetadata}), on every platform. Until
+ * then it needed the HDF Java library and its native (JNI) files.
  * 
  * @author Andrew Reid
  * @version 1.0
