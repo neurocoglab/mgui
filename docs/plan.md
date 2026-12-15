@@ -22,7 +22,7 @@ Each phase leaves a working application behind it.
    - Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.
    - Make the application start and run on Windows, macOS and Linux.
    - Add continuous integration that compiles the code.
-   - Keep the database data sources, but replace their password code, `mgui-security`, which the build can't use (decided 2026-12-15, reversing 2026-12-03: [data-sources.md](data-sources.md#why-they-stay)).
+   - Keep the database data sources, but replace their password code, `mgui-security`, which the build can't use (decided 2026-12-15, reversing 2026-12-03: [data-sources.md](data-sources.md#why-they-stay)). The password code was replaced on 2026-12-15.
    - ~~Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Remove SGT and its two plot types, whose licence doesn't fit the GPL (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
@@ -85,7 +85,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 14, phase 2 about 18 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 119 in all. The tracker has the current figures.
+**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 13.5, phase 2 about 18 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 118 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -107,7 +107,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 
 ## Open decisions
 - [x] **Phases 0–1:** decisions D1–D7 were confirmed as recommended on 2026-12-03 ([plan-phase-0-1.md](plan-phase-0-1.md#decisions-to-confirm-before-starting)).
-- [x] **mgui-security source:** found inside the jar. Phase 1.2a replaces it, as the data sources stay, and its problems are moot: it was experimental ([security.md](security.md#the-problems-are-moot-2026-12-08)).
+- [x] **mgui-security source:** found inside the jar. Phase 1.2a replaced it on 2026-12-15, as the data sources stay, and its problems are moot: it was experimental ([security.md](security.md#the-problems-are-moot-2026-12-08)).
 - [x] **jung-fork-2.3.2:** the source is [neurocoglab/jung](https://github.com/neurocoglab/jung). It will be imported as a module (phase 1.2).
 - [x] **mgui-exec:** kept as the thin application module on top of core and neuro, rather than absorbed into core (2026-12-03). See [1.3](plan-phase-0-1.md#13-modules-and-build-files) and [concepts.md](concepts.md).
 - [x] **Scope:** which subsystems are still wanted? Decided on 2026-12-14:
@@ -212,3 +212,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Surveyed the data sources (1.2a-1), to plan their removal: 74 files, and 11 more that refer to them, checked by a trial deletion. 20 other files use only `DataType` and `DataTypes`. Apache POI's only user is the Excel export of data tables ([data-sources.md](data-sources.md)).
 - 2026-12-15: Decided to keep the database data sources (the maintainer), reversing 2026-12-03. The main reason for dropping them, `mgui-security`'s published keys, was moot from 2026-12-08; the old drivers can be upgraded; and users keep working features, such as linking vertex data to tables. Phase 1.2a now replaces `mgui-security` (1.2a-2), removes the ODBC driver, which couldn't load (1.2a-3), and adds current drivers after the Maven build (1.2a-4). What the feature becomes is decided with the other considered features ([data-sources.md](data-sources.md#why-they-stay)).
 - 2026-12-15: Decided that CSV and Excel files become data sources, for reading and writing (the maintainer). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back through ModelGUI's own export, keeping a backup. It comes in phase 2, straight after the test setup (2-9 to 2-12, about 3.25 days). A test of CsvJdbc found two things: a quoted key never matches a numeric column, so link columns stay text; and 1.0.32's `.xlsx` export fails, which the Maven build fixes ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
+- 2026-12-15: Replaced `mgui-security` (1.2a-2). ModelGUI asks for a database password when it connects with a login, and keeps it in memory until it exits; data-source and driver files no longer hold passwords, and those stored by 1.0.32 are ignored. Built without the jar, only the changed classes differ, and a test with a stand-in database driver passed 33 checks. The Maven build (1.3-3) now waits only for jHDF (1.2-6), which needs MINC2 sample files from you (1.2-14) ([plan-phase-0-1.md](plan-phase-0-1.md#12a-keep-the-database-data-sources-decided-2026-12-15), [security.md](security.md#the-design-for-phase-12a-adopted-2026-12-15)).

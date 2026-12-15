@@ -21,9 +21,8 @@ package mgui.interfaces.datasources;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -36,7 +35,6 @@ import javax.swing.JTextField;
 import mgui.datasources.DataConnection;
 import mgui.datasources.DataSource;
 import mgui.datasources.DataSourceDriver;
-import mgui.datasources.security.SecureDataSourceFunctions;
 import mgui.datasources.util.DataSourceFunctions;
 import mgui.interfaces.InterfaceDialogBox;
 import mgui.interfaces.InterfaceEnvironment;
@@ -78,7 +76,6 @@ public class DataSourceDialogBox extends InterfaceOptionsDialogBox implements Ac
 	
 	String checked = CHK_LOCAL;
 	boolean blnUpdate = true;
-	boolean is_encrypted = false;
 	LineLayout lineLayout;
 	
 	DataSource temp_source;
@@ -108,21 +105,6 @@ public class DataSourceDialogBox extends InterfaceOptionsDialogBox implements Ac
 		cmbDriver.addActionListener(this);
 		cmbDriver.setActionCommand("Driver Changed");
 		
-		txtPassword.addKeyListener(new KeyListener() {
-			public void keyPressed(KeyEvent keyEvent) {
-				is_encrypted = false;
-			}
-			
-		    public void keyReleased(KeyEvent keyEvent) {
-		    
-		    }
-		    
-		    public void keyTyped(KeyEvent keyEvent) {
-		    	//is_encrypted = false;
-		    }
-		});
-		
-		txtPassword.setActionCommand("Password Changed");
 		LineLayout layout = new LineLayout(25, 5, 0);
 		
 		newDataSourcePanel.setLayout(layout);
@@ -176,20 +158,13 @@ public class DataSourceDialogBox extends InterfaceOptionsDialogBox implements Ac
 		//fill text boxes with current data source
 		//DataSourceOptions _options = (DataSourceOptions)options;
 		DataSource source = temp_source;
-		
-		is_encrypted = false;
-		
+
 		if (source != null){
 			blnUpdate = false;
 			//txtConnName.setText(source.getConnection().getName());
 			cmbDriver.setSelectedItem(getSourceName(source.getConnection().getDriver()));
 			txtLogin.setText(source.getConnection().getLogin());
-			//set password?
-			String password = source.getConnection().getPassword();
-			if (password.length() > 0){
-				txtPassword.setText(password);
-				is_encrypted = true;
-				}
+			// A stored password is never shown; the field stays empty
 			blnUpdate = true;
 			}
 		
@@ -286,59 +261,38 @@ public class DataSourceDialogBox extends InterfaceOptionsDialogBox implements Ac
 			return;
 		}
 		
-		if (e.getActionCommand().equals("Password Changed")){
-			if (!blnUpdate) return;
-			is_encrypted = false;
-			return;
-			}
-		
 		if (e.getActionCommand().equals(DLG_CMD_OK)){
 			//add new datasource to interface
-			
+
 			DataSourceOptions _options = (DataSourceOptions)options;
-			
+
 			DataConnection conn = new DataConnection();
 			conn.setName(getDataSourceName());
 			conn.setLogin(txtLogin.getText());
-			String encrypted_password = null;
-			if (txtPassword.getPassword().length > 0){
-				if (!is_encrypted){
-					try{
-						encrypted_password = 
-							SecureDataSourceFunctions.getEncryptedPassword(txtPassword.getPassword());
-					}catch (Exception ex){
-						JOptionPane.showMessageDialog(InterfaceSession.getSessionFrame(), 
-													  "Error encrypting password!", 
-													  "Set Data Source", 
-													  JOptionPane.ERROR_MESSAGE);
-						InterfaceSession.handleException(ex);
-						return;
-						}
-					conn.setPassword(encrypted_password);
-				}else{
-					conn.setPassword(new String(txtPassword.getPassword()));
-					}
-			}else{
-				if (_options.source != null)
-					conn.setPassword(""); //_options.source.getConnection().getPassword());
-				}
-			
+
 			String d = (String)cmbDriver.getSelectedItem();
 			if (d != null){
 				DataSourceDriver driver = InterfaceEnvironment.getDataSourceDriver(d);
 				conn.setDriver(driver.getClassName());
 				conn.setUrl(getDataSourceUrl()); //, getDataSource()));
 				}
-			
+
+			// A typed password is kept for this session only; it is never written to a file.
+			// With the field empty, ModelGUI asks for the password when it connects.
+			char[] password = txtPassword.getPassword();
+			if (password.length > 0 && conn.getUrl() != null && conn.getLogin().length() > 0)
+				InterfaceEnvironment.getCredentialStore().setPassword(conn.getUrl(), conn.getLogin(), password);
+			Arrays.fill(password, '\0');
+			txtPassword.setText("");
+
 			DataSource ds = new DataSource(conn);
-			
+
 			if (chkNew.isSelected()){
 				// Try to create new database...
-				DataSource new_source = DataSourceFunctions.createNewDataSource(conn.getDriver(), 
-																				conn.getName(), 
-																				conn.getUrl(), 
-																				conn.getLogin(), 
-																				conn.getPassword());
+				DataSource new_source = DataSourceFunctions.createNewDataSource(conn.getDriver(),
+																				conn.getName(),
+																				conn.getUrl(),
+																				conn.getLogin());
 				
 				if (new_source == null){
 					JOptionPane.showMessageDialog(InterfaceSession.getSessionFrame(), 

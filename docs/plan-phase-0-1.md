@@ -176,7 +176,7 @@ Make each item its own commit, so any one can be reverted.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
-- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4), `mgui-security` (replaced in 1.2a-2) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
+- **The POMs (1.3) come after three of these.** A Maven build takes every library from Central or `third-party/`. JAI, `mgui-security` and HDF Java are in neither, and code that is compiled still uses them. So they go first: JAI (1.2-4, done), `mgui-security` (replaced in 1.2a-2, done) and HDF Java (1.2-6, which needs MINC2 sample files from you). Found on 2026-12-14; the tracker had shown the POMs as ready.
 
 | Current jar | Used by | Phase 1 action |
 |---|---|---|
@@ -195,7 +195,7 @@ Notes on the table:
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
-| `mgui-security.jar` | core 7 | **Replaced** (1.2a-2): ModelGUI asks for database passwords when it connects. It is not vendored, because it contains public keys. |
+| `mgui-security.jar` | core 7 | **Replaced** on 2026-12-15 (1.2a-2): ModelGUI asks for database passwords when it connects. It is not vendored, because it contains public keys. |
 | `mysql-connector 5.1.7`, `postgresql 9.0` | loaded by name at runtime | **Kept**, at current versions from Central (1.2a-4), after the Maven build. MySQL's driver class has a new name, and its licence is [question 6](../THIRD-PARTY.md#open-licence-questions). |
 | `niftijlib`, `commons-math-1.2`, `commons-math3` javadoc jar | nothing | Drop. Core has its own `Nifti1Dataset`. |
 | `colt` | nothing, since 2026-12-04 | Drop. Its only users were five JUNG classes that nothing used; they are gone, because part of Colt's jar has a licence the GPL doesn't allow. |
@@ -234,11 +234,17 @@ Their removal was decided on 2026-12-03 and reversed on 2026-12-15: they stay, a
   - 74 files, and 11 more that refer to them. 20 other files use only `DataType` and `DataTypes`, which describe value types.
   - A trial deletion compiled with errors in those 11 files only. It found one the text search had missed.
   - Apache POI's only user is the Excel export of data tables.
-- [ ] Replace `mgui-security` (1.2a-2), as [security.md](security.md#the-design-for-phase-12a-adopted-2026-12-15) describes. The Maven build (1.3-3) waits for this.
-  - ModelGUI asks for a database password when it connects, and keeps it in memory only.
-  - The 7 core files that call `mgui-security` change, and the `setDataSourceKey` init command goes.
-  - Passwords stored by 1.0.32 and earlier are ignored, so they are typed once more.
+- [x] Replace `mgui-security` (1.2a-2), as [security.md](security.md#the-design-for-phase-12a-adopted-2026-12-15) describes. **Done** on 2026-12-15:
+  - ModelGUI asks for a database password the first time it connects with a login, and keeps it in memory until it exits. A password the database refuses is forgotten, so the next try asks again.
+  - A password typed in the data-source or driver dialog is kept the same way. The dialogs no longer show stored passwords.
+  - Data-source files and driver files hold the URL and login only. Passwords stored by 1.0.32 and earlier are ignored, so they are typed once more.
+  - New in core: the `CredentialStore` interface, `SessionCredentialStore`, and `PasswordDialog`, which asks. 17 files changed, including the 7 that called `mgui-security`. The `setDataSourceKey` init command is gone, and so is its commented-out line in the three init files.
   - This is a behaviour change, under the exception for security. The CHANGELOG records it.
+  - Checked:
+    - Built without `mgui-security.jar`, only the changed classes differ from the previous build.
+    - A test with a stand-in JDBC driver made 33 checks. It asks once, forgets a refused password and keeps it through other failures, writes no password, and still reads 1.0.32's files.
+    - A second test drove the password dialog. The application starts and closes as before.
+  - The Maven build (1.3-3) no longer waits for this.
 - [ ] Remove the ODBC driver (1.2a-3). It needs the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either. Its default setting was for CSV files, which come back in phase 2 through HSQLDB ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
 - [ ] Add current MySQL and PostgreSQL drivers to the build (1.2a-4), after 1.3-3.
   - Settle [licence question 6](../THIRD-PARTY.md#open-licence-questions), about MySQL's driver, first.

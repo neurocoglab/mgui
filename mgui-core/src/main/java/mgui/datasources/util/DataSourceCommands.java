@@ -28,14 +28,13 @@ import java.io.IOException;
 
 
 import mgui.command.CommandInstance;
-import mgui.datasources.security.SecureDataSourceFunctions;
 import mgui.interfaces.InterfaceEnvironment;
 import mgui.interfaces.InterfaceSession;
 import mgui.interfaces.logs.LoggingType;
-import mgui.interfaces.security.StringEncrypter.EncryptionException;
 
 /*****************************************************
- * Utility for defining a JDBC driver with login and encrypted password.
+ * Utility for defining a JDBC driver with a login. Passwords are never written to driver files:
+ * ModelGUI asks for them when it connects.
  * 
  * @author Andrew Reid
  * @version 1.0
@@ -73,14 +72,13 @@ public class DataSourceCommands extends CommandInstance {
 
 	
 	/********************************************************
-	 * Defines a JDBC driver file (*.driver) with login and encrypted password. If the file exists, it will be
+	 * Defines a JDBC driver file (*.driver) with a login. If the file exists, it will be
 	 * altered; otherwise it will be created.
 	 * 
 	 * <p>Parameters [required]
 	 * <ul>
 	 * <li>file_name			The file name of the driver; defines the file name as [file_name].driver
 	 * <li>login				Login for the driver.
-	 * <li>password				Plain text password for the driver.
 	 * </ul>
 	 * 
 	 * <p>Parameters [optional]
@@ -112,19 +110,9 @@ public class DataSourceCommands extends CommandInstance {
 			return false;
 			}
 		
-		String password = parameters.get("password");
-		if (password == null){
-			InterfaceSession.log("define_jdbc_driver: Parameter 'password' is not optional.", LoggingType.Errors);
-			return false;
-			}
-		
-		String encrypted = null;
-		try{
-			encrypted = SecureDataSourceFunctions.getEncryptedPassword(password.toCharArray());
-		}catch (EncryptionException ex){
-			InterfaceSession.log("define_jdbc_driver: Could not encrypt password: " + ex.getMessage(), LoggingType.Errors);
-			return false;
-			}
+		if (parameters.get("password") != null)
+			InterfaceSession.log("define_jdbc_driver: Parameter 'password' is ignored: passwords are never " +
+								 "written to driver files.", LoggingType.Warnings);
 		
 		String driver_url = "jdbc:";
 		String driver_name = file_name;
@@ -177,7 +165,7 @@ public class DataSourceCommands extends CommandInstance {
 				}
 			
 			BufferedWriter writer = new BufferedWriter(new FileWriter(file));
-			writer.write(driver_class + " " + driver_url + " " + driver_name + " " + login + " " + encrypted);
+			writer.write(driver_class + " " + driver_url + " " + driver_name + " " + login);
 			
 			writer.close();
 			

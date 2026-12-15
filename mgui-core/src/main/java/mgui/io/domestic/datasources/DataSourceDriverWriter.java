@@ -68,11 +68,11 @@ public class DataSourceDriverWriter extends FileWriter{
 			if (name.contains(" "))
 				name = "\"" + name + "\"";
 			
-			writer.write(class_name + " " + 
-						 driver.getUrl() + " " + 
-						 name + " " + 
-						 driver.getLogin() + " " + 
-						 driver.getPassword());
+			// No password: passwords are never written to files
+			writer.write(class_name + " " +
+						 driver.getUrl() + " " +
+						 name + " " +
+						 driver.getLogin());
 			
 			writer.close();
 			return true;

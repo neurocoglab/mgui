@@ -49,15 +49,14 @@ import mgui.interfaces.logs.LoggingType;
 public class PostgreSQLDriver extends DataSourceDriver {
 	
 	public PostgreSQLDriver(){
-		this("jdbc:postgresql://localhost", "", "");
+		this("jdbc:postgresql://localhost", "");
 	}
 	
-	public PostgreSQLDriver(String url, String user, String password){
+	public PostgreSQLDriver(String url, String user){
 		super("PostgreSQL", 
 			  "org.postgresql.Driver", 
 			  url, 
-			  user, 
-			  password);
+			  user);
 		this.ssl = false;
 		attributes = new AttributeList();
 		attributes.add(new Attribute<String>("encoding", "UTF8"));
@@ -179,7 +178,7 @@ public class PostgreSQLDriver extends DataSourceDriver {
 	
 	@Override
 	public Object clone(){
-		return new PostgreSQLDriver(url, login, password);
+		return new PostgreSQLDriver(url, login);
 	}
 	
 	@Override

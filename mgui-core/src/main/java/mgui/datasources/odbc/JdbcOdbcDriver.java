@@ -32,15 +32,14 @@ import mgui.datasources.DataSourceDriver;
 public class JdbcOdbcDriver extends DataSourceDriver {
 
 	public JdbcOdbcDriver(){
-		this("jdbc:odbc:Driver={Microsoft Text Driver (*.txt; *.csv)}", "", "");
+		this("jdbc:odbc:Driver={Microsoft Text Driver (*.txt; *.csv)}", "");
 	}
 	
-	public JdbcOdbcDriver(String url, String user, String password){
+	public JdbcOdbcDriver(String url, String user){
 		super("JDBC-ODBC", 
 			  "sun.jdbc.odbc.JdbcOdbcDriver", 
 			  url, 
-			  user, 
-			  password);
+			  user);
 				
 	}
 	
@@ -58,7 +57,7 @@ public class JdbcOdbcDriver extends DataSourceDriver {
 	
 	@Override
 	public Object clone(){
-		return new JdbcOdbcDriver(url, login, password);
+		return new JdbcOdbcDriver(url, login);
 	}
 	
 }

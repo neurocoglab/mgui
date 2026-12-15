@@ -52,9 +52,11 @@ import org.xml.sax.Attributes;
  * <li>Connection name
  * <li>File location
  * <li>Login
- * <li>Password //TODO implement security on this
  * </ul>
- * 
+ *
+ * <p>It holds no password: passwords are kept by the session's {@link CredentialStore}, and are
+ * never written to files.
+ *
  * @author Andrew Reid
  * @version 1.0
  * @since 1.0.0
@@ -84,10 +86,7 @@ public class DataConnection extends AbstractInterfaceObject
 		attributes.add(new Attribute<String>("name" , "no-name"));
 		attributes.add(new Attribute<File>("file" , new File("")));
 		attributes.add(new Attribute<String>("login" , ""));
-		Attribute<String> a = new Attribute<String>("password" , "");
-		a.setSecret(true);
-		attributes.add(a);
-		
+
 	}
 	
 	public Icon getObjectIcon(){
@@ -125,15 +124,6 @@ public class DataConnection extends AbstractInterfaceObject
 		return (String)attributes.getValue("login");
 	}
 	
-	/*********************************
-	 * Returns the password for this connection. Password should be decrypted
-	 * using <code>SecurityFunctions.getKeyDecryptedString()</code>.
-	 * @param s
-	 */
-	public String getPassword(){
-		return (String)attributes.getValue("password");
-	}
-	
 	public File getFile(){
 		return (File)attributes.getValue("file");
 	}
@@ -154,16 +144,6 @@ public class DataConnection extends AbstractInterfaceObject
 	
 	public void setLogin(String s){
 		attributes.setValue("login", s);
-	}
-	
-	/*********************************
-	 * Sets the password for this connection. Password should already be encrypted
-	 * using <code>SecureDataSourceFunctions.getEncryptedPassword()</code>.
-	 * @param s
-	 */
-	public void setPassword(String s){
-		attributes.getAttribute("password").setValue(s);
-		
 	}
 	
 	public void setFile(File f){
@@ -217,8 +197,7 @@ public class DataConnection extends AbstractInterfaceObject
 					String value = line.substring(c + 1);
 					if (item.equals("name")) setName(value);
 					if (item.equals("file")) setFile(new File(value));
-					if (item.equals("password")) 
-						setPassword(value);
+					// A "password" line, written by 1.0.32 or earlier, is ignored
 					if (item.equals("login")) setLogin(value);
 					if (item.equals("url")) setUrl(value);
 					if (item.equals("driver")) setDriver(value);
@@ -304,7 +283,6 @@ public class DataConnection extends AbstractInterfaceObject
 					 "\n" + _tab2 + "name='" + getName() + "'" +
 					 "\n" + _tab2 + "driver='" + getDriver() + "'" +
 					 "\n" + _tab2 + "login='" + getLogin() + "'" +
-					 "\n" + _tab2 + "password='" + getPassword() + "'" +
 					 "\n" + _tab2 + "url='" + getUrl() + "'" +
 					 "\n" + _tab2 + "file='" + getFile() + "'" +
 					 "\n" + _tab + "/>\n");

@@ -20,12 +20,11 @@
 package mgui.interfaces.datasources;
 
 import java.awt.event.ActionEvent;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.io.File;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 
@@ -41,7 +40,6 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 
 import mgui.datasources.DataSourceDriver;
-import mgui.datasources.security.SecureDataSourceFunctions;
 import mgui.interfaces.InterfaceDialogBox;
 import mgui.interfaces.InterfaceEnvironment;
 import mgui.interfaces.InterfaceOptionsDialogBox;
@@ -53,14 +51,13 @@ import mgui.interfaces.attributes.table.AttributeTableModel;
 import mgui.interfaces.layouts.LineLayout;
 import mgui.interfaces.layouts.LineLayoutConstraints;
 import mgui.interfaces.logs.LoggingType;
-import mgui.interfaces.security.StringEncrypter;
 import mgui.io.FileLoader;
 import mgui.io.domestic.datasources.DataSourceDriverLoader;
 import mgui.io.domestic.datasources.DataSourceDriverWriter;
 
 /*************************************************************
- * Dialog box which allows user to set up the data source drivers, i.e., with login, url, and password
- * information.
+ * Dialog box which allows user to set up the data source drivers, i.e., with login and url
+ * information. A password typed here is kept for the session only, and is never saved to file.
  * 
  * @author Andrew Reid
  * @version 1.0
@@ -94,7 +91,6 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 	JTable attr_table;
 	AttributeTableModel attr_table_model;
 	
-	boolean is_encrypted = false;
 	DataSourceDriver new_driver = null;
 	Class<? extends DataSourceDialogPanel> dialog_class = null;
 	
@@ -134,16 +130,6 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 		cmdAddNew.setActionCommand("Add New");
 		cmdRemove.addActionListener(this);
 		cmdRemove.setActionCommand("Revert");
-		
-		txtPassword.addKeyListener(new KeyListener() {
-			public void keyPressed(KeyEvent keyEvent) {
-				is_encrypted = false;
-			}
-			
-		    public void keyReleased(KeyEvent keyEvent) { }
-		    
-		    public void keyTyped(KeyEvent keyEvent) { }
-		});
 		
 		LineLayoutConstraints c = new LineLayoutConstraints(1, 1, 0.05, 0.3, 1);
 		mainPanel.add(lblDriver, c);
@@ -244,6 +230,22 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 		this.repaint();
 	}
 	
+	/*************************************************************
+	 * Keeps a typed password in the session's credential store, under the driver's URL and
+	 * login, and clears the field. The password is never written to a file. With the field
+	 * empty, nothing changes: ModelGUI asks for the password when it connects.
+	 *
+	 * @param url
+	 * @param login
+	 */
+	protected void storeTypedPassword(String url, String login){
+		char[] password = txtPassword.getPassword();
+		if (password.length > 0 && url != null && url.length() > 0 && login != null && login.length() > 0)
+			InterfaceEnvironment.getCredentialStore().setPassword(url, login, password);
+		Arrays.fill(password, '\0');
+		txtPassword.setText("");
+	}
+
 	protected boolean controlsValid(){
 		
 		if (cmbDriver.getSelectedItem() == null) return false;
@@ -311,8 +313,7 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 			txtName.setText(driver.getName());
 			txtClass.setText(driver.getClassName());
 			txtLogin.setText(driver.getLogin());
-			txtPassword.setText(driver.getPassword());
-			is_encrypted = true;
+			txtPassword.setText("");	// A stored password is never shown
 			txtUrl.setText(driver.getUrl());
 			
 			updateAttributeTable();
@@ -385,19 +386,13 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 				new_driver.setUrl("");
 			if (new_driver.getLogin() == null)
 				new_driver.setLogin("");
-			if (new_driver.getPassword() == null){
-				new_driver.setPassword("");
-				is_encrypted = false;
-			}else{
-				is_encrypted = true;
-				}
-			
+
 			updateControls();
-			
+
 			txtName.setText(new_driver.getName());
 			txtClass.setText(new_driver.getClassName());
 			txtLogin.setText(new_driver.getLogin());
-			txtPassword.setText(new_driver.getPassword());
+			txtPassword.setText("");
 			txtUrl.setText(new_driver.getUrl());
 			
 			return;
@@ -422,25 +417,8 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 			new_driver.setClassName(txtClass.getText());
 			new_driver.setUrl(txtUrl.getText());
 			new_driver.setLogin(txtLogin.getText());
-			String password = null;
-			
-			if (this.is_encrypted){
-				password = String.valueOf(txtPassword.getPassword());
-			}else{
-				try{
-					password = SecureDataSourceFunctions.getEncryptedPassword(txtPassword.getPassword());
-				}catch (StringEncrypter.EncryptionException ex){
-					JOptionPane.showMessageDialog(InterfaceSession.getSessionFrame(), 
-												  "Could not encrypt password for driver.", 
-												  "Update Data Source Driver", 
-												  JOptionPane.ERROR_MESSAGE);
-					InterfaceSession.handleException(ex, LoggingType.Verbose);
-					return;
-					}
-				}
-			
-			new_driver.setPassword(password);
-			
+			storeTypedPassword(new_driver.getUrl(), new_driver.getLogin());
+
 			if (!InterfaceEnvironment.addDataSourceDriver(new_driver)){
 				JOptionPane.showMessageDialog(InterfaceSession.getSessionFrame(), 
 											  "Name '" + new_driver.getName() + "' already exists.", 
@@ -490,22 +468,7 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 			driver.setLogin(txtLogin.getText());
 			driver.setUrl(txtUrl.getText());
 			driver.setClassName(txtClass.getText());
-			String password = null;
-			if (this.is_encrypted){
-				password = String.valueOf(txtPassword.getPassword());
-			}else{
-				try{
-					password = SecureDataSourceFunctions.getEncryptedPassword(txtPassword.getPassword());
-				}catch (StringEncrypter.EncryptionException ex){
-					JOptionPane.showMessageDialog(InterfaceSession.getSessionFrame(), 
-												  "Could not encrypt password for driver.", 
-												  "Update Data Source Driver", 
-												  JOptionPane.ERROR_MESSAGE);
-					InterfaceSession.handleException(ex, LoggingType.Verbose);
-					return;
-					}
-				}
-			driver.setPassword(password);
+			storeTypedPassword(driver.getUrl(), driver.getLogin());
 			driver.setAttributes(attr_table_model.attributes);
 			updateDialog();
 			cmbDriver.setSelectedItem(current);
@@ -606,30 +569,15 @@ public class DataSourceDriverDialogBox extends InterfaceOptionsDialogBox {
 			
 			DataSourceDriverWriter writer = (DataSourceDriverWriter)driver.getFileWriter();
 			writer.setFile(fc.getSelectedFile());
-			
-			String password = null;
-			if (this.is_encrypted){
-				password = String.valueOf(txtPassword.getPassword());
-			}else{
-				try{
-					password = SecureDataSourceFunctions.getEncryptedPassword(txtPassword.getPassword());
-				}catch (StringEncrypter.EncryptionException ex){
-					JOptionPane.showMessageDialog(InterfaceSession.getSessionFrame(), 
-												  "Could not encrypt password for driver.", 
-												  "Write Data Source Driver", 
-												  JOptionPane.ERROR_MESSAGE);
-					InterfaceSession.handleException(ex, LoggingType.Verbose);
-					return;
-					}
-				}
-			
+
 			DataSourceDriver new_driver = (DataSourceDriver)driver.clone();
 			new_driver.setName(name);
 			new_driver.setClassName(txtClass.getText());
 			new_driver.setUrl(txtUrl.getText());
 			new_driver.setLogin(txtLogin.getText());
-			new_driver.setPassword(password);
-			
+			// The file gets the login only; a typed password is kept for this session
+			storeTypedPassword(new_driver.getUrl(), new_driver.getLogin());
+
 			try{
 				new_driver.setUrlReference(fc.getSelectedFile().toURI().toURL());
 			}catch (MalformedURLException ex){

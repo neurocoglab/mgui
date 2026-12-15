@@ -21,13 +21,15 @@ package mgui.datasources;
 
 import java.net.URL;
 import java.sql.Connection;
+import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.sql.Types;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 
-import mgui.datasources.security.SecureDataSourceFunctions;
+import mgui.interfaces.InterfaceEnvironment;
 import mgui.interfaces.InterfaceSession;
 import mgui.interfaces.attributes.Attribute;
 import mgui.interfaces.attributes.AttributeList;
@@ -36,7 +38,6 @@ import mgui.interfaces.datasources.DataSourceDialogPanel;
 import mgui.interfaces.io.InterfaceIOType;
 import mgui.interfaces.io.PersistentObject;
 import mgui.interfaces.logs.LoggingType;
-import mgui.interfaces.security.StringEncrypter;
 import mgui.io.FileLoader;
 import mgui.io.FileWriter;
 import mgui.io.InterfaceIO;
@@ -46,7 +47,10 @@ import mgui.io.domestic.datasources.DataSourceDriverWriter;
 
 /*************************************
  * Defines a JDBC driver for a {@link DataConnection}.
- * 
+ *
+ * <p>A driver has a login but no password: passwords are kept by the session's
+ * {@link CredentialStore}, never in a driver.
+ *
  * @author Andrew Reid
  * @version 1.0
  * @since 1.0
@@ -59,7 +63,6 @@ public class DataSourceDriver implements PersistentObject,
 	protected String name;
 	protected String className;
 	protected String login;
-	protected String password;
 	protected String url;
 	protected boolean ssl = false;
 
@@ -74,23 +77,21 @@ public class DataSourceDriver implements PersistentObject,
 	}
 	
 	public DataSourceDriver(String name, String class_name, String url){
-		this(name, class_name, url, "root", "");
+		this(name, class_name, url, "root");
 	}
-	
-	public DataSourceDriver(String name, String class_name, String url, String user, String password){
+
+	public DataSourceDriver(String name, String class_name, String url, String user){
 		this.name = name;
 		className = class_name;
 		this.url = url;
 		this.login = user;
-		this.password = password;
 	}
-	
-	public DataSourceDriver(String name, String class_name, String url, String user, String password, boolean ssl){
+
+	public DataSourceDriver(String name, String class_name, String url, String user, boolean ssl){
 		this.name = name;
 		className = class_name;
 		this.url = url;
 		this.login = user;
-		this.password = password;
 		this.ssl = ssl;
 	}
 	
@@ -218,14 +219,6 @@ public class DataSourceDriver implements PersistentObject,
 		this.login = login;
 	}
 
-	public String getPassword() {
-		return password;
-	}
-
-	public void setPassword(String password) {
-		this.password = password;
-	}
-
 	public String getUrl() {
 		return url;
 	}
@@ -305,9 +298,48 @@ public class DataSourceDriver implements PersistentObject,
 		return DataTypes.getSQLTypeStr(sql_type, length);
 	}
 	
-	public Connection getConnection() throws StringEncrypter.EncryptionException,
-	   										 SQLException{
-		return SecureDataSourceFunctions.getSecureConnection(url, login, password);
+	/*************************************************************
+	 * Opens a connection to this driver's URL, with its login. See
+	 * {@link #openConnection(String, String)}.
+	 *
+	 * @return The connection
+	 * @throws SQLException If the connection fails, or no password was given
+	 */
+	public Connection getConnection() throws SQLException{
+		return openConnection(url, login);
+	}
+
+	/*************************************************************
+	 * Opens a JDBC connection to {@code url}. With a login, the password comes from the
+	 * session's {@link CredentialStore}, which asks the user for it if it doesn't know it yet.
+	 *
+	 * <p>If the database refuses the password, the store forgets it, so that it is asked for
+	 * again next time.
+	 *
+	 * @param url The JDBC URL of the database
+	 * @param login The login; if {@code null} or empty, connects without one
+	 * @return The connection
+	 * @throws SQLException If the connection fails, or no password was given
+	 */
+	public static Connection openConnection(String url, String login) throws SQLException{
+		if (login == null || login.length() == 0)
+			return DriverManager.getConnection(url);
+
+		CredentialStore store = InterfaceEnvironment.getCredentialStore();
+		char[] password = store.getPassword(url, login);
+		if (password == null)
+			throw new SQLException("No password given for '" + login + "' at " + url + ".");
+		try{
+			return DriverManager.getConnection(url, login, new String(password));
+		}catch (SQLException ex){
+			// SQL states of class 28 mean the login was refused. Some drivers give no state.
+			String state = ex.getSQLState();
+			if (state == null || state.startsWith("28"))
+				store.forgetPassword(url, login);
+			throw ex;
+		}finally{
+			Arrays.fill(password, '\0');
+			}
 	}
 	
 	/***********************************************************
@@ -334,8 +366,7 @@ public class DataSourceDriver implements PersistentObject,
 		return new DataSourceDriver(name,
 								    className,
 								    url,
-								    login,
-								    password);
+								    login);
 	}
 	
 	/************************************************

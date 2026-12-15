@@ -43,15 +43,14 @@ import mgui.interfaces.logs.LoggingType;
 public class MySQLDriver extends DataSourceDriver {
 
 	public MySQLDriver(){
-		this("jdbc:mysql://localhost:3306", "root", "");
+		this("jdbc:mysql://localhost:3306", "root");
 	}
 	
-	public MySQLDriver(String url, String user, String password){
+	public MySQLDriver(String url, String user){
 		super("MySQL", 
 			  "com.mysql.jdbc.Driver", 
 			  url, 
-			  user, 
-			  password);
+			  user);
 	}
 	
 	@Override
@@ -95,7 +94,7 @@ public class MySQLDriver extends DataSourceDriver {
 	
 	@Override
 	public Object clone(){
-		return new MySQLDriver(url, login, password);
+		return new MySQLDriver(url, login);
 	}
 	
 	@Override
