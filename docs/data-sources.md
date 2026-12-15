@@ -1,6 +1,6 @@
 # The database data sources
 
-Status: surveyed on 2026-12-14 (1.2a-1). **They stay (decided 2026-12-15).** This reverses the decision of 2026-12-03 to remove them ([plan](plan.md#open-decisions)). Phase 1 replaces only their password code. Phase 3 decides what the feature becomes ([plan](plan.md#features-under-consideration)).
+Status: surveyed on 2026-12-14 (1.2a-1). **They stay (decided 2026-12-15).** This reverses the decision of 2026-12-03 to remove them ([plan](plan.md#open-decisions)). Phase 1 replaces only their password code. In phase 2, **CSV and Excel files become data sources too**, for reading and writing ([below](#csv-and-excel-files-decided-2026-12-15), decided 2026-12-15).
 
 "Data source" means two things in ModelGUI. This document is about the **database connections** (JDBC): `mgui.datasources` and `mgui.interfaces.datasources`, and the code built on them. The data sources of plots and models (`InterfaceDataSource`, `PlotXYDataSource` and the like) are something else.
 
@@ -23,13 +23,57 @@ What keeping them costs:
   - Data-source files and driver files keep the URL and login. A password that 1.0.32 or earlier stored in them is ignored, so it is typed once more.
   - It changes the 7 core files that call `mgui-security`, and drops the `setDataSourceKey` init command. The shipped init files have that command commented out, and an init file that still has it starts as before, because ModelGUI ignores commands it doesn't know.
   - This is a behaviour change, made under phase 1's exception for security.
-- **The ODBC driver goes (1.2a-3).** It needs the JDBC-ODBC bridge, which Java 8 removed. It couldn't load in 1.0.32 either, and the start-up log says so on every run. Nobody loses a working connection.
+- **The ODBC driver goes (1.2a-3).** It needs the JDBC-ODBC bridge, which Java 8 removed. It couldn't load in 1.0.32 either, and the start-up log says so on every run. Nobody loses a working connection. Its default setting was Microsoft's driver for CSV files: CSV files come back in phase 2, on every system.
 - **The build adds current drivers (1.2a-4),** once the Maven build exists. MySQL Connector/J 5.1.7 (2008) and the PostgreSQL driver 9.0 (2010) have published vulnerabilities.
   - ModelGUI loads them by name at run time, so no code compiles against them. The build adds them as run-time dependencies.
   - MySQL's driver class is now `com.mysql.cj.jdbc.Driver`. `MySQLDriver` and `DataTypes` name the old one.
   - MySQL Connector/J is under GPL 2 with Oracle's exception for open-source software, and ModelGUI is under GPL 3. [Licence question 6](../THIRD-PARTY.md#open-licence-questions) checks that they fit. If they don't, MariaDB's driver, under LGPL 2.1, also connects to MySQL servers.
   - Then check that connecting works, against a local test server, with TLS.
 - **Apache POI 3.10.1 stays,** for the Excel export of data tables, its only user. It is upgraded with the other old libraries (6-1).
+
+## CSV and Excel files (decided 2026-12-15)
+A CSV file, a folder of CSV files, or an Excel workbook opens as a data source, and can be edited and saved. This comes in phase 2, straight after the test setup (2-1), so that it has tests from the start.
+
+How it works:
+- **An in-memory HSQLDB database holds the tables while they are open.**
+  - HSQLDB is a database written in Java, under a BSD-style licence. It is on Maven Central as `org.hsqldb:hsqldb` (2.7.4, released in October 2024).
+  - It is a full SQL database, so every feature of the Datasource Panel works on it: creating and editing tables, and importing text into a table.
+- **Opening** reads each file into a table:
+  - a CSV file becomes one table, and a folder of CSV files one table each;
+  - an Excel workbook becomes one table per sheet;
+  - CSV goes through ModelGUI's text import, and Excel through POI.
+- **Saving** writes each table back, through ModelGUI's text and Excel exports.
+  - Each file is first written to a temporary file, which then replaces it, and the previous version is kept as a backup ([concepts](concepts.md#save-a-file-by-writing-a-new-one-and-swapping-it-in)).
+- **Link columns stay text,** for the reason the test below found.
+- **The same driver gives a local database,** for anyone without a database server.
+
+The plan: a spike (2-9), the HSQLDB driver (2-10), CSV files (2-11) and Excel workbooks (2-12). About 3.25 days.
+
+### The options considered
+
+| Option | CSV | Excel | Why it wasn't chosen |
+|---|---|---|---|
+| CsvJdbc, a JDBC driver for CSV files | Read only | Through a reader class on POI | Read-only |
+| HSQLDB's "text tables", whose data lives in the CSV file | Read and write, in the file itself | No | No Excel. ModelGUI must declare each table's columns, files outside the database's folder need a start-up setting, and adding a column means disconnecting the file first. A crash can leave the file half-written. |
+| SQLSheet, a JDBC driver for Excel files | No | Read and write, without `UPDATE` | Existing cells can't be edited; a small project |
+| DuckDB | Read and write | `.xlsx` only | A large jar with a native library. Its Excel support is downloaded on first use, unless bundled. |
+| Commercial drivers, such as CData's | Yes | Yes | Paid and proprietary, so they can't ship with ModelGUI |
+
+Editing a copy and saving it handles CSV and Excel the same way, never leaves a data file half-written, and reuses ModelGUI's import and export.
+
+### What a test with CsvJdbc showed (2026-12-15)
+CsvJdbc 1.0.46 was run, outside ModelGUI, on the queries ModelGUI sends. The findings apply to any data source made from files.
+- Listing the tables through JDBC's metadata worked. So did the Data Table window's query (`SELECT * FROM t ORDER BY f`) and the link query (`SELECT * FROM t WHERE (f = 'key')`).
+- **A quoted key never matches a numeric column.** With the link column declared `Int`, `WHERE (label = '3')` returned no rows, and no error. Vertices would get no values, with nothing to say why. So link columns stay text, until the link query stops quoting numeric keys.
+- Excel worked through a reader class that hands each sheet over as CSV text. Each sheet was a table, empty ones included.
+- **1.0.32's `.xlsx` export fails,** with `NoClassDefFoundError: org/apache/xmlbeans/XmlException`.
+  - POI needs `xmlbeans` for `.xlsx`, and no 1.0.32 bundle has it.
+  - The Maven build gets POI from Central, which brings `xmlbeans`. That fixes the export (1.3-3).
+
+### Still to check (the spike, 2-9)
+- ModelGUI's SQL against HSQLDB: the quoting, the column types in `CREATE TABLE`, and the forms of `ALTER TABLE`.
+- Whether ModelGUI's text import works unchanged against HSQLDB.
+- Whether a quoted key matches a numeric column in HSQLDB.
 
 ## What they do
 - **The Datasource Panel:**
@@ -98,8 +142,5 @@ It was done to plan the removal, before the decision changed. The map stays usef
 - **Tests.** None use the data sources.
 
 ## Later
-- **What the feature becomes** is decided with the other considered features, before phase 3 ([dec-features](plan.md#open-decisions)). The options include:
-  - keeping it as it is;
-  - tables read from files, such as CSV;
-  - an embedded database, such as SQLite or DuckDB, which works on local files without a server. ModelGUI's driver classes are small: `MySQLDriver` is about 100 lines.
-- **Tests** need a database that the tests start themselves, such as an embedded one. They come with that decision.
+- **Tests for MySQL and PostgreSQL connections** need a server that the tests start themselves. The HSQLDB tests (2-10 to 2-12) cover the code that every database shares.
+- **Typed link columns** need the link query to stop quoting numeric keys. That is a change to `LinkedDataStream`.

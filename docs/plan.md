@@ -29,6 +29,7 @@ Each phase leaves a working application behind it.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
+   - Straight after the test setup, the first new feature: CSV and Excel files as data sources, for reading and writing, through an in-memory HSQLDB database (decided 2026-12-15; [data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
    - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
      - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
      - Divide-and-conquer returns part of its result in nested lists, which `getFacesToMesh` skips.
@@ -50,7 +51,7 @@ Each phase leaves a working application behind it.
    - Then build new features: see [Features under consideration](#features-under-consideration).
 
 ## Features under consideration
-Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14); none is scheduled yet. Several could be plugins, so that users can put together their own configuration.
+Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled. CSV and Excel data sources go ahead in phase 2 (decided 2026-12-15). Several could be plugins, so that users can put together their own configuration.
 - **Command-line utilities**, for work without the GUI.
 - **Web functionality:** fetch and push data, atlases and other assets.
 - **Pipeline and project support.** Core's `mgui.pipelines` is a starting point.
@@ -65,8 +66,8 @@ Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14); none is scheduled
   - The generic parts, such as choosing axis ticks, number formats, legends and SVG or PDF export, can be borrowed from other plotting libraries: as algorithms, or as libraries whose licences fit ([concepts.md](concepts.md#build-or-borrow)).
   - Stages: a design note before phase 4's renderer interface, so that it allows for plot renderers; the plot model and a Java 2D renderer, for plot windows and 2D sections, any time after phase 2; the 3D renderer after phase 5 chooses the backend.
   - Why not a charting library such as JFreeChart: it would serve plot windows well, but it can't place a plot in a section's own coordinates, nor in a 3D scene.
-- **Tables of data.** The database data sources stay (decided 2026-12-15); what they become is open ([data-sources.md](data-sources.md#later)).
-  - The options: keep them as they are; read tables from files, such as CSV; or use an embedded database, such as SQLite or DuckDB, which needs no server.
+- **Tables of data.** The database data sources stay (decided 2026-12-15).
+  - **CSV and Excel files go ahead** as data sources, for reading and writing (decided 2026-12-15), in phase 2 ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back. It also gives a local database without a server.
   - Linking vertex data to tables could feed the plotting above.
 
 What they mean for the plan:
@@ -84,7 +85,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 14, phase 2 15, phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 115 in all. The tracker has the current figures.
+**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 14, phase 2 about 18 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 119 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -118,7 +119,7 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
   - Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14). Its phase is open.
-  - The database data sources stay (decided 2026-12-15). What they become is decided here.
+  - The database data sources stay, and CSV and Excel files become data sources in phase 2, through HSQLDB (both decided 2026-12-15).
 - [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
 - [ ] **Where do the files of `resources.modelgui.org` go?**
   - **Its host is settled** (2026-12-09): the maintainer's own server, from a folder of its own, over HTTPS with a Let's Encrypt certificate. Old addresses keep their paths, and HTTP redirects to HTTPS.
@@ -210,3 +211,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-14: Dropped JAI (1.2-4). Its one use was a method that nothing called and that never worked, so it was removed rather than ported to Java 2D. The build no longer needs JAI's jars, and the classes are otherwise unchanged ([plan-phase-0-1.md](plan-phase-0-1.md#12-dependencies)).
 - 2026-12-14: Surveyed the data sources (1.2a-1), to plan their removal: 74 files, and 11 more that refer to them, checked by a trial deletion. 20 other files use only `DataType` and `DataTypes`. Apache POI's only user is the Excel export of data tables ([data-sources.md](data-sources.md)).
 - 2026-12-15: Decided to keep the database data sources (the maintainer), reversing 2026-12-03. The main reason for dropping them, `mgui-security`'s published keys, was moot from 2026-12-08; the old drivers can be upgraded; and users keep working features, such as linking vertex data to tables. Phase 1.2a now replaces `mgui-security` (1.2a-2), removes the ODBC driver, which couldn't load (1.2a-3), and adds current drivers after the Maven build (1.2a-4). What the feature becomes is decided with the other considered features ([data-sources.md](data-sources.md#why-they-stay)).
+- 2026-12-15: Decided that CSV and Excel files become data sources, for reading and writing (the maintainer). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back through ModelGUI's own export, keeping a backup. It comes in phase 2, straight after the test setup (2-9 to 2-12, about 3.25 days). A test of CsvJdbc found two things: a quoted key never matches a numeric column, so link columns stay text; and 1.0.32's `.xlsx` export fails, which the Maven build fixes ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).

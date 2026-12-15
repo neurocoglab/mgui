@@ -191,7 +191,7 @@ Notes on the table:
 | `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `jarchivelib`, `obj` (javagl) | 1–3 files each | Central, same versions |
-| `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. Its one user is the Excel export of data tables (found 2026-12-14). |
+| `poi`, `poi-ooxml` (3.10.1) | core 1 | Central, same version. The upgrade comes later. Its one user is the Excel export of data tables (found 2026-12-14). In 1.0.32 the `.xlsx` export fails, because POI's `xmlbeans` isn't in the bundles; from Central, POI brings it, which fixes the export (found 2026-12-15). |
 | `jai_core`, `jai_codec` | core 1 call (image overlay) | **Removed** on 2026-12-14 (1.2-4). The call was in a method that nothing called and that never worked, so the method went rather than being ported to Java 2D. JAI isn't on Central and is discontinued. |
 | `jhdf*` (HDF 2.10.1, plus native files) | neuro's MINC volume reader (MINC2 is HDF5) | Better: switch the one class that uses it (`MincVolumeMetadata`) to pure-Java **jHDF** (`io.jhdf`), so no native files are needed. Fallback: vendor it in mgui-neuro, with natives per platform. |
 | `mgui-minc.jar` | — | Replaced by the MINC classes now in mgui-neuro |
@@ -239,7 +239,7 @@ Their removal was decided on 2026-12-03 and reversed on 2026-12-15: they stay, a
   - The 7 core files that call `mgui-security` change, and the `setDataSourceKey` init command goes.
   - Passwords stored by 1.0.32 and earlier are ignored, so they are typed once more.
   - This is a behaviour change, under the exception for security. The CHANGELOG records it.
-- [ ] Remove the ODBC driver (1.2a-3). It needs the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either.
+- [ ] Remove the ODBC driver (1.2a-3). It needs the JDBC-ODBC bridge, which Java 8 removed, so it couldn't load in 1.0.32 either. Its default setting was for CSV files, which come back in phase 2 through HSQLDB ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
 - [ ] Add current MySQL and PostgreSQL drivers to the build (1.2a-4), after 1.3-3.
   - Settle [licence question 6](../THIRD-PARTY.md#open-licence-questions), about MySQL's driver, first.
   - Check that connecting works, against a local test server, with TLS.
@@ -278,6 +278,7 @@ mgui/                      ← repository root (the base folder)
   - the encoding, UTF-8 (converted on 2026-12-13, above)
   - `-Xlint` warnings reported but not failing the build
   - surefire (JUnit 5) and the javadoc plugin
+- [ ] POI from Central brings `xmlbeans`, which 1.0.32 lacked, so the `.xlsx` export starts working. Check it, and record the fix in the CHANGELOG.
 - [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.
   - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has.
   - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk.

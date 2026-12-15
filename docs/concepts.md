@@ -325,3 +325,14 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Why.** A decision rests on what was known when it was made. When one of its reasons stops holding, the decision deserves a second look. Without the reasons written down, nobody notices.
 - **What it changed here.** The database data sources were to be removed (2026-12-03), for two reasons: `mgui-security`'s published keys, and drivers from 2008 and 2010. On 2026-12-08 the keys turned out to be moot, but the removal stayed on the list. The survey for it (2026-12-14) prompted a second look, and the decision was reversed (2026-12-15): the data sources stay, and only the password code is replaced.
 - **Reversing is cheaper before the work is done.** The survey cost a little time and still serves as a map of the code. The removal itself would have cost more to undo.
+
+## Designing features
+
+### Save a file by writing a new one and swapping it in
+- **What it is.** To change a file, write the new version to a temporary file in the same folder. Then move it over the original in one step: in Java, `Files.move` with `ATOMIC_MOVE`. Keep the previous version as a backup.
+- **Why.** Writing over a file in place leaves it half-written if the program crashes, the disk fills up or the power fails part-way. A move within one folder happens completely or not at all, so the file is always either the old version or the new one.
+- **Here.** CSV and Excel files opened as data sources (2-11, 2-12) hold users' own data. Their tables are edited in a copy, in an in-memory database, and saving uses this pattern, with a backup. HSQLDB's text tables, which write into the CSV file directly, weren't chosen partly because a crash can leave the file half-written.
+
+### Test for failures that give no error
+- **What it is.** Some mistakes don't throw an exception: they just give an empty or wrong result. A test that checks only that nothing failed misses them. A good test uses data with a known answer, and checks that the answer comes back.
+- **Here.** In a test of a CSV driver (2026-12-15), ModelGUI's link query, `WHERE (label = '3')`, found nothing once `label` was declared a number. The key is quoted, so it is text, and text never equals a number. There was no error: in the app, the vertices would simply have got no values. So link columns stay text, and the tests for CSV and Excel data sources check that a link finds its values.
