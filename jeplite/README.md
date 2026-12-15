@@ -29,4 +29,4 @@ ModelGUI 1.0.32 shipped a modified build of JEP Lite, `lib/jeplite.jar`, and its
 
 ## Building
 
-Until the Maven build arrives in phase 1.3, add `jeplite/src/main/java` to the sources and leave `jeplite.jar` off the classpath. See [Building from source](../README.md#building-from-source).
+JEP Lite is a module of ModelGUI's Maven build, and builds with the rest: see [Building from source](../README.md#building-from-source). ModelGUI's other modules use it as `org.modelgui:jeplite`.

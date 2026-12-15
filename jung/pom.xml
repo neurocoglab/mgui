@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- neurocoglab's fork of the JUNG 2.0.1 graph library. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.modelgui</groupId>
+    <artifactId>mgui-parent</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>jung</artifactId>
+  <name>JUNG, as forked by neurocoglab</name>
+  <description>A fork of the JUNG 2.0.1 graph library.</description>
+
+  <licenses>
+    <license>
+      <name>BSD-3-Clause</name>
+      <url>https://opensource.org/license/bsd-3-clause</url>
+    </license>
+  </licenses>
+
+  <dependencies>
+    <dependency>
+      <groupId>net.sourceforge.collections</groupId>
+      <artifactId>collections-generic</artifactId>
+    </dependency>
+    <!-- visualization3d draws graphs with Java 3D -->
+    <dependency>
+      <groupId>org.jogamp.java3d</groupId>
+      <artifactId>java3d-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.java3d</groupId>
+      <artifactId>java3d-utils</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.java3d</groupId>
+      <artifactId>vecmath</artifactId>
+    </dependency>
+  </dependencies>
+</project>

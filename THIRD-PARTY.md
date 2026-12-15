@@ -30,14 +30,18 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. O
 |---|---|---|---|
 | Java 3D: core, vecmath | 1.7.0 | GPLv2 with the Classpath exception | Yes: the exception covers linking |
 | Java 3D: utils | 1.7.0 | Simplified BSD | Yes |
-| JOGL and GlueGen, through Java 3D | 2.4.0-rc | A mix: BSD 2- and 3-clause, SGI Free Software License B, Apache 1.1 and 2.0, Ubuntu Font Licence (as listed for 2.6.0, the version phase 1 moves to) | Check in 1.2: Apache 1.1 is not GPL-compatible, so find which part it covers |
+| JOGL and GlueGen, through Java 3D | 2.4.0-rc | A mix: BSD 2- and 3-clause, SGI Free Software License B, Apache 1.1 and 2.0, Ubuntu Font Licence (as listed for 2.6.0, the version phase 1 moves to). GlueGen's runtime lists BSD 2-, 3- and 4-clause | **Open** (7): Apache 1.1 and BSD 4-clause don't fit the GPL, so find which parts they cover |
+| JOAL, through Java 3D's utilities | 2.6.0 (1.0.32 had it in `jogl/`) | As JOGL | As JOGL (7) |
 | Jama | 1.0.2 | Public domain (NIST) | Yes |
 | collections-generic | 4.01 | Apache 2.0 | Yes |
 | Foxtrot | 4.0 | BSD | Yes |
 | Open Source Physics (`osp.jar`) | a build dated 2009-07-17 | GPL 2 or later | Yes. Its source is **open** (5) |
 | JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.22.0, 3.2. Lang 3 was 3.2 in 1.0.32: jHDF needs 3.5 or later (2026-12-15) | Apache 2.0 | Yes |
-| Apache POI, POI-OOXML | 3.10.1 | Apache 2.0 | Yes |
+| Apache POI, POI-OOXML, POI-OOXML-Schemas | 3.10.1 | Apache 2.0 | Yes |
+| Apache XMLBeans, through POI | 2.6.0 (1.0.32 lacked it, so its `.xlsx` export failed) | Apache 2.0 | Yes |
+| dom4j, through POI | 1.6.1 | dom4j's own: BSD-style, with clauses on its name and on credit modelled on the Apache License 1.1 | **Open** (7) |
+| Apache Commons Codec, through POI | 1.5 (1.0.32 had 1.4) | Apache 2.0 | Yes |
 | MySQL Connector/J | 5.1.7 | GPL 2 with Oracle's exception for open-source software (the jar holds no licence file) | To check: **open** (6) |
 | PostgreSQL JDBC driver | 9.0-801 | BSD | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
@@ -47,7 +51,7 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. O
 | Compress-LZF, through jHDF | 1.2.1 | Apache 2.0 | Yes |
 | lz4-java, through jHDF | 1.14.1 | Apache 2.0 | Yes. Its jar also holds native files, which jHDF doesn't use: it asks for the pure-Java implementation |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; HDF Java and its native files, replaced by jHDF and ModelGUI's own reader for MINC 1.0, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, and the Commons Codec, Collections and Logging jars, which no code uses directly.
+Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; HDF Java and its native files, replaced by jHDF and ModelGUI's own reader for MINC 1.0, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, the Commons Collections and Logging jars, which nothing uses, and MigLayout and Java 3D's examples jar, which the 1.0.32 bundles held and nothing used. Also not listed: libraries named in other libraries' POMs that the build leaves out, because nothing uses them (2026-12-15): ANTLR 2.7.7, named by GlueGen's runtime, and xml-apis 1.0.b2 and the StAX API 1.0.1, POI's copies of XML APIs that the JDK has. xml-apis is under the Apache License 1.1.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -55,13 +59,13 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 
 | Library | Source for phase 1 | Checked |
 |---|---|---|
-| Java 3D core, utils, vecmath | Central: `org.jogamp.java3d:java3d-core`, `java3d-utils`, `vecmath` 1.7.2 | Phase 1 moves from 1.7.0 to 1.7.2 (the 1.4 spike). |
+| Java 3D core, utils, vecmath | Central: `org.jogamp.java3d:java3d-core`, `java3d-utils`, `vecmath` 1.7.2 | Phase 1 moves from 1.7.0 to 1.7.2 (the 1.4 spike). The utilities bring JOAL 2.6.0. |
 | JOGL, GlueGen | Central: `org.jogamp.jogl:jogl-all`, `org.jogamp.gluegen:gluegen-rt` 2.6.0, and their `natives-*` jars | Java 3D 1.7.2's POM brings the Java jars of 2.6.0, but not the native files: the build adds those per platform. |
 | Jama | Central: `gov.nist.math:jama:1.0.2` | Same classes |
 | collections-generic | Central: `net.sourceforge.collections:collections-generic:4.01` | Identical |
 | Foxtrot | Central: `foxtrot:foxtrot-core:4.0` | Same classes |
 | Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical. Lang 3 moves to 3.22.0 for jHDF (below) |
-| POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1 (which brings `poi-ooxml-schemas`) | Identical |
+| POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1, which bring `poi-ooxml-schemas`, XMLBeans 2.6.0, dom4j 1.6.1 and Commons Codec 1.5 | Identical. XMLBeans, dom4j and Codec come in through POI's POMs (1.3-3, 2026-12-15) |
 | MySQL Connector/J, PostgreSQL JDBC driver | Central, at current versions (1.2a-4) | Not checked by checksum: the build adds current versions, because those of 2008 and 2010 have published vulnerabilities. No code compiles against them; ModelGUI loads them by name. |
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
@@ -94,6 +98,10 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 6. **MySQL Connector/J.** It is under GPL 2 with Oracle's exception for open-source software, and ModelGUI is under GPL 3. GPL 2 alone doesn't fit GPL 3.
    - Check that the exception covers shipping the driver with ModelGUI, for the version the build adds (1.2a-4).
    - If it doesn't, MariaDB's Connector/J, under LGPL 2.1, also connects to MySQL servers.
+7. **Apache 1.1-style terms: JOGL and GlueGen, and dom4j** (found 2026-12-15, 1.3-3). The FSF counts the Apache License 1.1 as incompatible with the GPL, and the BSD licence with the advertising clause (4-clause) too.
+   - JOGL's and JOAL's POMs list Apache 1.1 among six licences, and GlueGen's runtime BSD 4-clause among three. Find which files they cover, and whether those are in the jars ModelGUI uses: JogAmp's `LICENSE.txt` in the source says which parts are under which licence.
+   - dom4j 1.6.1 has its own licence: BSD-style, but with clauses on the name "DOM4J" and on giving credit, in the manner of Apache 1.1. POI 3.10.1 needs it to write `.xlsx` files; from 3.11 on, POI doesn't use dom4j.
+   - Resolve before a release ships them (1.6).
 
 ## Resolved licence questions
 

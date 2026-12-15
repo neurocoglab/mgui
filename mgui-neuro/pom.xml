@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Neuroimaging: file formats, cortical surfaces, neuron and network models. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.modelgui</groupId>
+    <artifactId>mgui-parent</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>mgui-neuro</artifactId>
+  <name>ModelGUI neuro</name>
+  <description>Neuroimaging: FreeSurfer, GIFTI, MINC, Caret and other formats, cortical surfaces, and neuron and network models.</description>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.modelgui</groupId>
+      <artifactId>mgui-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.java3d</groupId>
+      <artifactId>java3d-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.java3d</groupId>
+      <artifactId>java3d-utils</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.java3d</groupId>
+      <artifactId>vecmath</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>gov.nist.math</groupId>
+      <artifactId>jama</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.opensourcephysics</groupId>
+      <artifactId>osp</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>foxtrot</groupId>
+      <artifactId>foxtrot-core</artifactId>
+    </dependency>
+    <!-- MINC 2.0 volumes, which are HDF5 files -->
+    <dependency>
+      <groupId>io.jhdf</groupId>
+      <artifactId>jhdf</artifactId>
+    </dependency>
+  </dependencies>
+</project>
