@@ -117,7 +117,7 @@ window.TRACKER_DATA = {
       notes: "Remove both (1.4-6): the missing classes weren't found anywhere. Both problems were older than the revision.", ref: "plan.md#open-decisions" },
     { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["1.2-9"], effort: 0.25, spent: 0.07,
       notes: "Decided: remove SGT and its two plot types now (1.2-13), and write ModelGUI's own plotting later, for plot windows, 2D sections and 3D windows. JFreeChart was considered: it would serve plot windows only.", ref: "../THIRD-PARTY.md#open-licence-questions" },
-    { id: "dec-datasources", phase: 1, section: "dec", type: "decision", title: "Keep the database data sources after all, reversing their removal (decided 2026-12-03)?", status: "done", doneOn: "2026-12-15", pr: 50, needs: ["1.2a-1"],
+    { id: "dec-datasources", phase: 1, section: "dec", type: "decision", title: "Keep the database data sources after all, reversing their removal (decided 2026-12-03)?", status: "done", doneOn: "2026-12-15", pr: 50, needs: ["1.2a-1"], spent: 0.03,
       notes: "Kept. The main reason for the removal, `mgui-security`'s published keys, was moot from 2026-12-08, and the old drivers can be upgraded. 1.2a-2 now replaces only the password code. What the feature becomes is part of dec-features.", ref: "data-sources.md#why-they-stay" },
 
     // ---------- Phase 1: build and run ----------
