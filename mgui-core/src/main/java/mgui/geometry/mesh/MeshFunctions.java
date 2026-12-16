@@ -103,10 +103,9 @@ public class MeshFunctions extends Utility {
 	public static JProgressBar progressBar;
 		
 	/******************
-	 * Returns a new mesh which is the convex hull of the given mesh. Defaults to
-	 * the "Giftwrap" algorithm, by Tim Lambert:
-	 * 
-	 * <p>http://www.cse.unsw.edu.au/~lambert/java/3d/implementation.html
+	 * Returns a new mesh which is the convex hull of the given mesh, computed
+	 * by {@link mgui.geometry.util.ConvexHullFunctions#getConvexHull}. Every method name
+	 * gives the same hull.
 	 * 
 	 * @param mesh Mesh for which to compute a convex hull.
 	 * @param method The method to use
@@ -158,14 +157,9 @@ public class MeshFunctions extends Utility {
 	}
 	
 	/******************
-	 * Returns a new mesh which is the convex hull of the given mesh. Algorithms
-	 * provided by Joseph O'Rourke et al:
-	 * 
-	 * <p>http://maven.smith.edu/~orourke/books/ftp.html
-	 * 
-	 * <p>and Tim Lambert:
-	 * 
-	 * <p>http://www.cse.unsw.edu.au/~lambert/java/3d/implementation.html
+	 * Returns a new mesh which is the convex hull of the given mesh, computed by
+	 * {@link mgui.geometry.util.ConvexHullFunctions#getConvexHull}. Every method name
+	 * gives the same hull.
 	 * 
 	 * @status Approved
 	 * @param mesh Mesh for which to compute a convex hull
