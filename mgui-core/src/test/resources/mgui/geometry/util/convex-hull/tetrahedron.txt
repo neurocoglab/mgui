@@ -1,0 +1,13 @@
+# The smallest hull: four points, all vertices.
+points 4
+0 0 0
+1 0 0
+0 1 0
+0 0 1
+hull_vertices 4
+0 0 0
+0 0 1
+0 1 0
+1 0 0
+volume 0.16666666666666669
+area 2.366025403784439
