@@ -1,20 +1,20 @@
 /*
-* Copyright (C) 2020 Andrew Reid and the ModelGUI Project <http://www.modelgui.org>
+* Matrix3D comes from Sun Microsystems' Java demos, by way of Tim Lambert's
+* convex hull applet (University of New South Wales, 1998). Sun's notice,
+* below, lets anyone use, copy, modify and distribute it. Any changes Tim
+* Lambert made come under his terms: see the other files in this package and
+* THIRD-PARTY.md, question 1.
 * 
-* This file is part of ModelGUI[core] (mgui-core).
+* Changes Copyright (C) 2020 Andrew Reid and the ModelGUI Project
+* <http://www.modelgui.org>. This file is part of ModelGUI[core] (mgui-core).
 * 
-* ModelGUI[core] is free software: you can redistribute it and/or modify
-* it under the terms of the GNU General Public License as published by
-* the Free Software Foundation, either version 3 of the License, or
-* (at your option) any later version.
-* 
-* ModelGUI[core] is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with ModelGUI[core]. If not, see <http://www.gnu.org/licenses/>.
+* ModelGUI's changes are free software: you can redistribute them and/or
+* modify them under the terms of the GNU General Public License as published
+* by the Free Software Foundation, either version 3 of the License, or (at
+* your option) any later version. They are distributed in the hope that they
+* will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+* of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+* Public License for more details <http://www.gnu.org/licenses/>.
 */
 
 package au.edu.unsw.cse;
