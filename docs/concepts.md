@@ -282,6 +282,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - Extra conditions don't: "no military use", "don't disparage the author", "promise not to use it in nuclear facilities". Nor does "GPL version 2 only", because the two versions' conditions differ.
 - **Notices.** Permissive licences ask for one thing: keep the copyright notice and the licence text with the code. That is why `jung/license.txt` and [THIRD-PARTY.md](../THIRD-PARTY.md) exist.
 - **What the review found.** The repository holds more code by others than was credited, and some of it carried ModelGUI's own header. A header records who owns the code, so it must never be replaced. Six open questions go to phase 1.2.
+- **Read what a permission covers.** A licence names each thing it allows. The convex-hull code's author wrote "You can copy the code and modify it for your own purposes" (1998). That covers using it in your own work, but says nothing about *distributing* it, which every ModelGUI release does. So the question stays open until he confirms, or the code is replaced (2026-12-16, [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
 
 ### OpenJDK, not Oracle's JDK
 - **What it is.** Java is developed in the open as *OpenJDK*, under the GPL version 2 with the Classpath exception. Several vendors build it and give it away for any use: Eclipse Temurin, Microsoft, Amazon Corretto, Azul Zulu, Red Hat. *Oracle JDK* is Oracle's own build of the same code, under Oracle's licence.

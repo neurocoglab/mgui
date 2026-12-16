@@ -208,6 +208,8 @@ Notes on the table:
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
   - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below). The source of OSP's build is open (question 5).
+  - [x] The convex-hull code's terms (question 1, 1.2-7), **found** on 2026-12-16 in the Internet Archive: Tim Lambert's notes of 1998 allowed copying and changing the code "for your own purposes", but don't mention distributing it. The 23 files' headers now say where they come from; the classes are unchanged.
+  - [ ] Settle question 1 (1.2-16): ask him to confirm that ModelGUI may distribute the code under the GPL, or replace the package before the first release ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
 - [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP. SGT was removed the same day, so OSP is the only one.
 - [x] Build JEP Lite from source, with ModelGUI's changes, and check it against the old jar (1.2-11). **Done** on 2026-12-14, in [jeplite/](../jeplite/README.md):
   - Central's 0.8.7a source, imported unchanged. Then ModelGUI's changes, rewritten from the old jar: `JEP.setVarValue`, the functions `max` and `min`, and a variable named `enum` renamed, since `enum` is a keyword from Java 5 on. Each changed file says so in its header, as the GPL asks.
