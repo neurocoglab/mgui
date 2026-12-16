@@ -122,7 +122,7 @@ Make each item its own commit, so any one can be reverted.
   - Core's `default.shapes` was in an old format the parser rejects, so mgui-exec's copy stays.
   - The stale copy held another stored `root` password. It is now removed from the whole history too. See [security.md](security.md).
   - Running from an IDE now needs what the release launcher does: start in `mgui-exec`, with that folder on the classpath (1.4).
-  - Open: the 1.0.32 bundle has a few assets that were never committed (see [plan.md](plan.md#open-decisions)).
+  - The 1.0.32 bundle had three assets that were never committed: the node shapes and two colour maps. They are committed now (decided 2026-12-17; see [plan.md](plan.md#open-decisions)).
 - [x] **MINC in one place:** the volume classes joined mgui-neuro's existing `mgui.io.foreign.minc` package, next to the MINC surface and transform I/O.
   - MINC is now registered like any other format, and there is no separate mgui-minc module.
   - mgui-neuro now needs the HDF5 library (see 1.2). Since 2026-12-15 it reads MINC in pure Java (1.2-6).
@@ -207,6 +207,7 @@ Notes on the table:
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
+  - [x] ColorBrewer (1.2-18, 2026-12-17): ten colour maps added in 2024 use its colours, under the Apache License 2.0, which asks for an attribution. THIRD-PARTY.md lists it, and the release zip must carry the attribution.
   - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below). The source of OSP's build is open (question 5).
   - [x] The convex-hull code's terms (question 1, 1.2-7), **found** on 2026-12-16 in the Internet Archive: Tim Lambert's notes of 1998 allowed copying and changing the code "for your own purposes", but don't mention distributing it. The 23 files' headers now say where they come from; the classes are unchanged.
   - [x] Settle question 1 by replacing the package with ModelGUI's own code, before the first release (decided 2026-12-16; [THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)). **Done** on 2026-12-16. A behaviour change in phase 1, like SGT's removal, because of the licence; the CHANGELOG records it.

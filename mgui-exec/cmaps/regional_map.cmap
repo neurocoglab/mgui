@@ -1,0 +1,256 @@
+<?xml version="1.0"?>
+
+<ColourMap name = 'regional_map' type = 'discrete'>
+	<Item index = '0'>
+		<Colour3f red = '0.6666667' green = '0.6666667' blue = '0.6666667' />
+	</Item>
+	<Item index = '1'>
+		<Colour3f red = '0.6666667' green = '0.6666667' blue = '0.6666667' />
+	</Item>
+	<Item index = '2'>
+		<Colour3f red = '1.0' green = '1.0' blue = '0.0' />
+	</Item>
+	<Item index = '3'>
+		<Colour3f red = '1.0' green = '0.14509805' blue = '1.0' />
+	</Item>
+	<Item index = '4'>
+		<Colour3f red = '0.47843137' green = '0.9490196' blue = '0.16862746' />
+	</Item>
+	<Item index = '5'>
+		<Colour3f red = '1.0' green = '0.13725491' blue = '0.27450982' />
+	</Item>
+	<Item index = '6'>
+		<Colour3f red = '1.0' green = '0.62352943' blue = '0.015686275' />
+	</Item>
+	<Item index = '7'>
+		<Colour3f red = '0.98039216' green = '0.13333334' blue = '0.7019608' />
+	</Item>
+	<Item index = '8'>
+		<Colour3f red = '0.3647059' green = '0.27450982' blue = '0.95686275' />
+	</Item>
+	<Item index = '9'>
+		<Colour3f red = '1.0' green = '0.105882354' blue = '0.2' />
+	</Item>
+	<Item index = '10'>
+		<Colour3f red = '0.6117647' green = '0.7137255' blue = '0.28627452' />
+	</Item>
+	<Item index = '11'>
+		<Colour3f red = '1.0' green = '0.9764706' blue = '0.0' />
+	</Item>
+	<Item index = '12'>
+		<Colour3f red = '0.3647059' green = '1.0' blue = '0.38039216' />
+	</Item>
+	<Item index = '13'>
+		<Colour3f red = '0.2901961' green = '0.5372549' blue = '1.0' />
+	</Item>
+	<Item index = '14'>
+		<Colour3f red = '0.972549' green = '0.1764706' blue = '0.12941177' />
+	</Item>
+	<Item index = '15'>
+		<Colour3f red = '0.21960784' green = '0.85490197' blue = '0.8627451' />
+	</Item>
+	<Item index = '17'>
+		<Colour3f red = '0.2' green = '0.7019608' blue = '0.34117648' />
+	</Item>
+	<Item index = '16'>
+		<Colour3f red = '0.8980392' green = '0.9882353' blue = '0.16078432' />
+	</Item>
+	<Item index = '19'>
+		<Colour3f red = '0.05490196' green = '1.0' blue = '0.35686275' />
+	</Item>
+	<Item index = '18'>
+		<Colour3f red = '0.8' green = '0.0' blue = '1.0' />
+	</Item>
+	<Item index = '21'>
+		<Colour3f red = '1.0' green = '0.49019608' blue = '0.047058824' />
+	</Item>
+	<Item index = '20'>
+		<Colour3f red = '0.07450981' green = '0.20784314' blue = '1.0' />
+	</Item>
+	<Item index = '23'>
+		<Colour3f red = '0.87058824' green = '0.60784316' blue = '0.30588236' />
+	</Item>
+	<Item index = '22'>
+		<Colour3f red = '0.8627451' green = '0.42745098' blue = '0.7254902' />
+	</Item>
+	<Item index = '25'>
+		<Colour3f red = '0.96862745' green = '0.15686275' blue = '0.5176471' />
+	</Item>
+	<Item index = '24'>
+		<Colour3f red = '1.0' green = '0.8509804' blue = '0.2784314' />
+	</Item>
+	<Item index = '27'>
+		<Colour3f red = '0.8156863' green = '0.3019608' blue = '0.22745098' />
+	</Item>
+	<Item index = '26'>
+		<Colour3f red = '0.3137255' green = '0.6' blue = '0.85882354' />
+	</Item>
+	<Item index = '29'>
+		<Colour3f red = '0.14117648' green = '0.45490196' blue = '0.9882353' />
+	</Item>
+	<Item index = '28'>
+		<Colour3f red = '1.0' green = '0.8666667' blue = '0.20784314' />
+	</Item>
+	<Item index = '31'>
+		<Colour3f red = '0.02745098' green = '0.7058824' blue = '0.827451' />
+	</Item>
+	<Item index = '30'>
+		<Colour3f red = '0.72156864' green = '0.0' blue = '0.41568628' />
+	</Item>
+	<Item index = '34'>
+		<Colour3f red = '1.0' green = '0.33333334' blue = '0.6039216' />
+	</Item>
+	<Item index = '35'>
+		<Colour3f red = '0.22745098' green = '0.7882353' blue = '0.28627452' />
+	</Item>
+	<Item index = '32'>
+		<Colour3f red = '0.0' green = '0.5019608' blue = '0.0' />
+	</Item>
+	<Item index = '33'>
+		<Colour3f red = '0.9098039' green = '0.9607843' blue = '0.07450981' />
+	</Item>
+	<Item index = '38'>
+		<Colour3f red = '0.7490196' green = '0.27058825' blue = '0.0' />
+	</Item>
+	<Item index = '39'>
+		<Colour3f red = '0.67058825' green = '0.2901961' blue = '0.5803922' />
+	</Item>
+	<Item index = '36'>
+		<Colour3f red = '0.94509804' green = '0.72156864' blue = '0.25490198' />
+	</Item>
+	<Item index = '37'>
+		<Colour3f red = '0.84313726' green = '0.34901962' blue = '0.11372549' />
+	</Item>
+	<Item index = '42'>
+		<Colour3f red = '1.0' green = '1.0' blue = '0.0' />
+	</Item>
+	<Item index = '43'>
+		<Colour3f red = '1.0' green = '0.14509805' blue = '1.0' />
+	</Item>
+	<Item index = '40'>
+		<Colour3f red = '0.16862746' green = '0.40392157' blue = '1.0' />
+	</Item>
+	<Item index = '41'>
+		<Colour3f red = '0.8509804' green = '0.47058824' blue = '0.2509804' />
+	</Item>
+	<Item index = '46'>
+		<Colour3f red = '1.0' green = '0.62352943' blue = '0.015686275' />
+	</Item>
+	<Item index = '47'>
+		<Colour3f red = '0.98039216' green = '0.13333334' blue = '0.7019608' />
+	</Item>
+	<Item index = '44'>
+		<Colour3f red = '0.47843137' green = '0.9490196' blue = '0.16862746' />
+	</Item>
+	<Item index = '45'>
+		<Colour3f red = '1.0' green = '0.13725491' blue = '0.27450982' />
+	</Item>
+	<Item index = '51'>
+		<Colour3f red = '1.0' green = '0.9764706' blue = '0.0' />
+	</Item>
+	<Item index = '50'>
+		<Colour3f red = '0.6117647' green = '0.7137255' blue = '0.28627452' />
+	</Item>
+	<Item index = '49'>
+		<Colour3f red = '1.0' green = '0.105882354' blue = '0.2' />
+	</Item>
+	<Item index = '48'>
+		<Colour3f red = '0.3647059' green = '0.27450982' blue = '0.95686275' />
+	</Item>
+	<Item index = '55'>
+		<Colour3f red = '0.21960784' green = '0.85490197' blue = '0.8627451' />
+	</Item>
+	<Item index = '54'>
+		<Colour3f red = '0.972549' green = '0.1764706' blue = '0.12941177' />
+	</Item>
+	<Item index = '53'>
+		<Colour3f red = '0.2901961' green = '0.5372549' blue = '1.0' />
+	</Item>
+	<Item index = '52'>
+		<Colour3f red = '0.3647059' green = '1.0' blue = '0.38039216' />
+	</Item>
+	<Item index = '59'>
+		<Colour3f red = '0.05490196' green = '1.0' blue = '0.35686275' />
+	</Item>
+	<Item index = '58'>
+		<Colour3f red = '0.8' green = '0.0' blue = '1.0' />
+	</Item>
+	<Item index = '57'>
+		<Colour3f red = '0.2' green = '0.7019608' blue = '0.34117648' />
+	</Item>
+	<Item index = '56'>
+		<Colour3f red = '0.8980392' green = '0.9882353' blue = '0.16078432' />
+	</Item>
+	<Item index = '63'>
+		<Colour3f red = '0.87058824' green = '0.60784316' blue = '0.30588236' />
+	</Item>
+	<Item index = '62'>
+		<Colour3f red = '0.8627451' green = '0.42745098' blue = '0.7254902' />
+	</Item>
+	<Item index = '61'>
+		<Colour3f red = '1.0' green = '0.49019608' blue = '0.047058824' />
+	</Item>
+	<Item index = '60'>
+		<Colour3f red = '0.07450981' green = '0.20784314' blue = '1.0' />
+	</Item>
+	<Item index = '68'>
+		<Colour3f red = '1.0' green = '0.8666667' blue = '0.20784314' />
+	</Item>
+	<Item index = '69'>
+		<Colour3f red = '0.14117648' green = '0.45490196' blue = '0.9882353' />
+	</Item>
+	<Item index = '70'>
+		<Colour3f red = '0.72156864' green = '0.0' blue = '0.41568628' />
+	</Item>
+	<Item index = '71'>
+		<Colour3f red = '0.02745098' green = '0.7058824' blue = '0.827451' />
+	</Item>
+	<Item index = '64'>
+		<Colour3f red = '1.0' green = '0.8509804' blue = '0.2784314' />
+	</Item>
+	<Item index = '65'>
+		<Colour3f red = '0.96862745' green = '0.15686275' blue = '0.5176471' />
+	</Item>
+	<Item index = '66'>
+		<Colour3f red = '0.3137255' green = '0.6' blue = '0.85882354' />
+	</Item>
+	<Item index = '67'>
+		<Colour3f red = '0.8156863' green = '0.3019608' blue = '0.22745098' />
+	</Item>
+	<Item index = '76'>
+		<Colour3f red = '0.94509804' green = '0.72156864' blue = '0.25490198' />
+	</Item>
+	<Item index = '77'>
+		<Colour3f red = '0.84313726' green = '0.34901962' blue = '0.11372549' />
+	</Item>
+	<Item index = '78'>
+		<Colour3f red = '0.7490196' green = '0.27058825' blue = '0.0' />
+	</Item>
+	<Item index = '79'>
+		<Colour3f red = '0.67058825' green = '0.2901961' blue = '0.5803922' />
+	</Item>
+	<Item index = '72'>
+		<Colour3f red = '0.0' green = '0.5019608' blue = '0.0' />
+	</Item>
+	<Item index = '73'>
+		<Colour3f red = '0.9098039' green = '0.9607843' blue = '0.07450981' />
+	</Item>
+	<Item index = '74'>
+		<Colour3f red = '1.0' green = '0.33333334' blue = '0.6039216' />
+	</Item>
+	<Item index = '75'>
+		<Colour3f red = '0.22745098' green = '0.7882353' blue = '0.28627452' />
+	</Item>
+	<Item index = '81'>
+		<Colour3f red = '0.8509804' green = '0.47058824' blue = '0.2509804' />
+	</Item>
+	<Item index = '80'>
+		<Colour3f red = '0.16862746' green = '0.40392157' blue = '1.0' />
+	</Item>
+	<Item index = '83'>
+		<Colour3f red = '0.5686275' green = '0.3647059' blue = '0.9882353' />
+	</Item>
+	<Item index = '82'>
+		<Colour3f red = '0.5686275' green = '0.3647059' blue = '0.9882353' />
+	</Item>
+</ColourMap>
