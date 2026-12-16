@@ -11,7 +11,7 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
 ### Added
 - Wavefront OBJ surfaces can be loaded and saved. The code existed, but the 1.0.32 init files didn't register it.
 - Shape models can also be saved and loaded as `.smodz`.
-- Twelve colour maps: BuGn, BuPu, OrRd, OrRd_trans, Pastel2, PuBu, RdBu, YlGnBu, YlOrBr, YlOrRd, bleg and red_inv_trans2 (2024).
+- Twelve colour maps: BuGn, BuPu, OrRd, OrRd_trans, Pastel2, PuBu, RdBu, YlGnBu, YlOrBr, YlOrRd, bleg and red_inv_trans2 (2024). The first ten use colours from Cynthia Brewer's ColorBrewer ([colorbrewer2.org](https://colorbrewer2.org)).
 
 ### Changed
 - **ModelGUI needs Java 21 or later.** 1.0.32 needed Java 8 to 11.

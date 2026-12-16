@@ -14,6 +14,7 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | `LocalToWindow`, `ScreenSizeCalculator`, from Sun's Java 3D VolRend example | `mgui-core/src/main/java/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
 | `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/src/main/java/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
 | Part of `PostRenderingCanvas3D` | `mgui-core/src/main/java/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
+| ColorBrewer's colour schemes, in 10 colour maps (2024) | `mgui-exec/cmaps/`: BuGn, BuPu, OrRd, OrRd_trans, Pastel2, PuBu, RdBu, YlGnBu, YlOrBr and YlOrRd | Cynthia Brewer ([colorbrewer2.org](https://colorbrewer2.org)) | Apache 2.0 ([its repository](https://github.com/axismaps/colorbrewer)), which asks for this attribution: "This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/)." Each map keeps 2 to 8 of a scheme's colours. |
 | `StrokeSample`, from JCommon | `mgui-core/src/main/java/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
 
 ## The Java runtime
@@ -76,7 +77,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Java Advanced Imaging | not needed | Central has its POMs, without jars. Its one use was a method nothing called, removed on 2026-12-14. |
 | jarchivelib | not needed | Central has `org.rauschig:jarchivelib:0.6.0`, with the same classes. Its one use was a method nothing called, removed on 2026-12-15. Version 0.6.0 extracts archives without checking their file names ("Zip Slip"), and bundles its own copy of Commons Compress. |
 
-**For releases (phase 1.6):** the release zip must include each library's licence, and the `NOTICE` files of the Apache-licensed libraries.
+**For releases (phase 1.6):** the release zip must include each library's licence, and the `NOTICE` files of the Apache-licensed libraries. It must also include ColorBrewer's attribution, quoted above, and the Apache License 2.0.
 
 ## Open licence questions
 
