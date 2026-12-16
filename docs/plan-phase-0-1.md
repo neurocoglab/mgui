@@ -308,7 +308,8 @@ mgui/                      ← repository root (the base folder)
 - [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.
   - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has.
   - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk.
-- [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md)).
+- [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md#dependabot)).
+  - Most libraries are years out of date, and D6 keeps their versions through phase 1. So group the updates, or limit them to security fixes, until each library's upgrade is planned.
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
   - The pipeline libraries (`.proclib`) name classes too, so the test reads them as well. Since 2026-12-14, every class they name exists (1.4).
@@ -364,6 +365,7 @@ mgui/                      ← repository root (the base folder)
   - Found while testing, for phase 2: `.smodz` files written on Windows hold full paths, so saving one fails when a path is long (2-14); and extraction reads each file with a single `read` call, which isn't promised to read it all (2-15).
   - The other 35 alerts are narrowing conversions, such as a `double` added to a `float`. They wait for phase 2 (2-13).
 - [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass. Code scanning's results can be required the same way.
+- [ ] Turn on GitHub's automatic dependency submission (1.5-7), so Dependabot sees the libraries that other libraries bring along. Today it sees only those the POMs name, and misses XMLBeans and dom4j, which POI brings and which have published vulnerabilities ([github.md](github.md#dependabot)). It runs Maven on Actions: check that its action fits the repository's rule on allowed actions. A settings change, so it needs the maintainer's go-ahead.
 - [ ] Add a build-status badge to the README.
 
 ### 1.6 Packaging (minimal)
