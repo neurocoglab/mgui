@@ -305,9 +305,10 @@ mgui/                      ← repository root (the base folder)
     - **The libraries** are those of the table in 1.2. The libraries' own POMs add 3 more: POI brings XMLBeans and dom4j, and Java 3D's utilities bring JOAL (1.0.32's `jogl/` folder had it too). POI's copies of the JDK's XML APIs (xml-apis, stax-api) and GlueGen's ANTLR are excluded, as nothing uses them ([concepts](concepts.md#what-a-library-brings-along-transitive-dependencies)).
     - **The app** starts and closes, run from the jars and the build's classpath, with JOGL's Windows native files and the two `--add-opens` flags (1.4). The log is as before, but MySQL's and PostgreSQL's drivers aren't found: they come back in 1.2a-4.
 - [x] POI from Central brings `xmlbeans`, which 1.0.32 lacked, so the `.xlsx` export starts working. **Checked** on 2026-12-15, with the POI calls the export makes: on the build's classpath, the `.xlsx` file is written and an independent reader (openpyxl) reads the same values back. On 1.0.32's jars, the same calls fail with `NoClassDefFoundError: org/apache/xmlbeans/XmlException`. The `.xls` export worked in both. The CHANGELOG records it.
-- [ ] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec.
-  - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has.
-  - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk.
+- [x] Once the POMs exist, remove the Eclipse files from the repository with `git rm --cached`: `.project` and `.classpath` in core and neuro, and `.settings/` in core and exec. **Done** on 2026-12-16 (1.3-4).
+  - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has ([concepts](concepts.md#generated-files-dont-belong-in-version-control)).
+  - They described the old setup: Java 1.8, a `trunk/src` source folder and per-machine user libraries. Nothing in them was worth keeping.
+  - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk. `.gitignore` also gains `.factorypath`, which Eclipse writes.
 - [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md#dependabot)).
   - Most libraries are years out of date, and D6 keeps their versions through phase 1. So group the updates, or limit them to security fixes, until each library's upgrade is planned.
 - [ ] Generate javadoc in the build, replacing the committed HTML.
