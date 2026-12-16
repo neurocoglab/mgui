@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-15",
+  asOf: "2026-12-16",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -158,7 +158,7 @@ window.TRACKER_DATA = {
     { id: "1.2-12", phase: 1, section: "1.2", title: "Licence question 5: find the source of OSP's 2009 build", status: "open", effort: 0.25,
       notes: "GPL 2 or later asks for the source with a compiled copy. GitHub's OSP repository starts in 2013. Phase 2 removes OSP, but the release ships it first.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2-15", phase: 1, section: "1.2", title: "Licence question 7: Apache 1.1-style terms in JOGL, GlueGen and dom4j", status: "open", effort: 0.5,
-      notes: "Found on 2026-12-15 (1.3-3). JOGL's and JOAL's POMs list the Apache License 1.1, and GlueGen's runtime BSD 4-clause; the FSF counts both as GPL-incompatible. Find which files they cover, from JogAmp's `LICENSE.txt`. dom4j 1.6.1, which POI 3.10.1 needs for `.xlsx`, has an Apache 1.1-style licence; POI 3.11 and later don't use it.", ref: "../THIRD-PARTY.md#open-licence-questions" },
+      notes: "Found on 2026-12-15 (1.3-3). JOGL's and JOAL's POMs list the Apache License 1.1, and GlueGen's runtime BSD 4-clause; the FSF counts both as GPL-incompatible. Find which files they cover, from JogAmp's `LICENSE.txt`. dom4j 1.6.1, which POI 3.10.1 needs for `.xlsx`, has an Apache 1.1-style licence; POI 3.11 and later don't use it, so 2-22 settles that part.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2a-1", phase: 1, section: "1.2a", title: "Survey the data sources: what they do, and every file that refers to them", status: "done", doneOn: "2026-12-14", pr: 50, effort: 0.5, spent: 0.02,
       notes: "In `docs/data-sources.md`: 74 files, and 11 more that refer to them; 20 others use only `DataType` and `DataTypes`. A trial deletion confirmed the list. Done to plan the removal, it led to keeping them (dec-datasources).", ref: "data-sources.md" },
     { id: "1.2a-2", phase: 1, section: "1.2a", title: "Replace `mgui-security`: ask for database passwords when connecting, and keep them in memory only", status: "done", doneOn: "2026-12-15", pr: 51, needs: ["1.2a-1", "dec-datasources"], effort: 1, spent: 0.06,
@@ -174,7 +174,8 @@ window.TRACKER_DATA = {
     { id: "1.3-3", phase: 1, section: "1.3", title: "Write the parent and module POMs: it builds with `mvnw verify` from a clean clone", status: "done", doneOn: "2026-12-15", pr: 56, needs: ["1.1-1", "1.1-2", "1.2-3", "1.2-4", "1.2-5", "1.2-6", "1.2-10", "1.2-11", "1.2a-2", "1.3-1", "1.3-2"], effort: 2, spent: 0.05,
       notes: "`./mvnw verify` builds the five modules from a fresh clone in about 25 s. Release 21, UTF-8, `-Xlint` warnings reported (3,509: 2-20), JUnit 6, every version in the parent POM, and the same jars from every build. The classes match a `javac` build against 1.0.32's jars. POI now brings XMLBeans, so the `.xlsx` export works (checked). Found: licence question 7 (1.2-15).", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-4", phase: 1, section: "1.3", title: "Stop tracking the Eclipse files (`git rm --cached`)", status: "open", needs: ["1.3-3"], effort: 0.1, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
-    { id: "1.3-5", phase: 1, section: "1.3", title: "Add `.github/dependabot.yml` for Maven", status: "open", needs: ["1.3-3"], effort: 0.1, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
+    { id: "1.3-5", phase: 1, section: "1.3", title: "Add `.github/dependabot.yml` for Maven", status: "open", needs: ["1.3-3"], effort: 0.1,
+      notes: "Most libraries are years out of date, and D6 keeps their versions through phase 1: group the updates, or limit them to security fixes, until each upgrade is planned.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-6", phase: 1, section: "1.3", title: "Generate the javadoc in the build", status: "open", needs: ["1.3-3"], effort: 0.25, ref: "plan-phase-0-1.md#13-modules-and-build-files" },
     { id: "1.3-7", phase: 1, section: "1.3", title: "Test that every class named in the init files and pipeline libraries exists", status: "open", needs: ["1.3-3"], effort: 0.5,
       notes: "The compiler can't catch these: they are loaded by name. Since 1.4-6, every class the pipeline libraries name exists.", ref: "plan-phase-0-1.md#13-modules-and-build-files" },
@@ -197,6 +198,8 @@ window.TRACKER_DATA = {
     { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-6", phase: 1, section: "1.5", title: "Fix Zip Slip, the security bug behind 3 of code scanning's first alerts: extracting an archive could write outside its folder", status: "done", doneOn: "2026-12-15", pr: 54, needs: ["dec-codeql"], effort: 0.25, spent: 0.05, prio: -1,
       notes: "Each extracting function in `IoFunctions` now refuses a name that leaves its folder. jarchivelib had the same bug, and its one use was a method nothing called: both removed. Tested with crafted zip and `.smodz` archives, also through the shape-model loader. A behaviour change under the exception for security, in the CHANGELOG.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-7", phase: 1, section: "1.5", type: "ask", title: "Turn on automatic dependency submission, so Dependabot sees the libraries that other libraries bring along", status: "open", effort: 0.1,
+      notes: "Found on 2026-12-16: Dependabot sees only the libraries the POMs name, and misses XMLBeans and dom4j, which POI brings and which have published vulnerabilities. It runs Maven on Actions: check its action against the rule on allowed actions.", ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "1.4-6", "1.2-13", "1.2-12", "1.2a-4"], effort: 1.5,
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.1,
@@ -238,13 +241,19 @@ window.TRACKER_DATA = {
       notes: "`MincVolumeMetadata` reads the header again for each volume, and for MINC 1.0 keeps what the first reading found. `MincFile` copies HDF Java's interface so that 1.2-6 changed no behaviour; a new design can drop it. MINC 1.0 files in netCDF's 64-bit offset format (CDF2) aren't read: HDF4 didn't read them either, and they take a few lines.", ref: "concepts.md#keep-the-interface-change-whats-behind-it-an-adapter" },
     { id: "2-20", phase: 2, section: "2", title: "Compiler warnings: fix the 230 that can break on a future JDK, then fail the build on them", status: "open", effort: 1,
       notes: "Found on 2026-12-15 (1.3-3): `-Xlint:all` reports 3,509 warnings. First the 86 `removal` (constructors such as `new Integer(5)`, `finalize()`) and 144 `deprecation` (`Class.newInstance()`, `InputEvent.getModifiers()` and its masks, `XMLReaderFactory`). `Integer.valueOf` can return a shared object, so look for `==` on boxed values. Then make those kinds errors. The other 3,279 (raw types, unchecked, serial, this-escape) go with the refactoring.", ref: "concepts.md#compiler-warnings-report-them-now-fail-on-them-later" },
+    { id: "2-21", phase: 2, section: "2", title: "Upgrade Commons Compress, Commons IO and Gson to current versions, which fix their published vulnerabilities", status: "open", needs: ["2-1"], effort: 0.25, prio: -1,
+      notes: "From Dependabot's alerts (2026-12-16). Compress and Commons IO move together: Compress 1.26 needs Commons IO 2.15.1, and the parent POM sets the version for both. Dependabot's pull requests (#57, #58, #61) were closed for this. Test the code that uses them before and after.", ref: "github.md#dependabot" },
+    { id: "2-22", phase: 2, section: "2", title: "Upgrade POI to 5.4 or later, before ModelGUI reads workbooks", status: "open", needs: ["2-1"], effort: 0.5, prio: -1,
+      notes: "From Dependabot's alerts (2026-12-16): POI's are in reading files, which ModelGUI does from 2-12. POI 4.0 removed `Cell.CELL_TYPE_*` and `createCell(int, int)`, which the Excel export uses, so Dependabot's pull requests (#59, #60) didn't compile. It also replaces XMLBeans 2.6.0 and drops dom4j, which have published vulnerabilities Dependabot doesn't see, and settles dom4j's part of licence question 7 (1.2-15). Check that `.xls` and `.xlsx` exports read back as before.", ref: "github.md#dependabot" },
+    { id: "2-23", phase: 2, section: "2", title: "Remove the two unused places that read serialized Java objects", status: "open", effort: 0.1,
+      notes: "`DataRecordSet.getBinaryStream`, which nothing calls, and JUNG's `PersistentLayoutImpl`, which ModelGUI doesn't use. Reading serialized objects from an untrusted source is what collections-generic's alert needs; it was dismissed on 2026-12-16 as not used. The library itself goes with JUNG (6-1).", ref: "github.md#dependabot" },
     { id: "2-9", phase: 2, section: "2a", title: "Spike: ModelGUI's data-source code on an in-memory HSQLDB database", status: "open", needs: ["1.3-3", "dec-csvexcel"], effort: 0.5, prio: -1,
       notes: "Check the quoting, the column types in `CREATE TABLE`, the forms of `ALTER TABLE`, the text import, and whether a quoted key matches a numeric column.", ref: "data-sources.md#still-to-check-the-spike-2-9" },
     { id: "2-10", phase: 2, section: "2a", title: "An HSQLDB driver: an in-memory database as a data source, with tests", status: "open", needs: ["2-1", "2-9"], effort: 0.5, prio: -1,
       notes: "Adds `org.hsqldb:hsqldb` (BSD-style licence) to the build and to THIRD-PARTY.md. It also gives users a local database without a server. Its tests cover the code that every database shares.", ref: "data-sources.md#csv-and-excel-files-decided-2026-12-15" },
     { id: "2-11", phase: 2, section: "2a", title: "Open a CSV file, or a folder of them, as a data source, and save it back", status: "open", needs: ["2-10"], effort: 1.25, prio: -1,
       notes: "Read through ModelGUI's text import, and write through its text export: to a temporary file that replaces the original, keeping a backup. Link columns stay text; a test checks that a link finds its values.", ref: "data-sources.md#csv-and-excel-files-decided-2026-12-15" },
-    { id: "2-12", phase: 2, section: "2a", title: "Open an Excel workbook as a data source, one table per sheet, and save it back", status: "open", needs: ["2-11"], effort: 1, prio: -1,
+    { id: "2-12", phase: 2, section: "2a", title: "Open an Excel workbook as a data source, one table per sheet, and save it back", status: "open", needs: ["2-11", "2-22"], effort: 1, prio: -1,
       notes: "`.xls` and `.xlsx`. Read with POI; write with the existing Excel export, as for CSV.", ref: "data-sources.md#csv-and-excel-files-decided-2026-12-15" },
 
     // ---------- Phase 3: decouple ----------

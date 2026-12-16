@@ -34,8 +34,12 @@ No workflows of our own yet; CI arrives in phase 1.5. GitHub runs two workflows 
 - Workflows can't approve pull requests.
 
 ## Dependabot
-- **Alerts and security updates are on.** They start to work once the build files exist (1.3), because Dependabot learns the libraries from them.
-- **Version updates** need a `.github/dependabot.yml` covering Maven and GitHub Actions (1.3 and 1.5).
+- **Alerts and security updates are on.** They started to work with the POMs (1.3-3, merged 2026-12-16), because Dependabot learns the libraries from them.
+  - **The first alerts:** 14, on collections-generic, Commons Compress, Commons IO, Gson and POI. Most concern code ModelGUI doesn't call, or reading workbooks, which it doesn't do yet (2-12 will). The upgrades come early in phase 2: Compress, Commons IO and Gson together (2-21), and POI before workbooks are read (2-22).
+  - **collections-generic's alert was dismissed** on 2026-12-16 as "vulnerable code is not used". It needs ModelGUI to read serialized Java objects from an untrusted source; the two places that could are never called, and phase 2 removes them (2-23). No fixed version exists: the library goes when JUNG is replaced (6-1).
+  - **Its security-update pull requests (#57–#61) were closed,** with a comment on each. Library versions stay as they are through phase 1 (D6), and nothing builds pull requests until CI (1.5). Two of them didn't compile, and one needed a newer Commons IO than the parent POM sets ([concepts.md](concepts.md#security-alerts-on-libraries)). The alerts stay open until the planned upgrades land.
+- **It sees only the libraries the POMs name.** GitHub reads the POMs without running Maven, so the libraries that others bring along are missing: XMLBeans and dom4j, which POI brings, have published vulnerabilities too. GitHub's *automatic dependency submission* runs Maven on Actions and reports the full list (1.5-7).
+- **Version updates** need a `.github/dependabot.yml` covering Maven and GitHub Actions (1.3-5 and 1.5). Most of ModelGUI's libraries are years out of date, so it should group the updates, or limit them to security fixes, until each library's upgrade is planned.
 
 ## Security features (on since 2026-12-08)
 The repository went public on 2026-12-08, which makes these free.

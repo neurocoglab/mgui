@@ -199,6 +199,14 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - GlueGen's runtime POM names ANTLR, which only GlueGen's code generator uses.
   - POI brings copies of XML APIs that the JDK has had since Java 6. Java 9 and later ignore such copies on the classpath anyway, and one of them, xml-apis, is under a licence that doesn't fit the GPL.
   - Leave something out only after checking it isn't used: here, the `.xlsx` export wrote the same file without them.
+- **The parent's versions apply to them too.** `dependencyManagement` sets the version of a library wherever it turns up, including when another library brings it. That keeps the build predictable, but raising one library can mean raising another: Commons Compress 1.26 needs Commons IO 2.15.1, and the parent POM set 1.4, so Compress would have compiled and then failed when run.
+
+### Security alerts on libraries
+- **What they are.** Dependabot compares the libraries in the POMs with GitHub's database of published vulnerabilities, and raises an alert for each match. With *security updates* on, it also opens a pull request that raises the version.
+- **Check before merging.** An alert says a library has a flaw, not that ModelGUI is exposed to it. For each one, read the advisory and find whether ModelGUI's code reaches the flawed part. Here (2026-12-16), most of the first 14 concerned code ModelGUI never calls.
+  - **An alert that doesn't apply** can be *dismissed*, with a reason that others can check, such as "vulnerable code is not used".
+  - **Dependabot's pull request raises one library at a time,** and nothing checks the result until CI builds pull requests. Two of its first five didn't compile, because POI 4 removed methods ModelGUI uses. A planned upgrade, with tests, does the code changes too.
+- **What it misses.** GitHub reads the POMs without running Maven, so it sees only the libraries they name, not those that libraries bring along. A vulnerability database such as [OSV](https://osv.dev) can be asked about the full list from `./mvnw dependency:list`. GitHub's *automatic dependency submission* does that on each push.
 
 ### Reproducible builds
 - **What it is.** The same source gives the same jars, byte for byte, whoever builds it and wherever.
