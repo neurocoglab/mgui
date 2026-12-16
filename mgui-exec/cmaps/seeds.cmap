@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+
+<ColourMap name = 'seeds' type = 'discrete' >
+	<Item index = '0'>
+		<Colour4f red = '0.6' green = '0.6' blue = '0.6' alpha = '1.0' />
+	</Item>
+	<Item index = '1'>
+		<Colour4f red = '0.0' green = '1.0' blue = '1.0' alpha = '1.0' />
+	</Item>
+	<Item index = '2'>
+		<Colour4f red = '1.0' green = '0.0' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '3'>
+		<Colour4f red = '0.0' green = '0.6' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '4'>
+		<Colour4f red = '0.0' green = '0.0' blue = '1.0' alpha = '1.0' />
+	</Item>
+	<Item index = '5'>
+		<Colour4f red = '1.0' green = '1.0' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '6'>
+		<Colour4f red = '0.4' green = '0.8' blue = '1.0' alpha = '1.0' />
+	</Item>
+	<Item index = '7'>
+		<Colour4f red = '1.0' green = '0.0' blue = '1.0' alpha = '1.0' />
+	</Item>
+	<Item index = '8'>
+		<Colour4f red = '0.4' green = '1.0' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '9'>
+		<Colour4f red = '0.6' green = '0.0' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '10'>
+		<Colour4f red = '1.0' green = '0.6' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '11'>
+		<Colour4f red = '1.0' green = '0.0' blue = '0.0' alpha = '1.0' />
+	</Item>
+	<Item index = '12'>
+		<Colour4f red = '1.0' green = '1.0' blue = '1.0' alpha = '1.0' />
+	</Item>
+	<Item index = '13'>
+		<Colour4f red = '1.0' green = '1.0' blue = '1.0' alpha = '1.0' />
+	</Item>
+	<Item index = '14'>
+		<Colour4f red = '1.0' green = '1.0' blue = '1.0' alpha = '1.0' />
+	</Item>
+</ColourMap>
