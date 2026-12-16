@@ -23,6 +23,9 @@ The revision that started in 2026 leads to version 2.0.0 ([plan](docs/plan.md)).
   - The `setDataSourceKey` init command, which set the key for stored passwords, is gone. The shipped init files had it commented out, and an init file that still uses it starts as before.
 - **MINC volumes are read in pure Java,** both MINC 2.0 and MINC 1.0. ModelGUI no longer needs the HDF library's native files (`bin/amd64` and `bin/i586` in 1.0.32), so MINC volumes can be read on every platform Java runs on, including Macs with Apple silicon. The values read are the same.
   - ModelGUI closes a MINC file once it has read the volume; it used to leave it open.
+- **The 3D convex hull is ModelGUI's own code,** written in 2026 from the published QuickHull algorithm. It replaces code written by Tim Lambert in 1998, whose terms didn't cover distributing it.
+  - Every method in the convex-hull menus gives the right hull, and they all give the same one. "Maven", the menus' default, used to fail with "Invalid method", and the other methods gave wrong hulls, or none, for many sets of points.
+  - Points that have no 3D hull, because they lie on one line or plane, or because there are fewer than four distinct ones, are refused with a message. They used to give a wrong hull, or no answer.
 
 ### Fixed
 - A bug in the surface input dialog (2024).
