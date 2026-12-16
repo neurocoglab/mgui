@@ -136,7 +136,7 @@ Make each item its own commit, so any one can be reverted.
   - `Texture3DTest`.
   - The hull classes' VRML export. It was all that tied them to the applet viewer, so `Applet3d`, `Viewer`, `AnimationWidget` and eight more classes could go with it.
   - No code uses the Applet API or `Thread.stop` any more.
-  - The four hull methods return identical meshes before and after. That check found that three of them were already wrong; see phase 2 in [plan.md](plan.md).
+  - The four hull methods return identical meshes before and after. That check found that three of them were already wrong ([plan.md](plan.md#direction-draft-phases)); the package is to be replaced in 1.2.
 
 ### 0.5 Document
 - [x] Root `README.md`: what ModelGUI is, the module map, where to get the last release, and how to compile. It grows in phase 1.
@@ -209,7 +209,9 @@ Notes on the table:
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
   - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below). The source of OSP's build is open (question 5).
   - [x] The convex-hull code's terms (question 1, 1.2-7), **found** on 2026-12-16 in the Internet Archive: Tim Lambert's notes of 1998 allowed copying and changing the code "for your own purposes", but don't mention distributing it. The 23 files' headers now say where they come from; the classes are unchanged.
-  - [ ] Settle question 1 (1.2-16): ask him to confirm that ModelGUI may distribute the code under the GPL, or replace the package before the first release ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
+  - [ ] Settle question 1 by replacing the package with ModelGUI's own code, before the first release (decided 2026-12-16; [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)). A behaviour change in phase 1, like SGT's removal, because of the licence; the CHANGELOG records it.
+    - [ ] Tests first (1.2-16): hulls of random and awkward point sets (a cube, flat and nearly flat sets, repeated points), checked against SciPy's Qhull. They pin down what the new code must give.
+    - [ ] Then the new hull (1.2-17): QuickHull, written from the paper (Barber, Dobkin and Huhdanpaa, 1996), not from the old code ([concepts](concepts.md#write-a-replacement-from-the-specification-not-the-code-clean-room)), behind `ConvexHullFunctions`. The menu's three methods keep their names and all give the right hull. Then remove `au.edu.unsw.cse`, Sun's `Matrix3D` included.
 - [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP. SGT was removed the same day, so OSP is the only one.
 - [x] Build JEP Lite from source, with ModelGUI's changes, and check it against the old jar (1.2-11). **Done** on 2026-12-14, in [jeplite/](../jeplite/README.md):
   - Central's 0.8.7a source, imported unchanged. Then ModelGUI's changes, rewritten from the old jar: `JEP.setVarValue`, the functions `max` and `min`, and a variable named `enum` renamed, since `enum` is a keyword from Java 5 on. Each changed file says so in its header, as the GPL asks.

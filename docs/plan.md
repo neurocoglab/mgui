@@ -26,6 +26,10 @@ Each phase leaves a working application behind it.
    - ~~Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Remove SGT and its two plot types, whose licence doesn't fit the GPL (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Import the JUNG fork (neurocoglab/jung) as a module.~~ Done in phase 0.
+   - Replace the 3D convex-hull code with ModelGUI's own, before the first release (decided 2026-12-16). Its author's terms don't cover distribution ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)), and three of its four methods are wrong. Tests against an independent implementation (SciPy's Qhull) come first. A behaviour change in phase 1, like SGT's removal, because of the licence. What was found wrong, on 2026-12-03:
+     - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
+     - Divide-and-conquer returns part of its result in nested lists, which `getFacesToMesh` skips.
+     - QuickHull's surviving triangles form a closed hull, but through only 21 of the 44 hull points. The algorithm itself is wrong.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
    - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
@@ -33,10 +37,7 @@ Each phase leaves a working application behind it.
    - Fix the compiler warnings that can break on a future JDK, 230 of 3,509, then make them errors ([concepts.md](concepts.md#compiler-warnings-report-them-now-fail-on-them-later)).
    - Early in the phase, upgrade the libraries Dependabot raised alerts on: Commons Compress, Commons IO and Gson, then POI before Excel files are read ([github.md](github.md#dependabot)).
    - Straight after the test setup, the first new feature: CSV and Excel files as data sources, for reading and writing, through an in-memory HSQLDB database (decided 2026-12-15; [data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)).
-   - Start with the convex hull, which has known bugs. On 200 random points, only GiftWrap matches an independent implementation (SciPy's Qhull). The causes, found 2026-12-03:
-     - `ConvexHullFunctions.getFacesToMesh` keeps triangles that the algorithms deleted along the way (the demo kept them for its animation). Keeping only the triangles never deleted makes incremental match Qhull exactly.
-     - Divide-and-conquer returns part of its result in nested lists, which `getFacesToMesh` skips.
-     - QuickHull's surviving triangles form a closed hull, but through only 21 of the 44 hull points. The algorithm itself is wrong.
+   - ~~Start with the convex hull, which has known bugs: on 200 random points, only GiftWrap matches SciPy's Qhull.~~ Moved to phase 1 on 2026-12-16, as a replacement.
    - Add a smoke test that the application starts.
 3. **Decouple.**
    - Move logging to a standard API.
@@ -89,7 +90,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 10, phase 2 about 24 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 119 in all. The tracker has the current figures.
+**Work left** on 2026-12-15, in days before the buffer: phase 0 under 1, phase 1 about 12, phase 2 about 20 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 118 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -226,3 +227,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-16: Checked Dependabot's first alerts, 14 on 5 libraries, raised once the POMs merged. Most concern code ModelGUI doesn't call, or reading workbooks, which it doesn't do yet. Decided (the maintainer): close its 5 security-update pull requests, as two didn't compile and one needed a newer Commons IO; dismiss collections-generic's alert, whose flaw ModelGUI can't reach; and upgrade the libraries early in phase 2 (2-21, 2-22, 2-23). Dependabot sees only the libraries the POMs name; automatic dependency submission would show the rest (1.5-7) ([github.md](github.md#dependabot), [concepts.md](concepts.md#security-alerts-on-libraries)).
 - 2026-12-16: Stopped tracking the Eclipse project files (1.3-4). They described the old setup, and editors now set the projects up from the POMs; local copies stay on disk ([concepts.md](concepts.md#generated-files-dont-belong-in-version-control)).
 - 2026-12-16: Found the convex-hull code's terms (1.2-7), in the Internet Archive's copy of Tim Lambert's pages: "You can copy the code and modify it for your own purposes if you want, just let me know if you do" (1998). They don't mention distributing it, so licence question 1 stays open: ask him to confirm the GPL, or replace the package before the first release (1.2-16). His archived sources show that ModelGUI's 23 files are his, apart from Sun's `Matrix3D`, whose notice allows distribution. Their headers now say so ([THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
+- 2026-12-16: Decided (the maintainer) to replace the 3D convex-hull code with ModelGUI's own before the first release, instead of asking its author for permission. It is written from the published QuickHull algorithm, not from his code, with tests against SciPy's Qhull first (1.2-16, 1.2-17). This replaces phase 2's hull fixes (2-2 to 2-4): phase 1 grows by about 2.5 days and phase 2 shrinks by 4 ([concepts.md](concepts.md#write-a-replacement-from-the-specification-not-the-code-clean-room)).
