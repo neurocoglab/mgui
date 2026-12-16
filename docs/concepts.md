@@ -150,6 +150,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - A charting library such as JFreeChart serves plot windows well. But it decides where data lands on screen, so it can't place a plot in a section's own coordinates, nor in a 3D scene.
   - So ModelGUI writes its own plotting, and borrows the generic parts: choosing axis ticks, number formats, export to SVG and PDF.
 
+### Write a replacement from the specification, not the code ("clean room")
+- **What it is.** To replace code whose terms don't fit, write the new code from a description of what it must do, such as a published algorithm, a file format's specification, or the old code's inputs and outputs. Don't work from the old code itself.
+- **Why.** Copyright covers how code is written, not the idea behind it. New code that follows the old code's structure, names and steps can still count as a modified copy, and the old terms come back with it. An algorithm, the mathematics and the interface aren't anyone's to own.
+- **Here (2026-12-16).** The convex-hull code's terms don't cover distribution, so ModelGUI writes its own hull from the QuickHull paper (Barber, Dobkin and Huhdanpaa, 1996), with tests against SciPy's Qhull. It keeps only what `ConvexHullFunctions` takes and returns. The old code is a poor guide anyway: three of its four methods are wrong.
+
 ### Maven, not Gradle
 - **What a build tool does.** It compiles the modules in order, downloads their libraries from Maven Central, runs the tests and packages the result. Maven and Gradle both do all of this. They share the folder layout (`src/main/java`) and the libraries, and both have a wrapper script, so nothing needs installing.
 - **How they differ.**
@@ -282,6 +287,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - Extra conditions don't: "no military use", "don't disparage the author", "promise not to use it in nuclear facilities". Nor does "GPL version 2 only", because the two versions' conditions differ.
 - **Notices.** Permissive licences ask for one thing: keep the copyright notice and the licence text with the code. That is why `jung/license.txt` and [THIRD-PARTY.md](../THIRD-PARTY.md) exist.
 - **What the review found.** The repository holds more code by others than was credited, and some of it carried ModelGUI's own header. A header records who owns the code, so it must never be replaced. Six open questions go to phase 1.2.
+- **Read what a permission covers.** A licence names each thing it allows. The convex-hull code's author wrote "You can copy the code and modify it for your own purposes" (1998). That covers using it in your own work, but says nothing about *distributing* it, which every ModelGUI release does. So the question stays open until he confirms, or the code is replaced (2026-12-16, [THIRD-PARTY.md](../THIRD-PARTY.md#open-licence-questions)).
 
 ### OpenJDK, not Oracle's JDK
 - **What it is.** Java is developed in the open as *OpenJDK*, under the GPL version 2 with the Classpath exception. Several vendors build it and give it away for any use: Eclipse Temurin, Microsoft, Amazon Corretto, Azul Zulu, Red Hat. *Oracle JDK* is Oracle's own build of the same code, under Oracle's licence.

@@ -1,20 +1,20 @@
 /*
-* Copyright (C) 2020 Andrew Reid and the ModelGUI Project <http://www.modelgui.org>
+* Based on Tim Lambert's convex hull applet, written at the University of New
+* South Wales in 1998 <http://www.cse.unsw.edu.au/~lambert/java/3d/hull.html>.
+* His notes said: "You can copy the code and modify it for your own purposes
+* if you want, just let me know if you do." They don't mention distributing
+* it; see THIRD-PARTY.md, question 1.
 * 
-* This file is part of ModelGUI[core] (mgui-core).
+* Changes Copyright (C) 2020 Andrew Reid and the ModelGUI Project
+* <http://www.modelgui.org>. This file is part of ModelGUI[core] (mgui-core).
 * 
-* ModelGUI[core] is free software: you can redistribute it and/or modify
-* it under the terms of the GNU General Public License as published by
-* the Free Software Foundation, either version 3 of the License, or
-* (at your option) any later version.
-* 
-* ModelGUI[core] is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-* GNU General Public License for more details.
-* 
-* You should have received a copy of the GNU General Public License
-* along with ModelGUI[core]. If not, see <http://www.gnu.org/licenses/>.
+* ModelGUI's changes are free software: you can redistribute them and/or
+* modify them under the terms of the GNU General Public License as published
+* by the Free Software Foundation, either version 3 of the License, or (at
+* your option) any later version. They are distributed in the hope that they
+* will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty
+* of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General
+* Public License for more details <http://www.gnu.org/licenses/>.
 */
 
 package au.edu.unsw.cse;
