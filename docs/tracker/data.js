@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-16",
+  asOf: "2026-12-17",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -112,8 +112,8 @@ window.TRACKER_DATA = {
       notes: "Camino goes in phase 1 (1.2-10); videos stay; the dynamic-model simulations go in phase 2, with OSP (2-8).", ref: "plan.md#open-decisions" },
     { id: "dec-codeql", phase: 1, section: "dec", type: "decision", title: "Turn on code scanning (CodeQL): now, or once the password code is replaced (1.2a-2)?", status: "done", doneOn: "2026-12-15", pr: 53, effort: 0.1, spent: 0.02,
       notes: "Turned on on 2026-12-15, once the password code was replaced: GitHub's default setup, on every pull request, every push to `main` and weekly. The first scan raised 38 alerts: 3 for a security bug (1.5-6) and 35 narrowing conversions (2-13).", ref: "github.md#code-scanning-on-since-2026-12-15" },
-    { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "open", effort: 0.25,
-      notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Needed before the zip (1.6) ships the assets.", ref: "plan.md#open-decisions" },
+    { id: "dec-assets", phase: 1, section: "dec", type: "decision", title: "Commit the assets found only in the 1.0.32 bundle to mgui-exec?", status: "done", doneOn: "2026-12-17", pr: 67, spent: 0.04, effort: 0.25,
+      notes: "`node_shapes/default.shapes` (centred `cross`, plus `cross2`) and two colour maps. Decided on 2026-12-17: yes, in `mgui-exec`, the one place for the runtime assets. Committed unchanged from the bundles.", ref: "plan.md#open-decisions" },
     { id: "dec-pipelines", phase: 1, section: "dec", type: "decision", title: "The pipeline libraries: restore or remove the 40 processes whose classes don't exist, and remove the duplicate `minc-tools` library?", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.02,
       notes: "Remove both (1.4-6): the missing classes weren't found anywhere. Both problems were older than the revision.", ref: "plan.md#open-decisions" },
     { id: "dec-sgt", phase: 1, section: "dec", type: "decision", title: "SGT's licence adds conditions the GPL doesn't have: add a permission to ModelGUI's licence, or replace SGT?", status: "done", doneOn: "2026-12-14", pr: 48, needs: ["1.2-9"], effort: 0.25, spent: 0.07,
@@ -149,6 +149,8 @@ window.TRACKER_DATA = {
       notes: "ModelGUI's first tests: 11 point sets with hulls from Qhull, 71 tests. The old code fails 59, skipped with their reasons: only GiftWrap is right, and only on points in general position. The menus' default method, \"Maven\", isn't accepted at all.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-17", phase: 1, section: "1.2", title: "ModelGUI's own 3D convex hull (QuickHull, from the paper); remove Tim Lambert's package", status: "done", doneOn: "2026-12-16", pr: 66, spent: 0.07, needs: ["1.2-16"], effort: 1.5,
       notes: "Written from Barber, Dobkin and Huhdanpaa (1996), not from the old code (clean room): `mgui.geometry.util.QuickHull`, with exact orientation tests. Every method name, \"Maven\" included, gives the right hull; points with no 3D hull are refused. All 91 hull tests pass, none skipped; planting bugs found two gaps in the tests, filled with four new cases. `au.edu.unsw.cse` is removed, which settles licence question 1. 300,000 points take 0.2–2 s.", ref: "concepts.md#write-a-replacement-from-the-specification-not-the-code-clean-room" },
+    { id: "1.2-18", phase: 1, section: "1.2", title: "Credit ColorBrewer for ten colour maps", status: "done", doneOn: "2026-12-17", pr: 67, spent: 0.02, effort: 0.1,
+      notes: "Found on 2026-12-17: ten of the 2024 colour maps use ColorBrewer's colours, under the Apache License 2.0, which asks for an attribution. THIRD-PARTY.md lists it; the release zip (1.6-1) must carry the attribution and the licence.", ref: "../THIRD-PARTY.md#code-by-others-in-this-repository" },
     { id: "1.2-8", phase: 1, section: "1.2", title: "Licence question 3: JEP Lite, GPL 2 only?", status: "done", doneOn: "2026-12-14", effort: 1, spent: 0.01,
       notes: "No: its source headers say GPL 2 or later. The issue is ModelGUI's modified build, whose source is lost: 1.2-11 builds it from source.", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2-9", phase: 1, section: "1.2", title: "Licence question 4: the Scientific Graphics Toolkit (SGT)", status: "done", doneOn: "2026-12-14", effort: 0.5, spent: 0.01,
