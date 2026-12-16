@@ -40,6 +40,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What they are.** The javadoc HTML (about 3,300 files), `.bak` copies, logs and IDE settings are all *outputs*, made from sources or by tools.
 - **The problem with committing them.** They go stale and bloat every diff. Backups duplicate what git already keeps.
 - **What replaces them.** `.gitignore` keeps them out, and the build regenerates the javadoc whenever it is needed.
+- **An ignore rule doesn't remove what git already has.** `.gitignore` only stops *untracked* files being added. A file committed earlier stays tracked, and every change to it shows up, as the Eclipse files did once VS Code rewrote them from the POMs. `git rm --cached` takes such a file out of the repository but leaves it on disk; from then on the ignore rule applies (1.3-4, 2026-12-16). Anyone who pulls that commit loses their copy, and their editor makes a new one from the POMs.
 
 ### Line endings
 - **The difference.** Windows ends text lines with CRLF, macOS and Linux with LF.
