@@ -3,10 +3,12 @@ target/
 bin/
 out/
 
-# IDE project files. Maven generates these; the tracked copies go in phase 1.3.
+# IDE project files. Eclipse and VS Code generate them from the POMs, so none
+# are tracked (since 1.3-4).
 .classpath
 .project
 .settings/
+.factorypath
 .idea/
 *.iml
 
