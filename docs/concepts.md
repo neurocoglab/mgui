@@ -122,6 +122,14 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Here again (1.2-6): replacing a library.** HDF Java and its native files read MINC volumes; jHDF and a small netCDF reader replace them. Both readers read 36 files six ways each, and every one of the 422 reported lines matched but one, which turned out to be a quirk of the old HDF4 library. The test also caught a real difference during the work: an old object that the old library let ModelGUI read after closing its file.
   - The files mixed real data (the ICBM 2009 templates, the CerebrA atlas) with synthetic variants made to reach paths that real files don't: other data types, dimension orders, record layouts, missing attributes. A test is only as good as the cases it covers.
 
+### Tests that say what's right
+- **What they are.** Where a characterisation test records what the code does now, a *specification test* states what it must do, and checks the code against an answer worked out independently.
+  - Checking properties catches more than comparing outputs. Two correct convex hulls can be triangulated differently, so the test checks what every correct hull shares: its vertices, that it is closed, that every point is inside, its volume and area.
+- **Written before the code they test.** The hull tests (1.2-16) came before the new hull (1.2-17), so they say what "right" means without leaning on either implementation. This is the idea behind *test-driven development*.
+- **Known failures are skipped, not deleted.** The old code fails most of the cases. A test it fails is marked as an *assumption* that doesn't hold: JUnit reports it as skipped, with the reason, and the build passes. When the new code lands, the list of known failures is emptied, and every test must pass.
+- **Run risky cases on their own.** One old method looped forever, another ran out of memory. A test timeout can't stop an out-of-memory error, which brings down the whole test run. So each case was first run in a JVM of its own, with limits, to find which ones to mark.
+- **Test the test, again.** The tests pass for the one old method that is right on ordinary points, and fail for the wrong ones. So they can tell the difference.
+
 ### Libraries come from a package repository, not from the history
 - **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
 - **Why not commit the jars.** A committed jar stays in every clone forever, even after it is deleted. It also hides which version you have and where it came from.
