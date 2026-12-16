@@ -79,43 +79,23 @@ class ConvexHullFunctionsTest {
 
 	static final List<String> HULL_CASES = List.of(
 			"tetrahedron", "cube-with-coplanar-points", "random-200", "sphere-100",
-			"repeated-points", "nearly-flat", "brain-scale", "ball-5000");
+			"repeated-points", "nearly-flat", "brain-scale", "ball-5000",
+			"cube-grid-shuffled", "octahedron-grid-shuffled", "wedge-full-precision");
 
-	static final List<String> NO_HULL_CASES = List.of("flat", "collinear", "one-point-repeated");
+	static final List<String> NO_HULL_CASES = List.of("flat", "collinear", "one-point-repeated", "flat-full-precision");
 
 	/**
-	 * What the old hull code gets wrong, as "method: case", or "method: all". These tests are
-	 * skipped, not failed, until ModelGUI's own hull replaces it (1.2-17); then this set is empty.
+	 * What the code gets wrong, as "method: case", or "method: all". These tests are skipped, not
+	 * failed. It listed 59 of the old hull code's failures until ModelGUI's own hull replaced it
+	 * (1.2-17, 2026-12-16); now it is empty, and every test must pass.
 	 */
-	static final Set<String> KNOWN_WRONG = new HashSet<>();
-	static {
-		// Found on 2026-12-16, each method and case run on its own.
-		// "Maven", the menus' default, isn't accepted: "Invalid method".
-		KNOWN_WRONG.add("Maven: all");
-		// GiftWrap is right on points in general position, but loops forever on coplanar
-		// points, runs out of memory on repeated ones, and fails without a progress bar.
-		for (String c : List.of("cube-with-coplanar-points", "nearly-flat", "repeated-points", "no progress bar"))
-			KNOWN_WRONG.add("GiftWrap: " + c);
-		// QuickHull and Incremental give wrong hulls, even of a tetrahedron (2026-12-03).
-		for (String m : List.of("QuickHull", "Incremental")) {
-			for (String c : HULL_CASES) KNOWN_WRONG.add(m + ": " + c);
-			KNOWN_WRONG.add(m + ": no progress bar");
-		}
-		// Divide & Conquer is right only for a tetrahedron, and runs out of memory on
-		// coplanar or repeated points.
-		for (String c : HULL_CASES) if (!c.equals("tetrahedron")) KNOWN_WRONG.add("Divide & Conquer: " + c);
-		// None of them refuses points with no 3D hull, three points included.
-		for (String m : METHODS) {
-			for (String c : NO_HULL_CASES) KNOWN_WRONG.add(m + ": " + c);
-			KNOWN_WRONG.add(m + ": three points");
-		}
-	}
+	static final Set<String> KNOWN_WRONG = Set.of();
 
 	static boolean knownWrong(String method, String name) {
 		return KNOWN_WRONG.contains(method + ": " + name) || KNOWN_WRONG.contains(method + ": all");
 	}
 
-	static final String SKIP = "The old hull code gets this wrong; ModelGUI's own hull replaces it (1.2-17).";
+	static final String SKIP = "Known to be wrong.";
 
 	/** A point set, and what Qhull found its hull to be ({@code vertices} is null if it has none). */
 	record Case(String name, ArrayList<Point3f> points, Set<Point3f> vertices, double volume, double area) {}

@@ -130,6 +130,21 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Run risky cases on their own.** One old method looped forever, another ran out of memory. A test timeout can't stop an out-of-memory error, which brings down the whole test run. So each case was first run in a JVM of its own, with limits, to find which ones to mark.
 - **Test the test, again.** The tests pass for the one old method that is right on ordinary points, and fail for the wrong ones. So they can tell the difference.
 
+### Test the tests by planting bugs ("mutation testing")
+- **What it is.** Change the code on purpose, one small bug at a time (a `>` made `>=`, a check left out), and run the tests. A test that fails has *killed* the bug. A bug that survives shows a gap in the tests. Tools such as PIT do this automatically; for the new hull (1.2-17) it was done by hand, for the handful of decisions that matter most.
+- **What it found.** All the tests passed with the tie-break removed, and with the exact arithmetic removed: the cases had no ties, and no points close enough to a plane to need exactness. So four cases were added: shuffled grids, full of points on the hull's faces, and points at full precision on planes. Each planted bug then failed between 5 and 25 tests.
+- **Some changes aren't bugs.** Counting a point that lies exactly on a face as "visible" still gives the right hull, by a different route. No test can catch such an *equivalent mutant*, and none should. Deciding that a surviving change is one takes an argument, not another test.
+- **A survivor can point at the design, not the tests.** One change survived because the code had two ways to the same answer. The fix was to simplify the code (each point is now kept with every face it lies above), so that there is only one way.
+
+### Exact arithmetic for geometric decisions
+- **The problem.** A hull is built from yes-or-no questions: is this point above this face? With floating point, a point very close to a plane can get the wrong answer, and two questions about the same points can contradict each other. Code that trusts both can build a broken mesh, or loop.
+- **What ModelGUI does.** Answer quickly in `double`, together with a bound on the rounding error. If the answer is further from zero than the bound, it is certainly right, which is almost always. Otherwise compute it again exactly, with `BigDecimal`. This is the idea of Shewchuk's *adaptive predicates* (1997), in a simpler form. The answers are then always right and consistent, so the hull's vertices are exactly the extreme points, whatever order the points come in.
+- **Why it is cheap.** The exact path runs only for points within a rounding error of a plane, a tiny share of the questions in ordinary data.
+
+### A small cost per step can add up
+- **What happened.** The first version of the new hull removed the deleted faces from its list after every step. That is quick each time, but the list grows with the hull, so the total grows with the square of the number of points: 150,000 points on a sphere took 346 s. Leaving the deleted faces in the list, and skipping them at the end, brought it to 1 s.
+- **The lesson.** Time code on inputs as large as real ones (here, the size of a cortical surface), not just on test cases. The tests checked the answers, which were right; only the timing showed the problem.
+
 ### Libraries come from a package repository, not from the history
 - **What it is.** The build file names each library and its version. The build tool (Maven) downloads them from a package repository such as Maven Central.
 - **Why not commit the jars.** A committed jar stays in every clone forever, even after it is deleted. It also hides which version you have and where it came from.

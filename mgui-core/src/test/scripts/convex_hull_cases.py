@@ -95,11 +95,39 @@ def main():
     write("ball-5000", "5,000 random points in a unit ball, to check the time taken.",
           w / np.linalg.norm(w, axis=1, keepdims=True) * rng.uniform(0, 1, (5000, 1)) ** (1 / 3))
 
-    write("flat", "50 points on one plane: there is no 3D hull.",
-          np.column_stack([rng.uniform(0, 1, (50, 2)), np.zeros(50)]) @ np.array(
-              [[1, 0, 0.3], [0, 1, -0.2], [0, 0, 1]]), expect_hull=False)
-    write("collinear", "20 points on one line: there is no 3D hull.",
-          np.outer(rng.uniform(0, 1, 20), [1, 2, 3]), expect_hull=False)
+    g = np.array([[x, y, z] for x in range(6) for y in range(6) for z in range(6)], float)
+    write("cube-grid-shuffled", "A 6 x 6 x 6 grid of whole-number points, in random order: only the\n"
+          "8 corners are vertices, and most points tie with others on a face.",
+          rng.permutation(g))
+
+    o = np.array([[x, y, z] for x in range(-6, 7) for y in range(-6, 7) for z in range(-6, 7)
+                  if abs(x) + abs(y) + abs(z) <= 6], float)
+    write("octahedron-grid-shuffled", "Every whole-number point with |x| + |y| + |z| <= 6, in random\n"
+          "order: only the 6 tips are vertices, and the faces are tilted.",
+          rng.permutation(o))
+
+    # Coordinates that use a float's full precision: multiples of 2^-12 below 2^11. On the plane
+    # z = x + y they lie on it exactly, but the double arithmetic of an orientation test is off
+    # by more than the test's value, so only an exact test gets them right.
+    fine = rng.integers(0, 2 ** 23, (60, 2)) / 2 ** 12
+    roof = np.column_stack([fine, fine[:, 0] + fine[:, 1]])
+    floor = np.column_stack([fine, np.zeros(60)])
+    write("wedge-full-precision", "60 points on the sloping plane z = x + y and the same 60 on z = 0,\n"
+          "with coordinates that use a float's full precision. The hull's vertices are those\n"
+          "on the corners of the two faces; the points inside each face aren't.",
+          rng.permutation(np.vstack([roof, floor])))
+
+    # The next two must lie exactly on a plane or a line once rounded to float, so their
+    # coordinates are multiples of 1/256: then the plane's and the line's equations hold exactly.
+    xy = rng.integers(0, 257, (50, 2)) / 256
+    write("flat", "50 points on one tilted plane, z = x/2 - y/4 + 1/8: there is no 3D hull.",
+          np.column_stack([xy, xy[:, 0] / 2 - xy[:, 1] / 4 + 0.125]), expect_hull=False)
+    write("collinear", "20 points on one line, through (0, 0, 0) and (1, 2, 3): there is no 3D hull.",
+          np.outer(rng.integers(0, 257, 20) / 256, [1, 2, 3]), expect_hull=False)
+    fine = rng.integers(0, 2 ** 23, (50, 2)) / 2 ** 12
+    write("flat-full-precision", "50 points on the plane z = x + y, with coordinates that use a\n"
+          "float's full precision: there is no 3D hull.",
+          np.column_stack([fine, fine[:, 0] + fine[:, 1]]), expect_hull=False)
     write("one-point-repeated", "The same point 10 times: there is no 3D hull.",
           [[0.25, 0.5, 0.75]] * 10, expect_hull=False)
 

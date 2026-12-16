@@ -11,8 +11,6 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | JUNG 2.0.1, as forked by neurocoglab | `jung/` | Regents of the University of California and the JUNG Project, 2003–2009 | BSD: [jung/license.txt](jung/license.txt). The fork's repository added a GPLv3 `LICENSE` ([jung/LICENSE](jung/LICENSE)). |
 | JEP Lite 0.8.7a, with ModelGUI's changes | `jeplite/` | Nathan Funk, 2001 (JEP), and Stefan Kolarov, 2002 (JEP Lite) | GPL 2 or later, in each file. Built from source because ModelGUI's copy is modified: [jeplite/README.md](jeplite/README.md) |
 | Java 3D mouse behaviours, inside JUNG | `jung/src/main/java/edu/uci/ics/jung/visualization3d/control/` (8 files) | Sun Microsystems, 2006 | BSD, in each file |
-| 3D convex hull | `mgui-core/src/main/java/au/edu/unsw/cse/` (22 files) | Tim Lambert, University of New South Wales, 1998 | **Open:** his notes allowed copying and changing the code, but don't mention distributing it. To be replaced before the first release (1) |
-| `Matrix3D`, inside the hull code | as above | Sun Microsystems, 1994–1996 | Permissive: "Permission to use, copy, modify, and distribute this software … for NON-COMMERCIAL or COMMERCIAL purposes and without fee is hereby granted" |
 | `LocalToWindow`, `ScreenSizeCalculator`, from Sun's Java 3D VolRend example | `mgui-core/src/main/java/mgui/interfaces/shapes/util/` | Sun Microsystems, 1996–2000 | **Deferred:** Sun's example licence, in each file (2) |
 | `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/src/main/java/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
 | Part of `PostRenderingCanvas3D` | `mgui-core/src/main/java/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
@@ -82,15 +80,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 
 ## Open licence questions
 
-1. **The convex-hull code.** Tim Lambert wrote it at UNSW, as a convex hull applet. `mgui-core/thirdparty.txt` credited him, but no licence was recorded, and his pages at `cse.unsw.edu.au/~lambert/java/3d/` are no longer readable.
-   - **His terms, found on 2026-12-16** in the Internet Archive's copy of his implementation notes (last changed 23 September 1998): "You can look at the source code if you wish … You can copy the code and modify it for your own purposes if you want, just let me know if you do."
-   - **They allow copying and changing the code, but don't mention distributing it,** which ModelGUI does in every release, under the GPL. They give no licence that could be passed on. "Just let me know if you do" asks to be told.
-   - **ModelGUI's copy is his code.** The archive also kept his sources of 1998–99. All 23 of ModelGUI's files are among them, and 80–100% of each file's lines are his, unchanged. One, `Matrix3D`, is Sun's (see the table): its notice allows distribution.
-   - **The headers are corrected** (2026-12-16). They had only ModelGUI's 2020 GPL header. Each now names the origin, quotes his terms, and puts only ModelGUI's changes under the GPL. The classes are unchanged, byte for byte.
-   - **Decided** on 2026-12-16 (the maintainer): replace the package with ModelGUI's own code before the first release (1.2-16, 1.2-17). Only `ConvexHullFunctions` uses it, and three of its four methods are wrong anyway.
-     - The new hull is written from the published algorithm (QuickHull: Barber, Dobkin and Huhdanpaa, 1996), not from his code, so it owes his nothing ([clean-room](docs/concepts.md#write-a-replacement-from-the-specification-not-the-code-clean-room)).
-     - Sun's `Matrix3D` goes too: nothing else uses it.
-     - Until then the question stays open. The first release waits for the replacement.
+1. **The convex-hull code.** **Resolved** on 2026-12-16, by replacing it with ModelGUI's own. See [Resolved licence questions](#resolved-licence-questions).
 2. **Sun's Java 3D example licence** (2 files). **Deferred** (2026-12-04) until ModelGUI moves away from Java 3D.
    - The licence allows use, change and redistribution, but adds two conditions the GPL doesn't allow: the code may not be used "in a manner which is disparaging to Sun", and the user "represents and warrants that it will not use or redistribute the Software" for aircraft control or nuclear facilities.
    - It still applies. Sun's copyrights passed to Oracle in 2010, which doesn't end a licence. Sun re-released the Java 3D examples under BSD in 2007 ([java3d-examples](https://github.com/philjord/java3d-examples)), but VolRend isn't among them.
@@ -111,6 +101,11 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 
 ## Resolved licence questions
 
+- **The convex-hull code** (2026-12-16), by replacing it.
+  - Tim Lambert wrote it at UNSW, as a convex hull applet. `mgui-core/thirdparty.txt` credited him, but no licence was recorded, and his pages at `cse.unsw.edu.au/~lambert/java/3d/` are no longer readable.
+  - His terms were found in the Internet Archive's copy of his implementation notes (last changed 23 September 1998): "You can look at the source code if you wish … You can copy the code and modify it for your own purposes if you want, just let me know if you do." They allow copying and changing the code, but don't mention distributing it, which ModelGUI does in every release, under the GPL.
+  - The archive also kept his sources of 1998–99. All 23 of ModelGUI's files, in `au.edu.unsw.cse`, were among them, and 80–100% of each file's lines were his. One, `Matrix3D`, was Sun's, under a notice that allowed distribution.
+  - The maintainer chose to replace the package rather than ask him. ModelGUI's own hull (`mgui.geometry.util.QuickHull`, 1.2-17) is written from the published algorithm (Barber, Dobkin and Huhdanpaa, 1996), not from his code ([clean room](docs/concepts.md#write-a-replacement-from-the-specification-not-the-code-clean-room)). His package, and `Matrix3D` with it, is removed.
 - **The Scientific Graphics Toolkit (SGT)** (2026-12-14). Its terms were found in the Internet Archive's copies of NOAA's EPIC pages: the U.S. Department of Commerce's *Software License for EPIC Software* ([licence](http://web.archive.org/web/20081221150409/http://www.epic.noaa.gov/java/license.html), [disclaimer](http://web.archive.org/web/20170729171046/http://www.epic.noaa.gov:80/java/disclaimer.html)).
   - They allow reproducing, changing and redistributing SGT, but add conditions the GPL doesn't have: the licence isn't transferable, users must comply with U.S. export law, U.S. federal law governs it, and users may not put their own name or logo in place of the Department's.
   - A program combined with GPL code must be distributable under the GPL's terms alone. The options were to add a permission to ModelGUI's licence (GPLv3's section 7), or to stop using SGT.
