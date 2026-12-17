@@ -15,6 +15,7 @@ Status: first version, 2026-12-04. Items marked **open** are listed with what ne
 | `AbstractTreeCellEditor`, `TreeTableModelAdapter`, from Sun's Swing TreeTable example | `mgui-core/src/main/java/mgui/interfaces/trees/` | Sun Microsystems, 1997–1998 | BSD, in each file |
 | Part of `PostRenderingCanvas3D` | `mgui-core/src/main/java/mgui/interfaces/graphics/` | Sun Microsystems, 1996–2002 | BSD, in the file |
 | ColorBrewer's colour schemes, in 10 colour maps (2024) | `mgui-exec/cmaps/`: BuGn, BuPu, OrRd, OrRd_trans, Pastel2, PuBu, RdBu, YlGnBu, YlOrBr and YlOrRd | Cynthia Brewer ([colorbrewer2.org](https://colorbrewer2.org)) | Apache 2.0 ([its repository](https://github.com/axismaps/colorbrewer)), which asks for this attribution: "This product includes color specifications and designs developed by Cynthia Brewer (http://colorbrewer.org/)." Each map keeps 2 to 8 of a scheme's colours. |
+| Open Source Physics' ODE solver: `ODE`, `ODESolver`, `AbstractODESolver` and `RK4` | `mgui-core/src/main/java/org/opensourcephysics/numerics/` (4 files) | The Open Source Physics project | GPL 2 or later, in each file. Copied unchanged from [OSP 6.3.5](https://github.com/OpenSourcePhysics/osp/tree/version_6.3.5) (commit `d56207b`) on 2026-12-17, in place of the 2009 jar (5). Phase 2 removes them, with the dynamic-model simulations. |
 | `StrokeSample`, from JCommon | `mgui-core/src/main/java/mgui/interfaces/shapes/util/` | Object Refinery Limited and contributors, 2000–2005 | LGPL 2.1 or later, in the file |
 
 ## The Java runtime
@@ -23,7 +24,7 @@ ModelGUI runs on OpenJDK, for example Eclipse Temurin. OpenJDK is under the GPL 
 
 ## Libraries
 
-The versions are those of the 1.0.32 release, unless the table says otherwise. OSP is in [third-party/](third-party/README.md), with its licence file, and JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
+The versions are those of the 1.0.32 release, unless the table says otherwise. JEP Lite is built from source, in [jeplite/](jeplite/README.md). Phase 1.2 takes the others from Maven Central.
 
 | Library | Version | Licence | Fits GPLv3? |
 |---|---|---|---|
@@ -34,7 +35,6 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. O
 | Jama | 1.0.2 | Public domain (NIST) | Yes |
 | collections-generic | 4.01 | Apache 2.0 | Yes |
 | Foxtrot | 4.0 | BSD | Yes |
-| Open Source Physics (`osp.jar`) | a build dated 2009-07-17 | GPL 2 or later | Yes. Its source is **open** (5) |
 | JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.22.0, 3.2. Lang 3 was 3.2 in 1.0.32: jHDF needs 3.5 or later (2026-12-15) | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML, POI-OOXML-Schemas | 3.10.1 | Apache 2.0 | Yes |
@@ -69,7 +69,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
 | JEP Lite | Built from source, in `jeplite/` | Central has `org.cheffo:jeplite:0.8.7a`, but ModelGUI's jar is a modified build. It adds `max` and `min` functions to expressions, and the method `JEP.setVarValue`, which ModelGUI calls. The modified source wasn't found, so `jeplite/` holds Central's 0.8.7a source with the changes, rewritten from the jar and checked against it (question 3). |
-| Open Source Physics | `third-party/`: `org.opensourcephysics:osp:20090717` | Not on Central: no jar with the same checksum, and none by name. Vendored on 2026-12-14. It goes in phase 2, with the dynamic-model simulations. |
+| Open Source Physics | not needed | Not on Central: no jar with the same checksum, and none by name. Vendored in `third-party/` on 2026-12-14, then replaced on 2026-12-17 (1.2-12) by the 4 source files ModelGUI uses (see [Code by others](#code-by-others-in-this-repository)). |
 | SGT | not needed | Not on Central. Vendored on 2026-12-14, and removed the same day, with the two plot types it drew. |
 | Camino | not needed | Not on Central. Removed with the Camino integration (2026-12-14). The 1.0.32 release didn't include it either. |
 | jHDF, and what it needs | Central: `io.jhdf:jhdf:0.16.0`, which brings `org.slf4j:slf4j-api:2.0.20`, `org.apache.commons:commons-lang3:3.22.0`, `com.ning:compress-lzf:1.2.1` and `at.yawk.lz4:lz4-java:1.14.1` | Checked by checksum on 2026-12-15 (1.2-6) |
@@ -89,9 +89,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
    - It covered 10 more files, which read VolRend's `.vol` format. They are removed (see [Resolved licence questions](#resolved-licence-questions)).
 3. **JEP Lite.** **Resolved** on 2026-12-14: GPL 2 or later. See [Resolved licence questions](#resolved-licence-questions).
 4. **The Scientific Graphics Toolkit (SGT).** **Resolved** on 2026-12-14, by removing SGT. See [Resolved licence questions](#resolved-licence-questions).
-5. **OSP's source.** OSP is under GPL 2 or later, which asks anyone distributing it in compiled form to make its source available.
-   - ModelGUI ships a build dated 2009-07-17, of a release that isn't recorded. The OSP repository on GitHub, [OpenSourcePhysics/osp](https://github.com/OpenSourcePhysics/osp), starts in 2013.
-   - Find the matching source, or the closest release, before a release ships OSP (1.6). Phase 2 removes OSP.
+5. **OSP's source.** **Resolved** on 2026-12-17, by replacing the jar with the source files ModelGUI uses. See [Resolved licence questions](#resolved-licence-questions).
 6. **MySQL Connector/J.** It is under GPL 2 with Oracle's exception for open-source software, and ModelGUI is under GPL 3. GPL 2 alone doesn't fit GPL 3.
    - Check that the exception covers shipping the driver with ModelGUI, for the version the build adds (1.2a-4).
    - If it doesn't, MariaDB's Connector/J, under LGPL 2.1, also connects to MySQL servers.
@@ -102,6 +100,11 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 
 ## Resolved licence questions
 
+- **OSP's source** (2026-12-17), by replacing the jar.
+  - ModelGUI shipped a build of Open Source Physics dated 2009-07-17, compiled locally from a release that wasn't recorded. OSP is under GPL 2 or later, which asks anyone distributing it in compiled form to make its source available.
+  - The matching source wasn't found. The OSP repository on GitHub, [OpenSourcePhysics/osp](https://github.com/OpenSourcePhysics/osp), starts in 2013, and the Internet Archive has OSP's source releases only up to July 2007.
+  - ModelGUI used 4 of the jar's 1,450 files, OSP's solver for differential equations. They are now in `mgui-core` as source, copied unchanged from [OSP 6.3.5](https://github.com/OpenSourcePhysics/osp/tree/version_6.3.5), with the same package and class names. A test shows they give the same results as the 2009 jar, to the bit (`RK4CharacterisationTest`).
+  - The jar is removed, and `third-party/` with it. So are two unused plot classes that drew with OSP.
 - **The convex-hull code** (2026-12-16), by replacing it.
   - Tim Lambert wrote it at UNSW, as a convex hull applet. `mgui-core/thirdparty.txt` credited him, but no licence was recorded, and his pages at `cse.unsw.edu.au/~lambert/java/3d/` are no longer readable.
   - His terms were found in the Internet Archive's copy of his implementation notes (last changed 23 September 1998): "You can look at the source code if you wish … You can copy the code and modify it for your own purposes if you want, just let me know if you do." They allow copying and changing the code, but don't mention distributing it, which ModelGUI does in every release, under the GPL.

@@ -156,7 +156,7 @@ Make each item its own commit, so any one can be reverted.
 **Done when:**
 - `mvnw verify` passes in CI on Windows, macOS and Linux with OpenJDK 21.
 - The app starts from a fresh clone with one command and passes the smoke checklist (1.4) on Windows and at least one other OS.
-- Every dependency either comes from Maven Central or is a documented, vendored third-party jar.
+- Every dependency either comes from Maven Central or is a documented, vendored third-party jar. Since 2026-12-17 none is vendored: the rest are built from source in the repository.
 - A downloadable zip is attached to a GitHub pre-release.
 
 ### 1.1 Toolchain
@@ -174,7 +174,7 @@ Make each item its own commit, so any one can be reverted.
 - [ ] Check that it imports cleanly in Eclipse (m2e) too (1.1-5). Postponed on 2026-12-17 (the maintainer).
 
 ### 1.2 Dependencies
-**Principle:** same version, from Maven Central where it exists. Jars not on Central go into an **in-repository Maven folder** (`third-party/`) with their licence files. They are declared like any other dependency, so later replacements are one-line changes.
+**Principle:** same version, from Maven Central where it exists. Jars not on Central go into an **in-repository Maven folder** (`third-party/`) with their licence files. They are declared like any other dependency, so later replacements are one-line changes. Since 2026-12-17 there are none, and the folder is gone.
 
 Notes on the table:
 - The coordinates and versions were checked on Maven Central on 2026-12-13, by checksum. The confirmed sources are in [THIRD-PARTY.md](../THIRD-PARTY.md#where-each-library-comes-from-checked-2026-12-13).
@@ -190,7 +190,7 @@ Notes on the table:
 | `collections-generic-4.01` | core 15 files (and JUNG) | Central |
 | `foxtrot-core-4.0` | core 26, neuro 9 | Central |
 | `sgt_v30.jar` (NOAA plots) | core 10 | **Removed** on 2026-12-14, with the two plot types it drew. Its licence adds conditions the GPL doesn't have ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)). ModelGUI gets its own plotting code later. |
-| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. **Vendored** in `third-party/` (2026-12-14), as `org.opensourcephysics:osp:20090717`. Phase 2 removes it with the dynamic-model simulations (decided 2026-12-14). |
+| `osp.jar` (Open Source Physics) | core 4, neuro 3 | Not on Central. Vendored in `third-party/` (2026-12-14), then **replaced** on 2026-12-17 (1.2-12) by the 4 source files ModelGUI uses, from OSP 6.3.5. Phase 2 removes them with the dynamic-model simulations (decided 2026-12-14). |
 | `jeplite.jar` | core 4 | **Built from source** in `jeplite/` (2026-12-14). ModelGUI's jar was Central's `org.cheffo:jeplite:0.8.7a` plus `max`, `min` and `JEP.setVarValue`, and the modified source wasn't found. |
 | `commons-compress`, `commons-io`, `commons-lang3`, `commons-math3`, `gson`, `obj` (javagl) | 1–3 files each | Central, same versions, except `commons-lang3` at 3.22.0, which jHDF needs (1.2-6) |
 | `jarchivelib-0.6.0` | core 1 method, which nothing called | **Removed** on 2026-12-15 (1.5-6), with the method. It extracts archives without checking their file names, the bug 1.5-6 fixed in ModelGUI's own code, and it bundled a second copy of Commons Compress (1.8). |
@@ -210,7 +210,10 @@ Notes on the table:
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
   - [x] ColorBrewer (1.2-18, 2026-12-17): ten colour maps added in 2024 use its colours, under the Apache License 2.0, which asks for an attribution. THIRD-PARTY.md lists it, and the release zip must carry the attribution.
-  - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below). The source of OSP's build is open (question 5).
+  - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below).
+  - [x] OSP's source (question 5, 1.2-12), resolved on 2026-12-17. The source of the 2009 build wasn't found, so the jar is replaced by the 4 files ModelGUI uses, OSP's ODE solver, as source from OSP 6.3.5 ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)).
+    - A characterisation test ran the 2009 jar's `RK4` first, then the source files: the same results, to the bit ([concepts](concepts.md#pin-the-results-before-swapping-an-implementation)).
+    - The two plot classes that drew with OSP are removed: nothing used them. `third-party/` held only the jar, so it is removed too.
   - [x] The convex-hull code's terms (question 1, 1.2-7), **found** on 2026-12-16 in the Internet Archive: Tim Lambert's notes of 1998 allowed copying and changing the code "for your own purposes", but don't mention distributing it. The 23 files' headers now say where they come from; the classes are unchanged.
   - [x] Settle question 1 by replacing the package with ModelGUI's own code, before the first release (decided 2026-12-16; [THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)). **Done** on 2026-12-16. A behaviour change in phase 1, like SGT's removal, because of the licence; the CHANGELOG records it.
     - [x] Tests first (1.2-16). **Done** on 2026-12-16: `ConvexHullFunctionsTest`, ModelGUI's first test, runs with `./mvnw verify`.
@@ -224,7 +227,7 @@ Notes on the table:
       - **Testing the tests:** bugs planted in the new code, one at a time, were each caught, after the four cases were added ([concepts](concepts.md#test-the-tests-by-planting-bugs-mutation-testing)).
       - **Speed:** 300,000 points on a sphere, all of them on the hull, take about 2 s; 300,000 in a ball, or on a cortex-like surface, about 0.2 s.
       - **Behaviour changes,** recorded in the CHANGELOG: every method name gives the right hull, "Maven" included; points on one line or plane, and fewer than four distinct points, are refused.
-- [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP. SGT was removed the same day, so OSP is the only one.
+- [x] Vendor the jars not on Central in `third-party/`, a Maven repository with checksums and licence files ([its README](../third-party/README.md)). **Done** on 2026-12-14, for SGT and OSP. SGT was removed the same day, and OSP replaced by source on 2026-12-17, so the folder is gone.
 - [x] Build JEP Lite from source, with ModelGUI's changes, and check it against the old jar (1.2-11). **Done** on 2026-12-14, in [jeplite/](../jeplite/README.md):
   - Central's 0.8.7a source, imported unchanged. Then ModelGUI's changes, rewritten from the old jar: `JEP.setVarValue`, the functions `max` and `min`, and a variable named `enum` renamed, since `enum` is a keyword from Java 5 on. Each changed file says so in its header, as the GPL asks.
   - The old jar was built by Eclipse's compiler. Built the same way, the source gives the same 49 classes, apart from their line numbers. 75 expressions give the same results with both.
@@ -289,7 +292,6 @@ mgui/                      ← repository root (the base folder)
 ├─ jeplite/                jar: JEP Lite 0.8.7a, an expression parser, with ModelGUI's changes
 ├─ mgui-neuro/             jar, depends on core (+ jHDF for MINC)
 ├─ mgui-exec/              the application: entry point, launchers, runtime assets (init/, cmaps/, …); depends on core and neuro
-├─ third-party/            vendored jars as a file-based Maven repository
 └─ docs/
 ```
 - **mgui-exec stays, as the application module** (decided 2026-12-03). It sits on top of core and neuro and holds only what assembles the application: the entry point, the init files and assets, the launchers (1.4) and later an installer.
@@ -314,7 +316,7 @@ mgui/                      ← repository root (the base folder)
   - the encoding, UTF-8 (converted on 2026-12-13, above)
   - `-Xlint:all` warnings reported but not failing the build. There are 3,509; Maven shows the first 100 of each module. Phase 2 starts with the 230 that can break on a future JDK (2-20) ([concepts](concepts.md#compiler-warnings-report-them-now-fail-on-them-later)).
   - surefire with JUnit 6, JUnit 5's successor with the same API, for every module's tests (confirmed on 2026-12-15; the plan had said 5). The javadoc plugin's version is fixed; generating the javadoc is 1.3-6.
-  - the version of every library and plugin, in one place ([concepts](concepts.md#one-parent-pom-one-pom-per-module)); `third-party/` as a repository that fails on a wrong checksum; and a check that the JDK is 21 or later.
+  - the version of every library and plugin, in one place ([concepts](concepts.md#one-parent-pom-one-pom-per-module)); `third-party/` as a repository that fails on a wrong checksum (removed on 2026-12-17, once empty); and a check that the JDK is 21 or later.
   - one date for every file in the jars, so the same commit gives the same jars. With `.gitattributes` checking out the POMs and resources with LF everywhere, builds on Windows and with Linux's line endings give identical jars ([concepts](concepts.md#reproducible-builds)).
   - **Checked:**
     - **The classes** match a `javac` build of the same sources against 1.0.32's jars, but for the debug names of one constructor that `javac` generates. The 144 resources are copied unchanged.
