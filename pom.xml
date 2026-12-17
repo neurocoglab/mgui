@@ -135,11 +135,6 @@
         <artifactId>commons-math3</artifactId>
         <version>3.2</version>
       </dependency>
-      <dependency>
-        <groupId>org.opensourcephysics</groupId>
-        <artifactId>osp</artifactId>
-        <version>20090717</version>
-      </dependency>
 
       <!-- Swing: runs work in the background -->
       <dependency>
