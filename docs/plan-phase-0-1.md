@@ -163,8 +163,7 @@ Make each item its own commit, so any one can be reverted.
 - [x] Install OpenJDK 21, e.g. Eclipse Temurin.
   - Done on 2026-12-08: Temurin 21.0.13.1, through winget (`EclipseAdoptium.Temurin.21.JDK`). Its installer also set `JAVA_HOME` and put it first on the `PATH`, so it is the default.
   - The sources compile with it as with JDK 17: 1,573 files, 0 errors. Its `javac` writes 16 fewer class files, without changing behaviour (see [concepts.md](concepts.md#same-source-different-bytecode)).
-- [ ] Remove Oracle JDK 17.0.12. It has had no security fixes since October 2024, so replace it rather than keep it.
-  - Kept installed for now (2026-12-08). Its entry on the system `PATH` is removed, so Temurin 21's is the only one.
+- ~~Remove Oracle JDK 17.0.12.~~ **Dropped** on 2026-12-17 (the maintainer): another project uses it. ModelGUI doesn't: Temurin 21 is the default, JDK 17 is off the system `PATH` (2026-12-08), and the build refuses JDKs older than 21.
 - [x] Commit the Maven wrapper (`mvnw`, `mvnw.cmd`), so Maven never needs installing.
   - Done on 2026-12-13: wrapper 3.3.4, script-only (no jar in the repository), pinned to Maven 3.9.16, the latest stable release. Maven 4.0.0 is still a release candidate.
   - `distributionSha256Sum` pins the download. Both scripts were tested on Windows: they fetch Maven and run, and refuse a zip with a wrong checksum.
