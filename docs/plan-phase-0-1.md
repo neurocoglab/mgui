@@ -163,13 +163,15 @@ Make each item its own commit, so any one can be reverted.
 - [x] Install OpenJDK 21, e.g. Eclipse Temurin.
   - Done on 2026-12-08: Temurin 21.0.13.1, through winget (`EclipseAdoptium.Temurin.21.JDK`). Its installer also set `JAVA_HOME` and put it first on the `PATH`, so it is the default.
   - The sources compile with it as with JDK 17: 1,573 files, 0 errors. Its `javac` writes 16 fewer class files, without changing behaviour (see [concepts.md](concepts.md#same-source-different-bytecode)).
-- [ ] Remove Oracle JDK 17.0.12. It has had no security fixes since October 2024, so replace it rather than keep it.
-  - Kept installed for now (2026-12-08). Its entry on the system `PATH` is removed, so Temurin 21's is the only one.
+- ~~Remove Oracle JDK 17.0.12.~~ **Dropped** on 2026-12-17 (the maintainer): another project uses it. ModelGUI doesn't: Temurin 21 is the default, JDK 17 is off the system `PATH` (2026-12-08), and the build refuses JDKs older than 21.
 - [x] Commit the Maven wrapper (`mvnw`, `mvnw.cmd`), so Maven never needs installing.
   - Done on 2026-12-13: wrapper 3.3.4, script-only (no jar in the repository), pinned to Maven 3.9.16, the latest stable release. Maven 4.0.0 is still a release candidate.
   - `distributionSha256Sum` pins the download. Both scripts were tested on Windows: they fetch Maven and run, and refuse a zip with a wrong checksum.
   - To move to a newer Maven: change the version in `distributionUrl` and its checksum in `.mvn/wrapper/maven-wrapper.properties`, together.
-- [ ] Check that the project imports cleanly in Eclipse (m2e) and in VS Code (the Java extension pack reads Maven).
+- [x] Check that the project imports cleanly in VS Code (the Java extension pack reads Maven) (1.1-3). **Done** on 2026-12-17: the six projects come from the POMs, with 0 errors, and the 91 tests pass in its test runner.
+  - The editor shows over 4,000 warnings, more than `javac`'s 3,509, because it compiles with Eclipse's compiler ([concepts](concepts.md#editors-compile-with-their-own-compiler)).
+  - Its stored setup from before the POMs had to be cleared first ("Java: Clean Java Language Server Workspace"). Until then it showed "Java: Warning".
+- [ ] Check that it imports cleanly in Eclipse (m2e) too (1.1-5). Postponed on 2026-12-17 (the maintainer).
 
 ### 1.2 Dependencies
 **Principle:** same version, from Maven Central where it exists. Jars not on Central go into an **in-repository Maven folder** (`third-party/`) with their licence files. They are declared like any other dependency, so later replacements are one-line changes.
