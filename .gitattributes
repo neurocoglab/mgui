@@ -34,8 +34,3 @@ pom.xml                  eol=lf
 *.so     binary
 *.dylib  binary
 *.jnilib binary
-
-# third-party/ is a Maven repository. Maven checks each POM against its
-# checksum files, byte for byte, so git stores everything there exactly as
-# written, without changing its line endings.
-/third-party/** -text

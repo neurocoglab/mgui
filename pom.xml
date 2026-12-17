@@ -55,20 +55,6 @@
     <poi.version>3.10.1</poi.version>
   </properties>
 
-  <!-- Vendored libraries that Maven Central doesn't have: see third-party/README.md. -->
-  <repositories>
-    <repository>
-      <id>third-party</id>
-      <url>file:///${maven.multiModuleProjectDirectory}/third-party</url>
-      <releases>
-        <checksumPolicy>fail</checksumPolicy>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </repository>
-  </repositories>
-
   <dependencyManagement>
     <dependencies>
       <!-- This repository's own modules -->
