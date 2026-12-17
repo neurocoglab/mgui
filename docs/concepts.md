@@ -130,6 +130,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Run risky cases on their own.** One old method looped forever, another ran out of memory. A test timeout can't stop an out-of-memory error, which brings down the whole test run. So each case was first run in a JVM of its own, with limits, to find which ones to mark.
 - **Test the test, again.** The tests pass for the one old method that is right on ordinary points, and fail for the wrong ones. So they can tell the difference.
 
+### Pin the results before swapping an implementation
+- **What it is.** Before replacing code whose behaviour must not change, record what the old code gives, and test the new code against that record. This is a *characterisation test*: it records what the code does, not what would be right.
+- **Here (2026-12-17).** Before the OSP jar was replaced, a test ran its `RK4` solver and recorded the results; the test then ran unchanged against the new source files, and passed. So the two give the same results.
+- **To the bit.** The test compares with no tolerance at all. Java's hexadecimal literals, such as `0x1.999999999999ap-4` for 0.1, state each `double` exactly, as decimals rarely can. And it solves the Lorenz equations, which are chaotic: any change in the arithmetic, even in the order of two additions, would grow until it showed.
+
 ### Test the tests by planting bugs ("mutation testing")
 - **What it is.** Change the code on purpose, one small bug at a time (a `>` made `>=`, a check left out), and run the tests. A test that fails has *killed* the bug. A bug that survives shows a gap in the tests. Tools such as PIT do this automatically; for the new hull (1.2-17) it was done by hand, for the handful of decisions that matter most.
 - **What it found.** All the tests passed with the tie-break removed, and with the exact arithmetic removed: the cases had no ties, and no points close enough to a plane to need exactness. So four cases were added: shuffled grids, full of points on the hull's faces, and points at full precision on planes. Each planted bug then failed between 5 and 25 tests.
@@ -160,11 +165,13 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What it is.** A jar that no public repository has is committed to `third-party/`, laid out the way Maven lays out Central (`group/artifact/version/`), with a POM and checksums. The build lists the folder as one more repository.
 - **Why not a plain `lib/` folder.** Declared this way, the jar is a dependency like any other: the POMs name it by its coordinates, and replacing it later changes one line.
 - **Checksums and line endings.** Maven compares each file with its `.sha1`. On Windows, git would give the POMs CRLF line endings, which changes their bytes, so `.gitattributes` stores the folder byte for byte. The build is set to fail on a mismatch, rather than warn: tried on 2026-12-15 with a wrong `.sha1`, it stopped with "Checksum validation failed".
+- **Emptied, and removed (2026-12-17).** SGT was removed, and OSP replaced by the source files ModelGUI uses, so the folder and its declaration are gone. Every library now comes from Central, or is built from source.
 
 ### The GPL's other half: shipping the source
 - **What it is.** The GPL lets anyone copy and change a program. In return, whoever distributes it in compiled form must also make its source available, including their own changes.
 - **Here.** ModelGUI's JEP Lite is a modified build whose source is lost. Publishing that jar would publish GPL code without its source. So ModelGUI builds JEP Lite from source, in `jeplite/`: the published 0.8.7a source, plus ModelGUI's changes, rewritten from the jar and checked against it (2026-12-14).
-- **And OSP.** Its jar is a 2009 build of a release that isn't recorded, so which source matches it is still open.
+- **And OSP.** Its jar was a 2009 build of a release that isn't recorded, and the matching source wasn't found. ModelGUI used 4 of its 1,450 files, so those now come as source, from OSP's current release, and the jar is gone (2026-12-17).
+- **Keep only what you use.** A whole library brings its licence duties, and its security flaws, for code you never call. When a program uses a small, stable part of a library, keeping that part as source can be simpler than finding, building and shipping the rest.
 
 ### Build or borrow
 - **The rule of thumb.** Use a library for what is generic, which many programs need in the same form. Write your own where a feature sets the program apart and has to fit deeply into it.
@@ -465,4 +472,4 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Here (1.2a-3).** ModelGUI's ODBC driver named the JDBC-ODBC bridge, `sun.jdbc.odbc.JdbcOdbcDriver`, in a string. Oracle removed the bridge in Java 8, so the driver couldn't load in 1.0.32 either: only the start-up log showed it. It was removed on 2026-12-15. `jdeps` was then run on the whole build:
   - ModelGUI's own code uses no internal classes.
   - Foxtrot uses `sun.awt`, which the flag JOGL needs already opens.
-  - OSP's encryption tool uses `sun.misc.BASE64Decoder`, removed in Java 9. ModelGUI never calls that tool, and phase 2 removes OSP.
+  - OSP's encryption tool used `sun.misc.BASE64Decoder`, removed in Java 9. ModelGUI never called that tool, which went with the OSP jar (2026-12-17).

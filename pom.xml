@@ -55,20 +55,6 @@
     <poi.version>3.10.1</poi.version>
   </properties>
 
-  <!-- Vendored libraries that Maven Central doesn't have: see third-party/README.md. -->
-  <repositories>
-    <repository>
-      <id>third-party</id>
-      <url>file:///${maven.multiModuleProjectDirectory}/third-party</url>
-      <releases>
-        <checksumPolicy>fail</checksumPolicy>
-      </releases>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </repository>
-  </repositories>
-
   <dependencyManagement>
     <dependencies>
       <!-- This repository's own modules -->
@@ -134,11 +120,6 @@
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-math3</artifactId>
         <version>3.2</version>
-      </dependency>
-      <dependency>
-        <groupId>org.opensourcephysics</groupId>
-        <artifactId>osp</artifactId>
-        <version>20090717</version>
       </dependency>
 
       <!-- Swing: runs work in the background -->

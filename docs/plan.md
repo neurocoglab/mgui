@@ -32,7 +32,7 @@ Each phase leaves a working application behind it.
      - QuickHull's surviving triangles form a closed hull, but through only 21 of the 44 hull points. The algorithm itself is wrong.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
-   - Separate the cortical networks from the dynamic-model simulations, then remove the simulations and Open Source Physics (decided 2026-12-14).
+   - Separate the cortical networks from the dynamic-model simulations, then remove the simulations, and with them the 4 files of Open Source Physics' ODE solver (decided 2026-12-14).
    - Deal with the alerts code scanning raised that phase 1 leaves: at first, 35 narrowing conversions ([github.md](github.md#code-scanning-on-since-2026-12-15)).
    - Fix the compiler warnings that can break on a future JDK, 230 of 3,509, then make them errors ([concepts.md](concepts.md#compiler-warnings-report-them-now-fail-on-them-later)).
    - Early in the phase, upgrade the libraries Dependabot raised alerts on: Commons Compress, Commons IO and Gson, then POI before Excel files are read ([github.md](github.md#dependabot)).
@@ -93,7 +93,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2026-12-16, in days before the buffer: phase 0 under 1, phase 1 about 10, phase 2 about 20 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 115 in all. The tracker has the current figures.
+**Work left** on 2026-12-17, in days before the buffer: phase 0 under 1, phase 1 about 9, phase 2 about 20 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 114 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -236,3 +236,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-17: Decided (the maintainer) to commit the assets found only in the 1.0.32 bundle, in `mgui-exec`, where the runtime assets are kept: the node shapes with a centred cross and a filled one, and two colour maps. Ten of the colour maps added in 2024 use ColorBrewer's colours, which are under the Apache License 2.0 with an attribution; THIRD-PARTY.md now gives it (1.2-18). Noted two features: better node shapes, and perceptually uniform colour maps ([plan.md](#features-under-consideration), [concepts.md](concepts.md#licences-and-code-by-others)).
 - 2026-12-17: Dropped removing Oracle JDK 17 (1.1-4) (the maintainer): another project on this machine uses it. ModelGUI can't pick it up by mistake, since its build refuses JDKs older than 21.
 - 2026-12-17: The project imports cleanly in VS Code (1.1-3): the six projects come from the POMs, with 0 errors, and the 91 tests pass in its test runner. The same check in Eclipse is postponed (1.1-5).
+- 2026-12-17: Replaced the Open Source Physics jar with the 4 source files ModelGUI uses, its ODE solver, from OSP 6.3.5 (1.2-12). The source of the 2009 build wasn't found: GitHub's history starts in 2013, the Internet Archive's source releases in 2007. A test recorded the old solver's results first, and the new files give the same, to the bit. Two unused OSP plot classes are removed, and `third-party/`, now empty. This settles licence question 5 ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions), [concepts.md](concepts.md#pin-the-results-before-swapping-an-implementation)).

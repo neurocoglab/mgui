@@ -43,6 +43,7 @@ None of this was used by the application:
 - five JUNG classes that needed the Colt library: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI no longer needs Colt.
 - the code for the `.vol` volume format of Sun's Java 3D VolRend demo. No menu or command reached it.
 - the Camino integration, for diffusion MRI. Its panel was switched off in every init file.
+- nearly all of the Open Source Physics (OSP) library, and two plot types drawn with it. ModelGUI keeps OSP's RK4 solver for differential equations, which its dynamic models use, with unchanged results. A saved model that names another OSP solver can no longer use it; RK4 was the default.
 
 The `camino` pipeline process library is removed too. It appeared in the Pipelines panel, but none of its 20 processes could run, because 1.0.32 didn't include Camino itself (`camino.jar`). A saved pipeline that uses one of them now fails when it loads, rather than when it runs.
 
