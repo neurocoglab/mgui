@@ -251,6 +251,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Then turn them into errors, a kind at a time,** once a kind is down to zero (`-Werror` with `-Xlint:` naming only those kinds). The count can then only go down.
 - Maven shows the first 100 warnings of each module, the compiler's default. The full count comes from running `javac` with a higher `-Xmaxwarns`.
 
+### Editors compile with their own compiler
+- **What it is.** VS Code's Java extension and Eclipse both compile with Eclipse's compiler (ECJ), not the JDK's `javac`, so that they can recompile one file as you type. They read the POMs for the libraries and the Java version, but each compiler has its own checks.
+- **Here (2026-12-17).** The build reports 3,509 warnings; VS Code shows over 4,000, adding checks such as unused variables and labels. The build's count is the one the plan tracks (2-20). In the editor, the Problems panel's filter can hide warnings.
+- **An editor's setup can go stale.** It keeps its own record of the projects. VS Code's still held the setup from before the POMs, a plain folder of Java files with no libraries, and showed "Java: Warning" until "Java: Clean Java Language Server Workspace" cleared it. A fresh import shows what someone cloning the repository sees.
+
 ### Java modules (JPMS), and why they wait
 - **What it is.** Since Java 9, a jar can carry a `module-info.java` that gives it a name and states two things:
   - `requires`: which other modules it uses.

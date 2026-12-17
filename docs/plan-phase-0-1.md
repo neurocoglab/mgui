@@ -168,7 +168,10 @@ Make each item its own commit, so any one can be reverted.
   - Done on 2026-12-13: wrapper 3.3.4, script-only (no jar in the repository), pinned to Maven 3.9.16, the latest stable release. Maven 4.0.0 is still a release candidate.
   - `distributionSha256Sum` pins the download. Both scripts were tested on Windows: they fetch Maven and run, and refuse a zip with a wrong checksum.
   - To move to a newer Maven: change the version in `distributionUrl` and its checksum in `.mvn/wrapper/maven-wrapper.properties`, together.
-- [ ] Check that the project imports cleanly in Eclipse (m2e) and in VS Code (the Java extension pack reads Maven).
+- [x] Check that the project imports cleanly in VS Code (the Java extension pack reads Maven) (1.1-3). **Done** on 2026-12-17: the six projects come from the POMs, with 0 errors, and the 91 tests pass in its test runner.
+  - The editor shows over 4,000 warnings, more than `javac`'s 3,509, because it compiles with Eclipse's compiler ([concepts](concepts.md#editors-compile-with-their-own-compiler)).
+  - Its stored setup from before the POMs had to be cleared first ("Java: Clean Java Language Server Workspace"). Until then it showed "Java: Warning".
+- [ ] Check that it imports cleanly in Eclipse (m2e) too (1.1-5). Postponed on 2026-12-17 (the maintainer).
 
 ### 1.2 Dependencies
 **Principle:** same version, from Maven Central where it exists. Jars not on Central go into an **in-repository Maven folder** (`third-party/`) with their licence files. They are declared like any other dependency, so later replacements are one-line changes.
