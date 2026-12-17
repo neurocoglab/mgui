@@ -426,6 +426,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 
 ## Designing features
 
+### Keep the ideas, not the prototype
+- **What it is.** Old code can hold a good idea in a form that isn't worth keeping. Before removing it, write down what it did and what it got right, in a design note. The note carries the idea forward; the code stays in the git history.
+- **Here (2026-12-17).** ModelGUI's simulation code had sound ideas: models stepped by an engine, an environment with inputs and outputs, delayed connections. But it was unfinished: a test run failed on the first time step. [simulations.md](simulations.md) records its ideas and what a new design needs, so phase 2 can remove the code without losing the aim.
+- **Try it before judging.** Reading the code suggested it was only hidden: no menu opened its panel. Running it showed it had never worked. A short run with a small example settled what reading couldn't.
+
 ### Save a file by writing a new one and swapping it in
 - **What it is.** To change a file, write the new version to a temporary file in the same folder. Then move it over the original in one step: in Java, `Files.move` with `ATOMIC_MOVE`. Keep the previous version as a backup.
 - **Why.** Writing over a file in place leaves it half-written if the program crashes, the disk fills up or the power fails part-way. A move within one folder happens completely or not at all, so the file is always either the old version or the new one.

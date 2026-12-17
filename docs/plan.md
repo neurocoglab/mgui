@@ -32,7 +32,7 @@ Each phase leaves a working application behind it.
      - QuickHull's surviving triangles form a closed hull, but through only 21 of the 44 hull points. The algorithm itself is wrong.
 2. **Safety net.**
    - Write tests for the geometry algorithms and the file readers, using sample data files.
-   - Separate the cortical networks from the dynamic-model simulations, then remove the simulations, and with them the 4 files of Open Source Physics' ODE solver (decided 2026-12-14).
+   - Separate the cortical networks from the dynamic-model simulations, then remove the simulations, and with them the 4 files of Open Source Physics' ODE solver (decided 2026-12-14). The code is an unfinished prototype; simulations themselves stay an aim, designed anew after phase 4 (2026-12-17, [simulations.md](simulations.md)).
    - Deal with the alerts code scanning raised that phase 1 leaves: at first, 35 narrowing conversions ([github.md](github.md#code-scanning-on-since-2026-12-15)).
    - Fix the compiler warnings that can break on a future JDK, 230 of 3,509, then make them errors ([concepts.md](concepts.md#compiler-warnings-report-them-now-fail-on-them-later)).
    - Early in the phase, upgrade the libraries Dependabot raised alerts on: Commons Compress, Commons IO and Gson, then POI before Excel files are read ([github.md](github.md#dependabot)).
@@ -55,7 +55,7 @@ Each phase leaves a working application behind it.
    - Then build new features: see [Features under consideration](#features-under-consideration).
 
 ## Features under consideration
-Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled. CSV and Excel data sources go ahead in phase 2 (decided 2026-12-15). Several could be plugins, so that users can put together their own configuration.
+Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled. Simulations on spatial models are an aim (decided 2026-12-17), after phase 4. CSV and Excel data sources go ahead in phase 2 (decided 2026-12-15). Several could be plugins, so that users can put together their own configuration.
 - **Command-line utilities**, for work without the GUI.
 - **Web functionality:** fetch and push data, atlases and other assets, and read remote streams.
 - **Pipeline and project support.** Core's `mgui.pipelines` is a starting point.
@@ -73,6 +73,7 @@ Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled
 - **Tables of data.** The database data sources stay (decided 2026-12-15).
   - **CSV and Excel files go ahead** as data sources, for reading and writing (decided 2026-12-15), in phase 2 ([data-sources.md](data-sources.md#csv-and-excel-files-decided-2026-12-15)). An in-memory HSQLDB database holds their tables while they are open, and saving writes them back. It also gives a local database without a server.
   - Linking vertex data to tables could feed the plotting above.
+- **Simulations on spatial models: an aim** (decided 2026-12-17). Spatial models built in ModelGUI as the basis for (bio)physical simulations, with the results shown on the models: for example diffusion on a cortical surface, or networks of brain regions with delays from distances. A new layer after phase 4; heavy physics can go to established simulators through pipelines ([simulations.md](simulations.md)).
 - **Better node shapes** (noted 2026-12-17). The shapes that mark points and graph nodes in 2D views come from `node_shapes/default.shapes`: a circle, a square and two crosses. They could be better designed, or drawn from an open set of markers. The file already takes SVG-like paths, so markers drawn in SVG could be converted.
 - **Perceptually uniform colour maps** (noted 2026-12-17), such as matplotlib's viridis family, Peter Kovesi's CET maps or Fabio Crameri's Scientific colour maps, with their licences checked first.
   - ColorBrewer's schemes, ten of ModelGUI's maps since 2024, are designed for perception, but ModelGUI keeps only 2 to 8 of each scheme's colours, and its continuous maps blend between them in RGB. Taking each scheme's full set of colours would follow them more closely.
@@ -80,6 +81,7 @@ Noted on 2026-12-08. Plotting goes ahead (decided 2026-12-14), not yet scheduled
 What they mean for the plan:
 - **The build:** they add modules and libraries, but no custom build logic, so Maven still fits (D3, reconfirmed: see [concepts.md](concepts.md#maven-not-gradle)). Reconsider at phase 6 if installers for several applications turn out clumsy.
 - **Phases 3 and 4** make core usable as a framework, by VolumeViewer and by plugins. Their designs should allow for both.
+  - They should also allow for simulations: models that step through time, and results that are data over time ([simulations.md](simulations.md#when)).
 - **Phase 4's renderer interface** should allow for plot renderers, in 2D and 3D windows.
 - **Web functionality** will handle logins and tokens, so it follows the principles in [security.md](security.md#principles-for-modelguis-security).
   - It also makes network data one of ModelGUI's main inputs. Code scanning treats that data as untrusted, so its alerts on the new code matter, and its threat model should be checked again then ([github.md](github.md#code-scanning-on-since-2026-12-15)).
@@ -122,11 +124,12 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
   - **Data sources (JDBC databases): kept** (2026-12-15). Dropped on 2026-12-03, but the main reason, `mgui-security`'s published keys, was moot from 2026-12-08, and users would lose working features. Phase 1.2a replaces only their password code ([data-sources.md](data-sources.md#why-they-stay)).
   - **Camino integration: dropped** in phase 1. Its panel is commented out in all three init files, so 1.0.32 can't reach it, and `camino.jar` (14 MB) need not be vendored. It could return as a plugin (phase 3). **Removed** on 2026-12-14, with its pipeline library, which listed Camino's programs but couldn't run them: 1.0.32 didn't include `camino.jar`.
   - **Videos: kept.** They are reachable, and write PNG frames with Java's own image library.
-  - **Dynamic models and neuron components: the simulations go in phase 2.** Nothing opens the model panel, so simulations can't be run from the app. But the cortical network loader and the network graphs are built on these classes, so they stay through phase 1. Phase 2 separates what the networks use, then removes the simulation code, and Open Source Physics with it.
+  - **Dynamic models and neuron components: the simulations go in phase 2.** Nothing opens the model panel, so simulations can't be run from the app. Reconsidered on 2026-12-17: the code is an unfinished prototype, which fails on its first time step, so it still goes; but simulations on spatial models stay an aim, designed anew after phase 4 ([simulations.md](simulations.md)). But the cortical network loader and the network graphs are built on these classes, so they stay through phase 1. Phase 2 separates what the networks use, then removes the simulation code, and Open Source Physics with it.
   - the geology panel (already gone)
 - [ ] **Require two-factor authentication in neurocoglab?** **Postponed** on 2026-12-08. It protects every repository in the organisation. But GitHub removes members who haven't set it up, so the 8 other members should be warned first. See [github.md](github.md).
 - [ ] **Which considered features go ahead**, in which phase, and which as plugins? Decide before phase 3 designs how modules register their parts (3-3). See [Features under consideration](#features-under-consideration).
   - Plotting goes ahead, as ModelGUI's own code (decided 2026-12-14). Its phase is open.
+  - Simulations on spatial models are an aim, as a new layer after phase 4 (decided 2026-12-17, [simulations.md](simulations.md)).
   - The database data sources stay, and CSV and Excel files become data sources in phase 2, through HSQLDB (both decided 2026-12-15).
 - [ ] **Bring VolumeViewer into this repository as a module, before phase 3?** Proposed: yes. Its source is missing; the compiled classes in 1.0.32 are the fallback.
 - [ ] **Where do the files of `resources.modelgui.org` go?**
@@ -237,3 +240,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2026-12-17: Dropped removing Oracle JDK 17 (1.1-4) (the maintainer): another project on this machine uses it. ModelGUI can't pick it up by mistake, since its build refuses JDKs older than 21.
 - 2026-12-17: The project imports cleanly in VS Code (1.1-3): the six projects come from the POMs, with 0 errors, and the 91 tests pass in its test runner. The same check in Eclipse is postponed (1.1-5).
 - 2026-12-17: Replaced the Open Source Physics jar with the 4 source files ModelGUI uses, its ODE solver, from OSP 6.3.5 (1.2-12). The source of the 2009 build wasn't found: GitHub's history starts in 2013, the Internet Archive's source releases in 2007. A test recorded the old solver's results first, and the new files give the same, to the bit. Two unused OSP plot classes are removed, and `third-party/`, now empty. This settles licence question 5 ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions), [concepts.md](concepts.md#pin-the-results-before-swapping-an-implementation)).
+- 2026-12-17: Decided (the maintainer) that simulations on spatial models stay one of ModelGUI's aims: models built in ModelGUI as the basis for (bio)physical simulations, with the results shown on them. The old simulation code turned out to be an unfinished prototype: the app can't reach it, it fails on its first time step, and space plays no part in it. So phase 2 still removes it (2-8), and a new layer is designed after phase 4. A design note records the old code's ideas, what a new design needs, and three first targets ([simulations.md](simulations.md)).
