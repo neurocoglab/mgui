@@ -21,7 +21,7 @@ package mgui.io.util;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assumptions.assumeTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -52,18 +52,14 @@ import org.junit.jupiter.api.io.TempDir;
  * bytes may differ between versions, as newer versions record more of a file's attributes, so the
  * tests compare the entries and the files.
  *
- * <p>Two bugs older than the revision are recorded, not fixed (2-24):
- * <ul>
- * <li>On Windows, the writer doesn't make entry names relative: it removes the root folder followed
- * by "/", but Windows paths use "\". So the entries keep their absolute paths, which the reader then
- * refuses. {@link #entryNamesAreRelative} is skipped there.
- * <li>{@code IoFunctions.compressGZipped} takes its bytes before finishing the stream, so they are
- * cut short. Only the decompression is tested here.
- * </ul>
+ * <p>On Windows, the writer used to keep each entry's absolute path, as it removed the root folder
+ * followed by "/" while Windows paths use "\"; the reader then refused the archive. Fixed in 2-24:
+ * {@link #entryNamesAreRelative} and {@link #roundTrip} check it on every system.
+ *
+ * <p>{@code IoFunctions.compressGZipped} takes its bytes before finishing the stream, so they are
+ * cut short (2-25). Only the decompression is tested here.
  */
 class IoFunctionsArchiveTest {
-
-	private static final boolean WINDOWS = File.separatorChar == '\\';
 
 	private static byte[] randomBytes(int n, long seed) {
 		byte[] b = new byte[n];
@@ -114,33 +110,28 @@ class IoFunctionsArchiveTest {
 	@Test
 	void writerStoresEveryFile(@TempDir Path dir) throws Exception {
 		Map<String, byte[]> written = writeArchive(dir);
-		// On Windows the names keep the model folder's path (2-24): Compress 1.9 stores it as it is,
-		// and later versions without the drive letter and with "/". Remove it in either form.
-		String root = withSlashes(dir.resolve("model").toFile().getAbsolutePath()) + "/";
-		Map<String, byte[]> byRelativeName = new TreeMap<>();
-		for (Map.Entry<String, byte[]> e : written.entrySet()) {
-			String name = withSlashes(e.getKey());
-			byRelativeName.put(name.startsWith(root) ? name.substring(root.length()) : name, e.getValue());
-		}
-
 		Map<String, byte[]> expected = modelFiles();
-		assertEquals(expected.keySet(), byRelativeName.keySet());
+		assertEquals(expected.keySet(), written.keySet());
 		for (String name : expected.keySet())
-			assertArrayEquals(expected.get(name), byRelativeName.get(name), name);
-	}
-
-	/** A path with "/" for separators, and without a Windows drive letter or a leading "/". */
-	private static String withSlashes(String path) {
-		String p = path.replace('\\', '/');
-		if (p.length() > 1 && p.charAt(1) == ':') p = p.substring(2);
-		while (p.startsWith("/")) p = p.substring(1);
-		return p;
+			assertArrayEquals(expected.get(name), written.get(name), name);
 	}
 
 	@Test
 	void entryNamesAreRelative(@TempDir Path dir) throws Exception {
-		assumeTrue(!WINDOWS, "Known bug on Windows (2-24): entry names keep their absolute paths.");
-		assertEquals(modelFiles().keySet(), writeArchive(dir).keySet());
+		for (String name : writeArchive(dir).keySet())
+			assertFalse(name.startsWith("/") || name.contains("\\") || name.contains(":"),
+					"'" + name + "' is a relative name, with \"/\" between folders.");
+		assertEquals(modelFiles().keySet(), writeArchive(Files.createDirectories(dir.resolve("again"))).keySet());
+	}
+
+	@Test
+	void roundTrip(@TempDir Path dir) throws Exception {
+		// What ShapeModel3DWriter writes, ShapeModel3DLoader's call extracts.
+		writeArchive(dir);
+		Path out = Files.createDirectories(dir.resolve("out"));
+		IoFunctions.gunzipAndTarFiles(dir.resolve("model.smodz").toFile(), out.toFile());
+		for (Map.Entry<String, byte[]> e : modelFiles().entrySet())
+			assertArrayEquals(e.getValue(), Files.readAllBytes(out.resolve(e.getKey())), e.getKey());
 	}
 
 	@Test
