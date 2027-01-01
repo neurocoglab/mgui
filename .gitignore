@@ -11,6 +11,8 @@ out/
 .factorypath
 .idea/
 *.iml
+# VS Code's settings for this folder, such as its Java extension's choices
+.vscode/
 
 # Operating-system files
 .DS_Store
