@@ -325,6 +325,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **Read what a permission covers.** A licence names each thing it allows. The convex-hull code's author wrote "You can copy the code and modify it for your own purposes" (1998). That covers using it in your own work, but says nothing about *distributing* it, which every ModelGUI release does. So ModelGUI replaced the code with its own (1.2-17, 2026-12-16, [THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)).
 - **Data and designs have licences too.** Ten of ModelGUI's colour maps use the colours of ColorBrewer's schemes. A handful of colour values may not be protected on their own, but ColorBrewer publishes them under the Apache License 2.0 and asks for an attribution, and giving it costs nothing. So THIRD-PARTY.md lists them, like code by others (2026-12-17).
 
+### A licence list covers a project, not each file
+- **What it is.** A library's POM lists every licence that appears anywhere in the project: in its build tools, its tests, optional parts. What matters for ModelGUI is which code is in the jars it ships, and under which terms.
+- **How to find out.** The project's licence file, here JogAmp's `LICENSE.txt`, says which folders each licence covers. The jar's contents say which of those folders ship. And the files' own headers say what each file carries.
+- **Here (2027-01-01).** JOGL's and GlueGen's POMs list the Apache License 1.1 and BSD 4-clause, which don't fit the GPL. GlueGen's 4-clause code is a parser used only at build time, not in its runtime jar. JOGL's Apache 1.1 code is 40 font files that ship in its jar.
+- **Old headers can outlive a licence change.** Those 40 files came from Apache Batik before 2004, when the Apache Software Foundation moved its projects to Apache 2.0. The Foundation publishes its own versions of them under 2.0; copies made earlier kept the old headers.
+
 ### OpenJDK, not Oracle's JDK
 - **What it is.** Java is developed in the open as *OpenJDK*, under the GPL version 2 with the Classpath exception. Several vendors build it and give it away for any use: Eclipse Temurin, Microsoft, Amazon Corretto, Azul Zulu, Red Hat. *Oracle JDK* is Oracle's own build of the same code, under Oracle's licence.
 - **Same code, different terms.** The classes that the `GridSampleModel` test relied on are identical in Oracle JDK 17.0.12 and OpenJDK 17.0.12. Only the header differs.
