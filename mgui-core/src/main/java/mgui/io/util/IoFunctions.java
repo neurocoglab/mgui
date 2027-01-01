@@ -475,14 +475,19 @@ public class IoFunctions extends Utility {
 				
 		OutputStream gzo = new GzipCompressorOutputStream(fo);
 		ArchiveOutputStream o = new TarArchiveOutputStream(gzo);
+		Path root = root_dir == null ? null : Paths.get(root_dir).toAbsolutePath().normalize();
 		
 		for (File file : zip_files) {
 			// maybe skip directories for formats like AR that don't store directories
 			String name = file.getAbsolutePath();
 			
-			// Remove root dir if specified, to make name relative
-			if (root_dir != null) {
-				name = name.replace(root_dir + "/", "");
+			// Make the name relative to the root dir, if given and the file is under it. Archives
+			// separate folders with "/" on every system: Windows paths use "\", which the old
+			// string replacement missed, so entries kept their absolute paths (2-24).
+			if (root != null) {
+				Path path = file.toPath().toAbsolutePath().normalize();
+				if (path.startsWith(root))
+					name = root.relativize(path).toString().replace(File.separatorChar, '/');
 				}
 			ArchiveEntry entry = o.createArchiveEntry(file, name);
 	        
