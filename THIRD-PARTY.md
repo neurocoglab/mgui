@@ -30,8 +30,8 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. J
 |---|---|---|---|
 | Java 3D: core, vecmath | 1.7.0 | GPLv2 with the Classpath exception | Yes: the exception covers linking |
 | Java 3D: utils | 1.7.0 | Simplified BSD | Yes |
-| JOGL and GlueGen, through Java 3D | 2.4.0-rc | A mix: BSD 2- and 3-clause, SGI Free Software License B, Apache 1.1 and 2.0, Ubuntu Font Licence (as listed for 2.6.0, the version phase 1 moves to). GlueGen's runtime lists BSD 2-, 3- and 4-clause | **Open** (7): Apache 1.1 and BSD 4-clause don't fit the GPL, so find which parts they cover |
-| JOAL, through Java 3D's utilities | 2.6.0 (1.0.32 had it in `jogl/`) | As JOGL | As JOGL (7) |
+| JOGL and GlueGen, through Java 3D | 2.4.0-rc | A mix: BSD 2- and 3-clause, SGI Free Software License B, Apache 1.1 and 2.0, Ubuntu Font Licence (as listed for 2.6.0, the version phase 1 moves to). GlueGen's runtime lists BSD 2-, 3- and 4-clause | Yes (7, resolved 2027-01-01): the Apache 1.1 code is also available under Apache 2.0, and GlueGen's BSD 4-clause code isn't in its runtime |
+| JOAL, through Java 3D's utilities | 2.6.0 (1.0.32 had it in `jogl/`) | BSD 2- and 3-clause, by its `LICENSE.txt`; its POM copies JOGL's list | Yes (7) |
 | Jama | 1.0.2 | Public domain (NIST) | Yes |
 | collections-generic | 4.01 | Apache 2.0 | Yes |
 | Foxtrot | 4.0 | BSD | Yes |
@@ -39,7 +39,7 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. J
 | Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.22.0, 3.2. Lang 3 was 3.2 in 1.0.32: jHDF needs 3.5 or later (2026-12-15) | Apache 2.0 | Yes |
 | Apache POI, POI-OOXML, POI-OOXML-Schemas | 3.10.1 | Apache 2.0 | Yes |
 | Apache XMLBeans, through POI | 2.6.0 (1.0.32 lacked it, so its `.xlsx` export failed) | Apache 2.0 | Yes |
-| dom4j, through POI | 1.6.1 | dom4j's own: BSD-style, with clauses on its name and on credit modelled on the Apache License 1.1 | **Open** (7) |
+| dom4j, through POI | 1.6.1 | dom4j's own: BSD-style, with clauses on its name and on credit modelled on the Apache License 1.1 | Doubtful (7): **removed before the first release**, by the POI upgrade (2-22) |
 | Apache Commons Codec, through POI | 1.5 (1.0.32 had 1.4) | Apache 2.0 | Yes |
 | MySQL Connector/J | 5.1.7 | GPL 2 with Oracle's exception for open-source software (the jar holds no licence file) | To check: **open** (6) |
 | PostgreSQL JDBC driver | 9.0-801 | BSD | Yes |
@@ -93,13 +93,18 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 6. **MySQL Connector/J.** It is under GPL 2 with Oracle's exception for open-source software, and ModelGUI is under GPL 3. GPL 2 alone doesn't fit GPL 3.
    - Check that the exception covers shipping the driver with ModelGUI, for the version the build adds (1.2a-4).
    - If it doesn't, MariaDB's Connector/J, under LGPL 2.1, also connects to MySQL servers.
-7. **Apache 1.1-style terms: JOGL and GlueGen, and dom4j** (found 2026-12-15, 1.3-3). The FSF counts the Apache License 1.1 as incompatible with the GPL, and the BSD licence with the advertising clause (4-clause) too.
-   - JOGL's and JOAL's POMs list Apache 1.1 among six licences, and GlueGen's runtime BSD 4-clause among three. Find which files they cover, and whether those are in the jars ModelGUI uses: JogAmp's `LICENSE.txt` in the source says which parts are under which licence.
-   - dom4j 1.6.1 has its own licence: BSD-style, but with clauses on the name "DOM4J" and on giving credit, in the manner of Apache 1.1. POI 3.10.1 needs it to write `.xlsx` files; from 3.11 on, POI doesn't use dom4j.
-   - Resolve before a release ships them (1.6).
+7. **Apache 1.1-style terms: JOGL and GlueGen, and dom4j.** **Resolved** on 2027-01-01. See [Resolved licence questions](#resolved-licence-questions).
 
 ## Resolved licence questions
 
+- **Apache 1.1-style terms: JOGL and GlueGen, and dom4j** (2027-01-01, 1.2-15). Found on 2026-12-15: JOGL's and JOAL's POMs list the Apache License 1.1 among six licences, and GlueGen's runtime the BSD licence with the advertising clause (4-clause). The FSF counts both as incompatible with the GPL. A POM's list covers the whole project, so the question was which files each licence covers, and whether those are in the jars ModelGUI ships. JogAmp's `LICENSE.txt` for 2.6.0 says which parts are under which licence.
+  - **GlueGen:** the BSD 4-clause code is CGRAM, a C parser that GlueGen uses only when generating code. The runtime jar, `gluegen-rt`, contains none of it.
+  - **JOAL:** its `LICENSE.txt` lists only BSD terms. Its POM copies JOGL's list.
+  - **JOGL:** the Apache 1.1 code is in Typecast, a font library that came from Apache Batik: 40 files in `jogamp/graph/font/typecast/ot/table`, which are in `jogl-all`. ModelGUI never uses this code, but it ships the jar.
+    - The copyright holder those 40 headers name, the Apache Software Foundation, moved its projects to the Apache License 2.0 in 2004, and publishes its own versions of all 40 files under it, in [Batik](https://github.com/apache/xmlgraphics-batik/tree/main/batik-svggen/src/main/java/org/apache/batik/svggen/font/table). Typecast itself is under Apache 2.0 ([dcsch/typecast](https://github.com/dcsch/typecast)), and JogAmp's own changes are under BSD 2-clause. JOGL's `LICENSE.txt` lists Apache 2.0 for the same folders too.
+    - So the code is available from its copyright holders under Apache 2.0, which fits GPLv3. The 1.1 headers are left over from before 2004. **Decided** (the maintainer): treat it as Apache 2.0.
+  - **JOGL's other terms fit:** the SGI Free Software License B 2.0, which the FSF counts as compatible; Khronos's header terms, which are MIT-style; and Sun's BSD, whose line about nuclear facilities is an acknowledgement, not a condition, unlike Sun's example licence (question 2). The Ubuntu fonts, the NVIDIA Cg headers and the Oculus VR code aren't in `jogl-all`.
+  - **dom4j:** its licence has clauses on the name "DOM4J" and on giving credit, like those of the Apache License 1.1. POI 3.11 and later don't use dom4j. **Decided** (the maintainer): upgrade POI before the first release (2-22), which removes dom4j, and also XMLBeans 2.6.0 and POI's own published vulnerabilities.
 - **OSP's source** (2026-12-17), by replacing the jar.
   - ModelGUI shipped a build of Open Source Physics dated 2009-07-17, compiled locally from a release that wasn't recorded. OSP is under GPL 2 or later, which asks anyone distributing it in compiled form to make its source available.
   - The matching source wasn't found. The OSP repository on GitHub, [OpenSourcePhysics/osp](https://github.com/OpenSourcePhysics/osp), starts in 2013, and the Internet Archive has OSP's source releases only up to July 2007.

@@ -209,6 +209,7 @@ Notes on the table:
   - [x] Each library's version and source, checked on Maven Central on 2026-12-13.
   - [x] `GridSampleModel` and Colt, resolved on 2026-12-04 by removing code. Four questions remain.
   - [x] Sun's example licence: the 10 files for the `.vol` format are removed (2026-12-04). The other 2 wait for the move away from Java 3D.
+  - [x] Apache 1.1-style terms in JOGL, GlueGen and dom4j (question 7, 1.2-15), resolved on 2027-01-01. Only JOGL ships code under Apache 1.1: 40 font files from Apache Batik, which their copyright holder publishes under Apache 2.0, so they are treated as Apache 2.0. POI is upgraded before the first release, which removes dom4j (2-22) ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)).
   - [x] ColorBrewer (1.2-18, 2026-12-17): ten colour maps added in 2024 use its colours, under the Apache License 2.0, which asks for an attribution. THIRD-PARTY.md lists it, and the release zip must carry the attribution.
   - [x] JEP Lite (question 3), resolved on 2026-12-14: GPL 2 or later. SGT's terms (question 4) were found the same day, and SGT was then removed (below).
   - [x] OSP's source (question 5, 1.2-12), resolved on 2026-12-17. The source of the 2009 build wasn't found, so the jar is replaced by the 4 files ModelGUI uses, OSP's ODE solver, as source from OSP 6.3.5 ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions)).
