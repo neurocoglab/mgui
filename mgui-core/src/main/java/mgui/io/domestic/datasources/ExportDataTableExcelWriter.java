@@ -15,6 +15,7 @@ import mgui.numbers.MguiNumber;
 
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -95,7 +96,7 @@ public class ExportDataTableExcelWriter extends ExportDataTableWriter {
 				current_row = 1;
 				}
 			
-			int[] cell_types = getCellTypes(fields);
+			CellType[] cell_types = getCellTypes(fields);
 			
 			// Write rows
 			while (!record_set.EOF()){
@@ -108,14 +109,14 @@ public class ExportDataTableExcelWriter extends ExportDataTableWriter {
 					if (value != null){
 						this_cell = this_row.createCell(i, cell_types[i]);
 						switch (cell_types[i]){
-							case Cell.CELL_TYPE_BOOLEAN:
+							case BOOLEAN:
 								if (value instanceof MguiBoolean)
 									this_cell.setCellValue(((MguiBoolean)value).getTrue());
 								else
 									this_cell.setCellValue((Boolean)value);
 								break;
 								
-							case Cell.CELL_TYPE_NUMERIC:
+							case NUMERIC:
 								if (value instanceof MguiNumber)
 									this_cell.setCellValue(((MguiNumber)value).getValue());
 								else
@@ -155,15 +156,15 @@ public class ExportDataTableExcelWriter extends ExportDataTableWriter {
 	 * @param fields
 	 * @return
 	 */
-	protected int[] getCellTypes(ArrayList<DataField> fields){
+	protected CellType[] getCellTypes(ArrayList<DataField> fields){
 		
-		int[] types = new int[fields.size()];
+		CellType[] types = new CellType[fields.size()];
 		
 		for (int i = 0; i < fields.size(); i++){
 			DataField field = fields.get(i);
-			types[i] = Cell.CELL_TYPE_BLANK;
-			if (field.isBoolean()) types[i] = Cell.CELL_TYPE_BOOLEAN;
-			if (field.isNumeric()) types[i] = Cell.CELL_TYPE_NUMERIC;
+			types[i] = CellType.BLANK;
+			if (field.isBoolean()) types[i] = CellType.BOOLEAN;
+			if (field.isNumeric()) types[i] = CellType.NUMERIC;
 			}
 		
 		return types;

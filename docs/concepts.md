@@ -244,6 +244,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - **Dependabot's pull request raises one library at a time,** and nothing checks the result until CI builds pull requests. Two of its first five didn't compile, because POI 4 removed methods ModelGUI uses. A planned upgrade, with tests, does the code changes too.
 - **What it misses.** GitHub reads the POMs without running Maven, so it sees only the libraries they name, not those that libraries bring along. A vulnerability database such as [OSV](https://osv.dev) can be asked about the full list from `./mvnw dependency:list`. GitHub's *automatic dependency submission* does that on each push.
 
+### An upgrade can move more than one library
+- **Shared dependencies.** POI uses Commons IO and Compress, as ModelGUI does, and the parent POM pins one version of each for the whole build. POI 6 needs versions far newer than the pins (Commons IO 2.22 against 1.4), so upgrading POI meant upgrading them too, with their own tests.
+- **Check which classes are missing.** A library's POM says which version it was built with, not what it really needs. Searching its class files for the classes it uses, and checking each against the pinned jar, shows what is missing: 11 of 17 in Commons IO, 2 of 8 in Compress, 1 of 18 in Commons Math (here, 2027-01-01).
+- **A copy of a library's code can break when the library changes.** ModelGUI's tricubic spline is a modified copy of Commons Math 3.2's. Math 3.4 began computing a spline's derivatives only on request, so with 3.6.1 the copy fails. The characterisation test, written first, caught it, and Math stays at 3.2 until the copy is reworked.
+- **Builds can clash with the editor.** VS Code's Java extension rebuilds into the same `target/` folders as Maven whenever a POM changes. A Maven build at the same moment can find classes missing, or fail to clean. Wait for the editor to finish, then build again.
+
 ### Reproducible builds
 - **What it is.** The same source gives the same jars, byte for byte, whoever builds it and wherever.
 - **Why it matters.** Anyone can then check that a released jar was built from the published source, by building it again and comparing checksums. A difference means something was added along the way. Phase 1.6 can publish the jars' checksums with each release.

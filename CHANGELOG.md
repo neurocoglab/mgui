@@ -43,6 +43,7 @@ None of this was used by the application:
 - five JUNG classes that needed the Colt library: `MarkovCentrality`, `RandomWalkBetweenness`, `RandomWalkSTBetweenness`, `GraphMatrixOperations` and `MatrixFile`. ModelGUI no longer needs Colt.
 - the code for the `.vol` volume format of Sun's Java 3D VolRend demo. No menu or command reached it.
 - the Camino integration, for diffusion MRI. Its panel was switched off in every init file.
+- the dom4j library, which POI 6 doesn't need. Its licence may not fit the GPL.
 - nearly all of the Open Source Physics (OSP) library, and two plot types drawn with it. ModelGUI keeps OSP's RK4 solver for differential equations, which its dynamic models use, with unchanged results. A saved model that names another OSP solver can no longer use it; RK4 was the default.
 
 The `camino` pipeline process library is removed too. It appeared in the Pipelines panel, but none of its 20 processes could run, because 1.0.32 didn't include Camino itself (`camino.jar`). A saved pipeline that uses one of them now fails when it loads, rather than when it runs.
@@ -57,6 +58,7 @@ The two plot types, Multiline Plot and XY Scatter Plot, are removed, with the Pl
 - Stored database passwords in 1.0.32 and earlier offer no protection: the key that encrypts them is published with the program. The encryption was experimental, and was never used to protect real credentials. Details: [docs/security.md](docs/security.md).
 - ModelGUI no longer stores database passwords, encrypted or not: it keeps them in memory only (see Changed). The old encryption code, `mgui-security`, is gone. Delete passwords from data-source and driver files you made with 1.0.32: ModelGUI ignores them now, but anyone who can read the files can decrypt them.
 - The key files, and two stored passwords, are removed from the repository and its history.
+- Libraries with published vulnerabilities are upgraded: Apache POI from 3.10.1 to 6.0.1, Commons Compress from 1.9 to 1.28.0, and Commons IO from 1.4 to 2.22.0. Among the flaws fixed: a crafted `.smodz` shape model could make ModelGUI run out of memory while opening it. The Excel export writes the same workbooks as before.
 - Opening a compressed shape model (`.smodz`) can no longer write files outside its temporary folder. In 1.0.32 and earlier, a crafted archive with a file name such as `../../file` could write that file anywhere the user can write ("Zip Slip"). ModelGUI now stops extracting at such a name and reports an error. The same check covers its other archive functions. Found by code scanning (2026-12-15).
   - Only open `.smodz` files from people you trust with 1.0.32 and earlier.
 - MINC files are no longer read by the HDF5 and HDF4 C libraries that came with 1.0.32 (versions 1.8.12 and 4.2.9, from 2013). Security bugs in how HDF5 1.8 reads crafted files have been published since, some of them heap overflows (for example CVE-2016-4330 and CVE-2018-13872). ModelGUI now reads MINC files with Java code, where such a bug can't overwrite memory.
