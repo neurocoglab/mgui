@@ -61,7 +61,14 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 ### Verify, don't assume
 - **What it is.** After the import, the file trees were compared with the old repositories, and the whole codebase was compiled with the standard `javac`.
 - **Why.** It is quick, and it turns "should be fine" into "is fine".
-- **What's next.** Phase 1 makes this automatic: continuous integration (CI) builds and tests every change on Windows, macOS and Linux.
+- **What's next.** Phase 1 makes this automatic: [continuous integration](#continuous-integration-ci) builds and tests every change.
+
+### Continuous integration (CI)
+- **What it is.** A server builds and tests every change, on a clean machine, before it is merged. *Integration* means merging everyone's work often; CI checks each merge, so problems show up one change at a time.
+- **Why a clean machine.** A developer's machine hides things: a library already in the local Maven cache, a file that was never committed, an editor that compiles with its own compiler. A fresh machine has only what the repository holds, so "it builds on my machine" becomes "it builds".
+- **Why several systems.** Code can depend on its system without meaning to. `.smodz` saving broke on Windows because the code assumed "/" between folders (2-24, [Build paths with the path API](#build-paths-with-the-path-api-not-strings)). A matrix of Windows, macOS and Linux catches that kind of bug on the pull request that brings it.
+- **A result, not a promise.** The reviewer sees a green or red check on the pull request, with the log behind it. Once the check is *required*, GitHub won't merge a pull request until it passes ([Let the server enforce the rules](#let-the-server-enforce-the-rules)).
+- **Here.** The *Build* workflow (`.github/workflows/build.yml`, since 2027-01-01) runs `./mvnw verify` on each pull request and each push to `main`: the same command as on a developer's machine, through the same [Maven wrapper](#the-build-tool-comes-with-the-repository-the-maven-wrapper). It runs on Linux with JDK 21 for now, with the other systems and JDK 25 next (1.5-3). CI machines have no screen, so checking that the app starts waits for a virtual display (2-7).
 
 ### Assume the attacker has the code (Kerckhoffs's principle)
 - **What it is.** A system must stay secure even when everything about it except the key is public.

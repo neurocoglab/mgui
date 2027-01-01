@@ -370,7 +370,8 @@ mgui/                      ← repository root (the base folder)
   - CI machines have no screen, so CI compiles and runs the non-GUI tests only.
   - A Linux startup smoke test under a virtual display (`xvfb`) can come later.
   - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
-  - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)).
+  - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)). The repository went public on 2026-12-08, so the matrix is free.
+  - **Linux with JDK 21 since 2027-01-01 (1.5-1):** the workflow *Build*, in `.github/workflows/build.yml` ([github.md](github.md#github-actions)). It runs on every pull request and every push to `main`, with its two actions pinned to commit IDs and a read-only token. Its first run built everything and passed all 102 tests, in 34 seconds. Windows, macOS and JDK 25 are 1.5-3.
 - ~~Run a secret scan (gitleaks) on every pull request.~~ Not needed: GitHub's own secret scanning and push protection are on (2026-12-08).
 - [x] Code scanning (CodeQL) on every pull request, every push to `main` and once a week. **Turned on** on 2026-12-15, with GitHub's default setup, which needs no build ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts.
 - [x] Fix the security bug behind 3 of those alerts (1.5-6). **Done** on 2026-12-15:
