@@ -244,6 +244,11 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - **Dependabot's pull request raises one library at a time,** and nothing checks the result until CI builds pull requests. Two of its first five didn't compile, because POI 4 removed methods ModelGUI uses. A planned upgrade, with tests, does the code changes too.
 - **What it misses.** GitHub reads the POMs without running Maven, so it sees only the libraries they name, not those that libraries bring along. A vulnerability database such as [OSV](https://osv.dev) can be asked about the full list from `./mvnw dependency:list`. GitHub's *automatic dependency submission* does that on each push.
 
+### Build paths with the path API, not strings
+- **The problem.** Code that treats paths as text bakes in one system's conventions: "/" between folders on macOS and Linux, "\" on Windows, and a drive letter there too. `.smodz` saving made names relative by removing the folder followed by "/", which never matched on Windows, so its archives kept absolute paths and couldn't be opened (2-24, 2027-01-01).
+- **The fix.** Java's `Path` knows the system's rules: `root.relativize(path)` gives the part of `path` under `root`, and `path.startsWith(root)` compares folders, not characters. Only where a format fixes the separator, as archives fix "/", convert at the end.
+- **Test on each system.** The bug showed only on Windows. A test run only on macOS or Linux would have passed. CI on all three systems (1.5-3) makes this routine.
+
 ### An upgrade can move more than one library
 - **Shared dependencies.** POI uses Commons IO and Compress, as ModelGUI does, and the parent POM pins one version of each for the whole build. POI 6 needs versions far newer than the pins (Commons IO 2.22 against 1.4), so upgrading POI meant upgrading them too, with their own tests.
 - **Check which classes are missing.** A library's POM says which version it was built with, not what it really needs. Searching its class files for the classes it uses, and checking each against the pinned jar, shows what is missing: 11 of 17 in Commons IO, 2 of 8 in Compress, 1 of 18 in Commons Math (here, 2027-01-01).
