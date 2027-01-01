@@ -26,9 +26,14 @@ Nobody can bypass these, not even an admin.
 - The branch is deleted after merging. The "Update branch" button is on.
 
 ## GitHub Actions
-No workflows of our own yet; CI arrives in phase 1.5. GitHub runs two workflows of its own, for [Pages](#github-pages-on-since-2026-12-08) and [code scanning](#code-scanning-on-since-2026-12-15).
+One workflow of our own, **Build** ([`.github/workflows/build.yml`](../.github/workflows/build.yml), since 2027-01-01). GitHub also runs two workflows of its own, for [Pages](#github-pages-on-since-2026-12-08) and [code scanning](#code-scanning-on-since-2026-12-15).
+- **Build** runs `./mvnw verify` on every pull request, every push to `main`, and by hand from the Actions tab. It runs on Linux with JDK 21; Windows, macOS and JDK 25 follow (1.5-3). Its first run took 34 seconds.
+  - A new push to a pull request cancels that pull request's run in progress.
+  - The libraries Maven downloads are cached between runs, keyed on the POMs. A pull request can use `main`'s cache, but not another pull request's.
+  - A run that takes over 30 minutes is stopped. That would be a hung test, such as one waiting on a window.
 - Only GitHub's own actions (`actions/*` and `github/*`) may run. Any other action must be allowed by name.
-- Every action must be **pinned to a full commit ID**, not a tag such as `@v4`. A tag can be moved to other code; a commit ID can't. Dependabot keeps the pins up to date.
+- Every action must be **pinned to a full commit ID**, not a tag such as `@v4`. A tag can be moved to other code; a commit ID can't. A comment after each pin gives its version.
+  - Dependabot will keep the pins up to date once `dependabot.yml` covers GitHub Actions (1.3-5). Until then, update them by hand: look up the new release's tag, and pin the commit it points to.
   - The rule covers the workflows in the repository. Code scanning's workflow, which GitHub manages, names its actions by tag and still runs.
 - The token that workflows receive is **read-only** by default. A workflow that needs more asks for it in its own `permissions:` block.
 - Workflows can't approve pull requests.

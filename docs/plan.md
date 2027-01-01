@@ -21,7 +21,7 @@ Each phase leaves a working application behind it.
    - ~~Create a Maven multi-module build with a current LTS OpenJDK (D3; why Maven: [concepts.md](concepts.md#maven-not-gradle)).~~ Done on 2026-12-15.
    - ~~Take Java3D 1.7.2 and JOGL 2.6.0 from Maven Central.~~ Done on 2026-12-15, with the build.
    - Make the application start and run on Windows, macOS and Linux.
-   - Add continuous integration that compiles the code.
+   - Add continuous integration that compiles the code. On Linux since 2027-01-01 (1.5-1); Windows and macOS next (1.5-3).
    - Keep the database data sources, but replace their password code, `mgui-security`, which the build can't use (decided 2026-12-15, reversing 2026-12-03: [data-sources.md](data-sources.md#why-they-stay)). The password code was replaced on 2026-12-15.
    - ~~Remove the Camino integration, which 1.0.32 can't reach (decided 2026-12-14).~~ Done on 2026-12-14.
    - ~~Remove SGT and its two plot types, whose licence doesn't fit the GPL (decided 2026-12-14).~~ Done on 2026-12-14.
@@ -97,7 +97,7 @@ Suggested 2026-12-08. The action items, their status, dependencies and estimates
 - Less time from 7 to 18 December 2026. No time over Christmas and New Year, or for three weeks each summer (a guess).
 - One task at a time, in dependency order. The riskiest step, starting the app on JDK 21 (the 1.4 spike), comes as early as it can.
 
-**Work left** on 2027-01-01, in days before the buffer: phase 0 under 1, phase 1 about 8, phase 2 about 19 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 113 in all. The tracker has the current figures.
+**Work left** on 2027-01-01, in days before the buffer: phase 0 under 1, phase 1 about 7, phase 2 about 19 (with CSV and Excel data sources), phase 3 19, phase 4 23, phase 5 about 28, phase 6 15 plus new features. About 112 in all. The tracker has the current figures.
 
 | Milestone | Target (1.5 days a week) | At 2 days a week | At 1 day a week |
 |---|---|---|---|
@@ -246,3 +246,4 @@ Phase 6's planned part (the dependencies, FlatLaf, the installers) ends about Ma
 - 2027-01-01: Resolved licence question 7 (1.2-15). Of the Apache 1.1 and BSD 4-clause terms that JogAmp's POMs list, only Apache 1.1 reaches a jar ModelGUI ships: 40 font files in JOGL, which came from Apache Batik. Their copyright holder, the Apache Software Foundation, publishes its own versions under Apache 2.0, so the maintainer decided to treat them as Apache 2.0. dom4j's licence has Apache 1.1-style clauses, so POI is upgraded before the first release, which removes dom4j (2-22) ([THIRD-PARTY.md](../THIRD-PARTY.md#resolved-licence-questions), [concepts.md](concepts.md#a-licence-list-covers-a-project-not-each-file)).
 - 2027-01-01: Upgraded POI from 3.10.1 to 6.0.1 (2-22), which removes dom4j and POI's published vulnerabilities. POI 6 needed newer Commons IO and Compress than the build pinned, so those moved too (1.4 to 2.22.0, 1.9 to 1.28.0). Commons Math stays at 3.2: 3.6.1 breaks ModelGUI's tricubic spline. Characterisation tests of the Excel export, the `.smodz` archives and the spline ran before and after. They found two older bugs: `.smodz` saving on Windows keeps absolute paths (2-24), and a gzip helper cuts its output short, though nothing uses it (2-25) ([concepts.md](concepts.md#an-upgrade-can-move-more-than-one-library)).
 - 2027-01-01: Fixed `.smodz` saving on Windows (2-24), before the first release (decided by the maintainer): the archive's entries kept their absolute paths, because the code removed the root folder followed by "/" while Windows paths use "\". Names are now made relative with Java's path API. A round trip through the writer's and the loader's calls now runs on every system ([concepts.md](concepts.md#build-paths-with-the-path-api-not-strings)).
+- 2027-01-01: Added continuous integration (1.5-1): the workflow *Build* runs `./mvnw verify` on every pull request and every push to `main`, on Linux with JDK 21 ([github.md](github.md#github-actions), [concepts.md](concepts.md#continuous-integration-ci)). Its two actions are pinned to commit IDs, and its token is read-only. The first run passed all 102 tests in 34 seconds. Windows, macOS and JDK 25 are next (1.5-3).

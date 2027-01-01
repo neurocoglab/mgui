@@ -39,7 +39,7 @@ ModelGUI is being revived and reorganised in phases. The plan is in [docs/plan.m
 - Every review conversation must be resolved before merging.
 - Tags can't be moved or deleted.
 - A push that contains a recognised secret, such as a key or a token, is refused (push protection).
-- From phase 1.5, the CI checks must pass before merging.
+- Each pull request is built and tested by CI, the *Build* workflow. Once its check is required (1.5-4), a pull request can't be merged until it passes.
 
 The settings, and the reasons for them, are in [docs/github.md](docs/github.md).
 
