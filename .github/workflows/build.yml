@@ -24,7 +24,7 @@ concurrency:
 
 defaults:
   run:
-    # The same shell on every system, so one command works on Windows too (1.5-3).
+    # The same shell on every system (Git Bash on Windows), so one command works everywhere.
     shell: bash
 
 jobs:
@@ -34,9 +34,10 @@ jobs:
       # Each system reports its own result, even when another fails.
       fail-fast: false
       matrix:
-        # 1.5-3 adds windows-latest and macos-latest, and JDK 25.
-        os: [ubuntu-latest]
-        java: ['21']
+        # The three systems ModelGUI runs on. macos-latest is Apple Silicon.
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        # The oldest JDK the build supports, and the newest long-term release.
+        java: ['21', '25']
     runs-on: ${{ matrix.os }}
     # A test that hangs (for example, waiting on a window that CI can't show) stops here,
     # not after GitHub's default of 6 hours.
