@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2026-12-17",
+  asOf: "2027-01-01",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -164,8 +164,8 @@ window.TRACKER_DATA = {
       notes: "In `jeplite/`. A fourth change came to light: a variable named `enum`, renamed so the source compiles. Built with Eclipse's compiler, as the old jar was, the classes match it apart from line numbers; 75 expressions give the same results.", ref: "plan-phase-0-1.md#12-dependencies" },
     { id: "1.2-12", phase: 1, section: "1.2", title: "Licence question 5: OSP's 2009 build, whose source is lost; replaced by the 4 source files ModelGUI uses", status: "done", doneOn: "2026-12-17", pr: 69, spent: 0.04, effort: 0.25,
       notes: "The source of the 2009 jar wasn't found (GitHub from 2013, the Internet Archive to 2007). Decided on 2026-12-17: keep only OSP's ODE solver (`ODE`, `ODESolver`, `AbstractODESolver`, `RK4`), as source from OSP 6.3.5. A test gives the same results as the jar, to the bit. Two unused OSP plot classes and `third-party/` are removed.", ref: "../THIRD-PARTY.md#open-licence-questions" },
-    { id: "1.2-15", phase: 1, section: "1.2", title: "Licence question 7: Apache 1.1-style terms in JOGL, GlueGen and dom4j", status: "open", effort: 0.5,
-      notes: "Found on 2026-12-15 (1.3-3). JOGL's and JOAL's POMs list the Apache License 1.1, and GlueGen's runtime BSD 4-clause; the FSF counts both as GPL-incompatible. Find which files they cover, from JogAmp's `LICENSE.txt`. dom4j 1.6.1, which POI 3.10.1 needs for `.xlsx`, has an Apache 1.1-style licence; POI 3.11 and later don't use it, so 2-22 settles that part.", ref: "../THIRD-PARTY.md#open-licence-questions" },
+    { id: "1.2-15", phase: 1, section: "1.2", title: "Licence question 7: Apache 1.1-style terms in JOGL, GlueGen and dom4j", status: "done", doneOn: "2027-01-01", pr: 71, spent: 0.03, effort: 0.5,
+      notes: "Only JOGL ships Apache 1.1 code: 40 font files from Apache Batik, in `jogl-all`. Their copyright holder, the Apache Software Foundation, publishes them under Apache 2.0, so they are treated as Apache 2.0 (decided 2027-01-01). GlueGen's BSD 4-clause parser isn't in its runtime jar; JOAL is BSD. dom4j goes with the POI upgrade, now before the first release (2-22).", ref: "../THIRD-PARTY.md#open-licence-questions" },
     { id: "1.2a-1", phase: 1, section: "1.2a", title: "Survey the data sources: what they do, and every file that refers to them", status: "done", doneOn: "2026-12-14", pr: 50, effort: 0.5, spent: 0.02,
       notes: "In `docs/data-sources.md`: 74 files, and 11 more that refer to them; 20 others use only `DataType` and `DataTypes`. A trial deletion confirmed the list. Done to plan the removal, it led to keeping them (dec-datasources).", ref: "data-sources.md" },
     { id: "1.2a-2", phase: 1, section: "1.2a", title: "Replace `mgui-security`: ask for database passwords when connecting, and keep them in memory only", status: "done", doneOn: "2026-12-15", pr: 51, needs: ["1.2a-1", "dec-datasources"], effort: 1, spent: 0.06,
@@ -215,7 +215,7 @@ window.TRACKER_DATA = {
     { id: "1.6-4", phase: 1, section: "1.6", type: "you", title: "Point `resources.modelgui.org` at its new host", status: "done", doneOn: "2026-12-09", effort: 0.1, spent: 0.06,
       notes: "The maintainer's own server, from a folder of its own, with HTTPS (Let's Encrypt). HTTP redirects to HTTPS, keeping the path.", ref: "plan.md#open-decisions" },
     { id: "1.6-2", phase: 1, section: "1.6", type: "ask", title: "Publish 2.0.0-alpha.1: a GitHub pre-release with the zip", status: "open",
-      needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-17", "1.2-8", "1.2-9", "1.2-15"], effort: 0.25,
+      needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-17", "1.2-8", "1.2-9", "1.2-15", "2-22"], effort: 0.25,
       notes: "The licence questions are settled first. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
 
     // ---------- Phase 2: safety net ----------
@@ -245,8 +245,8 @@ window.TRACKER_DATA = {
       notes: "Found on 2026-12-15 (1.3-3): `-Xlint:all` reports 3,509 warnings. First the 86 `removal` (constructors such as `new Integer(5)`, `finalize()`) and 144 `deprecation` (`Class.newInstance()`, `InputEvent.getModifiers()` and its masks, `XMLReaderFactory`). `Integer.valueOf` can return a shared object, so look for `==` on boxed values. Then make those kinds errors. The other 3,279 (raw types, unchecked, serial, this-escape) go with the refactoring.", ref: "concepts.md#compiler-warnings-report-them-now-fail-on-them-later" },
     { id: "2-21", phase: 2, section: "2", title: "Upgrade Commons Compress, Commons IO and Gson to current versions, which fix their published vulnerabilities", status: "open", needs: ["2-1"], effort: 0.25, prio: -1,
       notes: "From Dependabot's alerts (2026-12-16). Compress and Commons IO move together: Compress 1.26 needs Commons IO 2.15.1, and the parent POM sets the version for both. Dependabot's pull requests (#57, #58, #61) were closed for this. Test the code that uses them before and after.", ref: "github.md#dependabot" },
-    { id: "2-22", phase: 2, section: "2", title: "Upgrade POI to 5.4 or later, before ModelGUI reads workbooks", status: "open", needs: ["2-1"], effort: 0.5, prio: -1,
-      notes: "From Dependabot's alerts (2026-12-16): POI's are in reading files, which ModelGUI does from 2-12. POI 4.0 removed `Cell.CELL_TYPE_*` and `createCell(int, int)`, which the Excel export uses, so Dependabot's pull requests (#59, #60) didn't compile. It also replaces XMLBeans 2.6.0 and drops dom4j, which have published vulnerabilities Dependabot doesn't see, and settles dom4j's part of licence question 7 (1.2-15). Check that `.xls` and `.xlsx` exports read back as before.", ref: "github.md#dependabot" },
+    { id: "2-22", phase: 2, section: "2", title: "Upgrade POI to 5.4 or later, before the first release", status: "open", needs: ["1.2-16"], effort: 0.5, prio: -1,
+      notes: "Before the first release (decided 2027-01-01), to remove dom4j, whose licence has Apache 1.1-style clauses (question 7). JUnit runs in `mgui-core` since 1.2-16, so the test of the Excel export needn't wait for 2-1. From Dependabot's alerts (2026-12-16): POI's are in reading files, which ModelGUI does from 2-12. POI 4.0 removed `Cell.CELL_TYPE_*` and `createCell(int, int)`, which the Excel export uses, so Dependabot's pull requests (#59, #60) didn't compile. It also replaces XMLBeans 2.6.0 and drops dom4j, which have published vulnerabilities Dependabot doesn't see, and settles dom4j's part of licence question 7 (1.2-15). Check that `.xls` and `.xlsx` exports read back as before.", ref: "github.md#dependabot" },
     { id: "2-23", phase: 2, section: "2", title: "Remove the two unused places that read serialized Java objects", status: "open", effort: 0.1,
       notes: "`DataRecordSet.getBinaryStream`, which nothing calls, and JUNG's `PersistentLayoutImpl`, which ModelGUI doesn't use. Reading serialized objects from an untrusted source is what collections-generic's alert needs; it was dismissed on 2026-12-16 as not used. The library itself goes with JUNG (6-1).", ref: "github.md#dependabot" },
     { id: "2-9", phase: 2, section: "2a", title: "Spike: ModelGUI's data-source code on an in-memory HSQLDB database", status: "open", needs: ["1.3-3", "dec-csvexcel"], effort: 0.5, prio: -1,
