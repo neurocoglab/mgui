@@ -215,7 +215,7 @@ window.TRACKER_DATA = {
     { id: "1.6-4", phase: 1, section: "1.6", type: "you", title: "Point `resources.modelgui.org` at its new host", status: "done", doneOn: "2026-12-09", effort: 0.1, spent: 0.06,
       notes: "The maintainer's own server, from a folder of its own, with HTTPS (Let's Encrypt). HTTP redirects to HTTPS, keeping the path.", ref: "plan.md#open-decisions" },
     { id: "1.6-2", phase: 1, section: "1.6", type: "ask", title: "Publish 2.0.0-alpha.1: a GitHub pre-release with the zip", status: "open",
-      needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-17", "1.2-8", "1.2-9", "1.2-15", "2-22"], effort: 0.25,
+      needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-17", "1.2-8", "1.2-9", "1.2-15", "2-22", "2-24"], effort: 0.25,
       notes: "The licence questions are settled first. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
 
     // ---------- Phase 2: safety net ----------
@@ -247,8 +247,8 @@ window.TRACKER_DATA = {
       notes: "Commons Compress and Commons IO moved with POI in 2-22 (2027-01-01), which leaves Gson. From Dependabot's alerts (2026-12-16). Compress and Commons IO move together: Compress 1.26 needs Commons IO 2.15.1, and the parent POM sets the version for both. Dependabot's pull requests (#57, #58, #61) were closed for this. Test the code that uses them before and after.", ref: "github.md#dependabot" },
     { id: "2-22", phase: 2, section: "2", title: "Upgrade POI to 5.4 or later, before the first release", status: "done", doneOn: "2027-01-01", pr: 72, spent: 0.05, needs: ["1.2-16"], effort: 0.5, prio: -1,
       notes: "Done: POI 6.0.1, with no dom4j. POI 6 needed newer Commons IO (2.22.0, from 1.4) and Compress (1.28.0, from 1.9). Commons Math stays at 3.2: 3.6.1 breaks the tricubic spline (6-1). Characterisation tests of the Excel export, the `.smodz` archives and the spline ran before and after. Found two older bugs (2-24, 2-25).", ref: "github.md#dependabot" },
-    { id: "2-24", phase: 2, section: "2", title: "`.smodz` on Windows: make the archive's entry names relative", status: "open", needs: ["1.2-16"], effort: 0.25, prio: -1,
-      notes: "Found on 2027-01-01 (2-22). `gzipAndTarFiles` removes the root folder followed by \"/\", but Windows paths use \"\\\", so entries keep their absolute paths: with Compress 1.9 the reader refuses them; with 1.28 they lose only the drive letter. The CHANGELOG lists `.smodz` as added, so consider it before the first release. `IoFunctionsArchiveTest.entryNamesAreRelative` is skipped on Windows until then.", ref: "plan.md#log" },
+    { id: "2-24", phase: 2, section: "2", title: "`.smodz` on Windows: make the archive's entry names relative", status: "done", doneOn: "2027-01-01", pr: 73, spent: 0.02, needs: ["1.2-16"], effort: 0.25, prio: -1,
+      notes: "Found on 2027-01-01 (2-22); fixed the same day, before the first release (decided by the maintainer). `gzipAndTarFiles` removed the root folder followed by \"/\", but Windows paths use \"\\\", so entries kept their absolute paths and the reader refused them. Names are now made relative with `Path.relativize`. The archive tests run on Windows too, with a round trip.", ref: "plan.md#log" },
     { id: "2-25", phase: 2, section: "2", title: "`IoFunctions.compressGZipped`: finish the stream before taking its bytes", status: "open", effort: 0.1,
       notes: "Found on 2027-01-01 (2-22). Its output is cut short, so it can't be decompressed. Nothing uses it: the \"GZipped\" encoding of shapes and vertex data is written and read as zip. Fix it, or remove it.", ref: "plan.md#log" },
     { id: "2-23", phase: 2, section: "2", title: "Remove the two unused places that read serialized Java objects", status: "open", effort: 0.1,
