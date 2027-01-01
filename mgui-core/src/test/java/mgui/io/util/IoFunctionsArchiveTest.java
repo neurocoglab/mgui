@@ -114,15 +114,27 @@ class IoFunctionsArchiveTest {
 	@Test
 	void writerStoresEveryFile(@TempDir Path dir) throws Exception {
 		Map<String, byte[]> written = writeArchive(dir);
-		String root = dir.resolve("model").toFile().getAbsolutePath() + File.separator;
+		// On Windows the names keep the model folder's path (2-24): Compress 1.9 stores it as it is,
+		// and later versions without the drive letter and with "/". Remove it in either form.
+		String root = withSlashes(dir.resolve("model").toFile().getAbsolutePath()) + "/";
 		Map<String, byte[]> byRelativeName = new TreeMap<>();
-		for (Map.Entry<String, byte[]> e : written.entrySet())
-			byRelativeName.put(e.getKey().replace(root, "").replace('\\', '/'), e.getValue());
+		for (Map.Entry<String, byte[]> e : written.entrySet()) {
+			String name = withSlashes(e.getKey());
+			byRelativeName.put(name.startsWith(root) ? name.substring(root.length()) : name, e.getValue());
+		}
 
 		Map<String, byte[]> expected = modelFiles();
 		assertEquals(expected.keySet(), byRelativeName.keySet());
 		for (String name : expected.keySet())
 			assertArrayEquals(expected.get(name), byRelativeName.get(name), name);
+	}
+
+	/** A path with "/" for separators, and without a Windows drive letter or a leading "/". */
+	private static String withSlashes(String path) {
+		String p = path.replace('\\', '/');
+		if (p.length() > 1 && p.charAt(1) == ':') p = p.substring(2);
+		while (p.startsWith("/")) p = p.substring(1);
+		return p;
 	}
 
 	@Test
