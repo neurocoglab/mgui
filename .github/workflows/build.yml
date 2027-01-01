@@ -1,0 +1,63 @@
+# Continuous integration: build and test every change.
+# See docs/github.md#github-actions and docs/concepts.md#continuous-integration.
+name: Build
+
+on:
+  # Every pull request, whatever its base: stacked pull requests target another branch.
+  pull_request:
+  # Each merge, so main's status (and the README badge, 1.5-5) shows the latest result.
+  # A pull request can also reuse main's cached libraries, but not another pull request's.
+  push:
+    branches: [main]
+  # A run by hand, from the Actions tab.
+  workflow_dispatch:
+
+# The token can read the repository and nothing else. This is already the repository's
+# default; saying it here keeps it true if that setting changes.
+permissions:
+  contents: read
+
+# A new push to a pull request cancels its run still in progress. Runs on main all finish.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    # The same shell on every system, so one command works on Windows too (1.5-3).
+    shell: bash
+
+jobs:
+  verify:
+    name: verify (${{ matrix.os }}, JDK ${{ matrix.java }})
+    strategy:
+      # Each system reports its own result, even when another fails.
+      fail-fast: false
+      matrix:
+        # 1.5-3 adds windows-latest and macos-latest, and JDK 25.
+        os: [ubuntu-latest]
+        java: ['21']
+    runs-on: ${{ matrix.os }}
+    # A test that hangs (for example, waiting on a window that CI can't show) stops here,
+    # not after GitHub's default of 6 hours.
+    timeout-minutes: 30
+
+    steps:
+      # Each action is pinned to a full commit ID, as the repository requires: a tag such as
+      # v7 can be moved to other code, a commit ID can't. The comment gives the version.
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The build doesn't push, so the token isn't left behind in .git/config.
+          persist-credentials: false
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          # Keeps the downloaded libraries between runs, keyed on the POMs.
+          cache: maven
+
+      - name: Build and test
+        run: ./mvnw --batch-mode --no-transfer-progress --show-version verify
