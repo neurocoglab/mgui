@@ -36,11 +36,14 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. J
 | collections-generic | 4.01 | Apache 2.0 | Yes |
 | Foxtrot | 4.0 | BSD | Yes |
 | JEP Lite (`jeplite.jar`) | 0.8.7a, modified | GPL 2 or later | Yes (3, resolved). Built from source, in `jeplite/` |
-| Apache Commons Compress, IO, Lang 3, Math 3 | 1.9, 1.4, 3.22.0, 3.2. Lang 3 was 3.2 in 1.0.32: jHDF needs 3.5 or later (2026-12-15) | Apache 2.0 | Yes |
-| Apache POI, POI-OOXML, POI-OOXML-Schemas | 3.10.1 | Apache 2.0 | Yes |
-| Apache XMLBeans, through POI | 2.6.0 (1.0.32 lacked it, so its `.xlsx` export failed) | Apache 2.0 | Yes |
-| dom4j, through POI | 1.6.1 | dom4j's own: BSD-style, with clauses on its name and on credit modelled on the Apache License 1.1 | Doubtful (7): **removed before the first release**, by the POI upgrade (2-22) |
-| Apache Commons Codec, through POI | 1.5 (1.0.32 had 1.4) | Apache 2.0 | Yes |
+| Apache Commons Compress, IO, Lang 3, Math 3 | 1.28.0, 2.22.0, 3.22.0, 3.2. 1.0.32 had Compress 1.9, IO 1.4 and Lang 3 3.2: jHDF needs Lang 3.5 or later (2026-12-15), and POI 6 the newer Compress and IO (2027-01-01) | Apache 2.0 | Yes |
+| Apache POI, POI-OOXML, POI-OOXML-Lite | 6.0.1 (1.0.32 had 3.10.1; upgraded on 2027-01-01) | Apache 2.0 | Yes |
+| Apache XMLBeans, through POI | 5.4.1 (1.0.32 lacked it, so its `.xlsx` export failed) | Apache 2.0 | Yes |
+| Apache Commons Codec, through Compress and POI | 1.23.0 (1.0.32 had 1.4) | Apache 2.0 | Yes |
+| Apache Commons Collections 4, through POI | 4.6.0 | Apache 2.0 | Yes |
+| Apache Log4j API, through POI | 2.26.1 | Apache 2.0 | Yes |
+| SparseBitSet, through POI | 1.3 | Apache 2.0 | Yes |
+| curvesapi, through POI-OOXML | 1.08 | BSD | Yes |
 | MySQL Connector/J | 5.1.7 | GPL 2 with Oracle's exception for open-source software (the jar holds no licence file) | To check: **open** (6) |
 | PostgreSQL JDBC driver | 9.0-801 | BSD | Yes |
 | Gson | 2.3 | Apache 2.0 | Yes |
@@ -50,7 +53,7 @@ The versions are those of the 1.0.32 release, unless the table says otherwise. J
 | Compress-LZF, through jHDF | 1.2.1 | Apache 2.0 | Yes |
 | lz4-java, through jHDF | 1.14.1 | Apache 2.0 | Yes. Its jar also holds native files, which jHDF doesn't use: it asks for the pure-Java implementation |
 
-Not listed, because ModelGUI doesn't need them: Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; HDF Java and its native files, replaced by jHDF and ModelGUI's own reader for MINC 1.0, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, the Commons Collections and Logging jars, which nothing uses, and MigLayout and Java 3D's examples jar, which the 1.0.32 bundles held and nothing used. Also not listed: libraries named in other libraries' POMs that the build leaves out, because nothing uses them (2026-12-15): ANTLR 2.7.7, named by GlueGen's runtime, and xml-apis 1.0.b2 and the StAX API 1.0.1, POI's copies of XML APIs that the JDK has. xml-apis is under the Apache License 1.1.
+Not listed, because ModelGUI doesn't need them: dom4j, since 2027-01-01, as POI 6 doesn't use it (licence question 7); Colt, since 2026-12-04; the Scientific Graphics Toolkit (SGT), since 2026-12-14 (see [Resolved licence questions](#resolved-licence-questions)); Java Advanced Imaging (JAI), whose licence isn't open source, since 2026-12-14; `mgui-security`, ModelGUI's old password encryption, since 2026-12-15; jarchivelib, whose one use was a method nothing called, since 2026-12-15; HDF Java and its native files, replaced by jHDF and ModelGUI's own reader for MINC 1.0, since 2026-12-15; and the jars phase 1 drops: `mgui-minc`, niftijlib, Commons Math 1.2, the Commons Collections and Logging jars, which nothing uses, and MigLayout and Java 3D's examples jar, which the 1.0.32 bundles held and nothing used. Also not listed: libraries named in other libraries' POMs that the build leaves out, because nothing uses them (2026-12-15): ANTLR 2.7.7, named by GlueGen's runtime, and xml-apis 1.0.b2 and the StAX API 1.0.1, POI's copies of XML APIs that the JDK has. xml-apis is under the Apache License 1.1.
 
 ### Where each library comes from (checked 2026-12-13)
 
@@ -63,8 +66,8 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Jama | Central: `gov.nist.math:jama:1.0.2` | Same classes |
 | collections-generic | Central: `net.sourceforge.collections:collections-generic:4.01` | Identical |
 | Foxtrot | Central: `foxtrot:foxtrot-core:4.0` | Same classes |
-| Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical. Lang 3 moves to 3.22.0 for jHDF (below) |
-| POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1, which bring `poi-ooxml-schemas`, XMLBeans 2.6.0, dom4j 1.6.1 and Commons Codec 1.5 | Identical. XMLBeans, dom4j and Codec come in through POI's POMs (1.3-3, 2026-12-15) |
+| Commons Compress, IO, Lang 3, Math 3 | Central: `org.apache.commons:commons-compress:1.9`, `commons-io:commons-io:1.4`, `org.apache.commons:commons-lang3:3.2`, `org.apache.commons:commons-math3:3.2` | Identical. Lang 3 moves to 3.22.0 for jHDF (below). Compress moves to 1.28.0 and IO to 2.22.0 for POI 6 (2027-01-01). Math 3 stays at 3.2: 3.6.1 breaks ModelGUI's tricubic spline (2-22) |
+| POI, POI-OOXML | Central: `org.apache.poi:poi`, `poi-ooxml` 3.10.1, which bring `poi-ooxml-schemas`, XMLBeans 2.6.0, dom4j 1.6.1 and Commons Codec 1.5 | Identical. XMLBeans, dom4j and Codec come in through POI's POMs (1.3-3, 2026-12-15). **Upgraded** to 6.0.1 on 2027-01-01 (2-22): it brings `poi-ooxml-lite`, XMLBeans 5.4.1, Commons Collections 4.6.0, the Log4j API 2.26.1, SparseBitSet 1.3 and curvesapi 1.08, and no dom4j. Codec is pinned at 1.23.0 |
 | MySQL Connector/J, PostgreSQL JDBC driver | Central, at current versions (1.2a-4) | Not checked by checksum: the build adds current versions, because those of 2008 and 2010 have published vulnerabilities. No code compiles against them; ModelGUI loads them by name. |
 | Gson | Central: `com.google.code.gson:gson:2.3` | Identical |
 | Obj | Central: `de.javagl:obj:0.3.0` | Identical |
@@ -104,7 +107,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
     - The copyright holder those 40 headers name, the Apache Software Foundation, moved its projects to the Apache License 2.0 in 2004, and publishes its own versions of all 40 files under it, in [Batik](https://github.com/apache/xmlgraphics-batik/tree/main/batik-svggen/src/main/java/org/apache/batik/svggen/font/table). Typecast itself is under Apache 2.0 ([dcsch/typecast](https://github.com/dcsch/typecast)), and JogAmp's own changes are under BSD 2-clause. JOGL's `LICENSE.txt` lists Apache 2.0 for the same folders too.
     - So the code is available from its copyright holders under Apache 2.0, which fits GPLv3. The 1.1 headers are left over from before 2004. **Decided** (the maintainer): treat it as Apache 2.0.
   - **JOGL's other terms fit:** the SGI Free Software License B 2.0, which the FSF counts as compatible; Khronos's header terms, which are MIT-style; and Sun's BSD, whose line about nuclear facilities is an acknowledgement, not a condition, unlike Sun's example licence (question 2). The Ubuntu fonts, the NVIDIA Cg headers and the Oculus VR code aren't in `jogl-all`.
-  - **dom4j:** its licence has clauses on the name "DOM4J" and on giving credit, like those of the Apache License 1.1. POI 3.11 and later don't use dom4j. **Decided** (the maintainer): upgrade POI before the first release (2-22), which removes dom4j, and also XMLBeans 2.6.0 and POI's own published vulnerabilities.
+  - **dom4j:** its licence has clauses on the name "DOM4J" and on giving credit, like those of the Apache License 1.1. POI 3.11 and later don't use dom4j. **Decided** (the maintainer): upgrade POI before the first release (2-22), which removes dom4j, and also XMLBeans 2.6.0 and POI's own published vulnerabilities. **Done** on 2027-01-01, with POI 6.0.1.
 - **OSP's source** (2026-12-17), by replacing the jar.
   - ModelGUI shipped a build of Open Source Physics dated 2009-07-17, compiled locally from a release that wasn't recorded. OSP is under GPL 2 or later, which asks anyone distributing it in compiled form to make its source available.
   - The matching source wasn't found. The OSP repository on GitHub, [OpenSourcePhysics/osp](https://github.com/OpenSourcePhysics/osp), starts in 2013, and the Internet Archive has OSP's source releases only up to July 2007.
