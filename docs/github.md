@@ -50,6 +50,7 @@ One workflow of our own, **Build** ([`.github/workflows/build.yml`](../.github/w
   - On Windows it runs `.\mvnw.cmd` in PowerShell. The runners' Git Bash has no `unzip`, and without it the wrapper (3.3.4) downloads Maven as a `.tar.gz` and checks it against the `.zip`'s checksum, so it stops. Wrapper 3.4 doesn't need `unzip` (1.3-8).
   - Each job reports its own result, even when another fails.
   - All six must pass before a pull request can be merged ([Required checks](#required-checks-since-2027-01-02)).
+  - The badge at the top of the README shows the latest result on `main`, and links to `main`'s runs (1.5-5). It changes by itself with each run.
   - A new push to a pull request cancels that pull request's run in progress.
   - The libraries Maven downloads are cached between runs, keyed on the POMs. A pull request can use `main`'s cache, but not another pull request's.
   - A run that takes over 30 minutes is stopped. That would be a hung test, such as one waiting on a window.

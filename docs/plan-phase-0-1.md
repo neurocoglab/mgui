@@ -394,7 +394,7 @@ mgui/                      ← repository root (the base folder)
   - the six *Build* jobs, each reported by GitHub Actions. The branch needn't be up to date with `main` first.
   - code scanning: CodeQL blocks a pull request that adds a security alert rated high or critical, or any alert of severity "error". The 35 alerts already open block nothing.
 - [ ] Turn on GitHub's automatic dependency submission (1.5-7), so Dependabot sees the libraries that other libraries bring along. Today it sees only those the POMs name, and misses XMLBeans and dom4j, which POI brings and which have published vulnerabilities ([github.md](github.md#dependabot)). It runs Maven on Actions: check that its action fits the repository's rule on allowed actions. A settings change, so it needs the maintainer's go-ahead.
-- [ ] Add a build-status badge to the README.
+- [x] Add a build-status badge to the README. **Done** on 2027-01-02 (1.5-5): under the title, it shows the latest *Build* result on `main`, and links to `main`'s runs.
 
 ### 1.6 Packaging (minimal)
 - [ ] The build produces a zip (maven-assembly) with `lib/`, the runtime assets and start scripts for Windows, macOS and Linux, including the JVM flags from 1.4.
