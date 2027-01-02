@@ -328,11 +328,12 @@ mgui/                      ← repository root (the base folder)
   - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has ([concepts](concepts.md#generated-files-dont-belong-in-version-control)).
   - They described the old setup: Java 1.8, a `trunk/src` source folder and per-machine user libraries. Nothing in them was worth keeping.
   - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk. `.gitignore` also gains `.factorypath`, which Eclipse writes.
-- [ ] Add `.github/dependabot.yml` for Maven, so Dependabot proposes library updates as pull requests. Its alerts are already on ([github.md](github.md#dependabot)).
+- [ ] Add `.github/dependabot.yml` for Maven and GitHub Actions, so Dependabot proposes library updates, and updates of the CI workflow's pinned actions, as pull requests. Its alerts are already on ([github.md](github.md#dependabot)).
   - Most libraries are years out of date, and D6 keeps their versions through phase 1. So group the updates, or limit them to security fixes, until each library's upgrade is planned.
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
   - The pipeline libraries (`.proclib`) name classes too, so the test reads them as well. Since 2026-12-14, every class they name exists (1.4).
+- [ ] Upgrade the Maven wrapper to 3.4 (1.3-8), which installs Maven with a small Java program, without `unzip` or `curl`. Without `unzip`, as in the Git Bash of GitHub's Windows runners, 3.3.4's `mvnw` fails its checksum check (1.5-3). 3.4.0 came out on 2026-12-25, so wait until it has settled, say a month.
 
 ### 1.4 Make it run
 - [x] **Start with a short spike:** launch the current code on JDK 21 with Java3D 1.7.2 and JOGL 2.6.0. This is the riskiest step, so it goes first.
@@ -366,12 +367,16 @@ mgui/                      ← repository root (the base folder)
   - Checked with ModelGUI's own loader: 8 libraries and 47 processes, every Java process's class loads, and the other entries are unchanged. On Windows, the panel showed 13 libraries and 84 processes before. No saved pipeline in the repository or the 1.0.32 bundle used what was removed.
 
 ### 1.5 Continuous integration
-- [ ] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with OpenJDK 21 and 25 (Temurin, through GitHub's own `actions/setup-java`).
+- [x] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with OpenJDK 21 and 25 (Temurin, through GitHub's own `actions/setup-java`). **Done** on 2027-01-01 (1.5-1, 1.5-3).
   - CI machines have no screen, so CI compiles and runs the non-GUI tests only.
   - A Linux startup smoke test under a virtual display (`xvfb`) can come later.
   - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
   - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)). The repository went public on 2026-12-08, so the matrix is free.
   - **Linux with JDK 21 since 2027-01-01 (1.5-1):** the workflow *Build*, in `.github/workflows/build.yml` ([github.md](github.md#github-actions)). It runs on every pull request and every push to `main`, with its two actions pinned to commit IDs and a read-only token. Its first run built everything and passed all 102 tests, in 34 seconds. Windows, macOS and JDK 25 are 1.5-3.
+  - **Windows, macOS and Linux, JDK 21 and 25, since 2027-01-01 (1.5-3):** six jobs, with macOS on Apple Silicon. The first run failed on Windows and macOS, with two findings:
+    - **A test that wasn't portable.** The RK4 test pinned a result of `Math.sin` to the bit, and `Math.sin` may differ in the last bit between processors. It now uses `StrictMath`, which doesn't, and one pinned value moved by a bit. The 2009 OSP jar, from the history, and the source files still agree with each other ([concepts.md](concepts.md#the-same-bits-on-every-machine-arithmetic-yes-math-not-always)).
+    - **The Maven wrapper on the Windows runners.** Their Git Bash has no `unzip`, so `mvnw` downloaded Maven as a `.tar.gz` and checked it against the `.zip`'s checksum. CI on Windows runs `mvnw.cmd` in PowerShell instead. Wrapper 3.4 doesn't need `unzip`; the upgrade waits until it has settled (1.3-8).
+    - After the fixes, all 102 tests pass in every job.
 - ~~Run a secret scan (gitleaks) on every pull request.~~ Not needed: GitHub's own secret scanning and push protection are on (2026-12-08).
 - [x] Code scanning (CodeQL) on every pull request, every push to `main` and once a week. **Turned on** on 2026-12-15, with GitHub's default setup, which needs no build ([github.md](github.md#code-scanning-on-since-2026-12-15)). Its first scan raised 38 alerts.
 - [x] Fix the security bug behind 3 of those alerts (1.5-6). **Done** on 2026-12-15:

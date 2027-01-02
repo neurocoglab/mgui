@@ -31,7 +31,7 @@ ModelGUI builds with Maven. You need only an OpenJDK build, version 21 or later,
 ./mvnw verify
 ```
 
-On Windows, run `.\mvnw.cmd verify` in PowerShell, or `mvnw verify` in the Command Prompt; `./mvnw` works in Git Bash.
+On Windows, run `.\mvnw.cmd verify` in PowerShell, or `mvnw verify` in the Command Prompt. `./mvnw` works in Git Bash if it has `unzip`. Without it, the wrapper stops with a checksum error the first time it downloads Maven, so use `.\mvnw.cmd` instead.
 
 - The first run downloads Maven and the libraries, from Maven Central. Later runs reuse them.
 - The build compiles the five modules in order, runs their tests, and leaves each module's jar in its `target/` folder.

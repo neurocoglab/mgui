@@ -27,7 +27,9 @@ Nobody can bypass these, not even an admin.
 
 ## GitHub Actions
 One workflow of our own, **Build** ([`.github/workflows/build.yml`](../.github/workflows/build.yml), since 2027-01-01). GitHub also runs two workflows of its own, for [Pages](#github-pages-on-since-2026-12-08) and [code scanning](#code-scanning-on-since-2026-12-15).
-- **Build** runs `./mvnw verify` on every pull request, every push to `main`, and by hand from the Actions tab. It runs on Linux with JDK 21; Windows, macOS and JDK 25 follow (1.5-3). Its first run took 34 seconds.
+- **Build** runs `./mvnw verify` on every pull request, every push to `main`, and by hand from the Actions tab. It runs six jobs: Windows, macOS (Apple Silicon) and Linux, each with JDK 21 and 25 (1.5-3). Each takes under a minute and a half, and they run at once.
+  - On Windows it runs `.\mvnw.cmd` in PowerShell. The runners' Git Bash has no `unzip`, and without it the wrapper (3.3.4) downloads Maven as a `.tar.gz` and checks it against the `.zip`'s checksum, so it stops. Wrapper 3.4 doesn't need `unzip` (1.3-8).
+  - Each job reports its own result, even when another fails.
   - A new push to a pull request cancels that pull request's run in progress.
   - The libraries Maven downloads are cached between runs, keyed on the POMs. A pull request can use `main`'s cache, but not another pull request's.
   - A run that takes over 30 minutes is stopped. That would be a hung test, such as one waiting on a window.

@@ -35,6 +35,11 @@ import org.opensourcephysics.numerics.RK4;
  * The OSP source files that replaced it give the same results, so the results stay as they were
  * (1.2-12). Hexadecimal literals state each {@code double} exactly; the comparisons allow no
  * difference at all.
+ *
+ * <p>The rates use {@link StrictMath}, which gives the same bits on every processor. Java's
+ * arithmetic does too, but {@link Math#sin} may differ in the last bit: on x86 it gave one value
+ * of {@link #stateThatChangesLength} one bit lower than Apple Silicon did (1.5-3). The old jar
+ * and the source files agree with either.
  */
 class RK4CharacterisationTest {
 
@@ -68,7 +73,7 @@ class RK4CharacterisationTest {
 		@Override
 		public void getRate(double[] s, double[] rate) {
 			for (int i = 0; i < s.length; i++)
-				rate[i] = -0.5 * (i + 1) * s[i] + Math.sin(s[i]);
+				rate[i] = -0.5 * (i + 1) * s[i] + StrictMath.sin(s[i]);
 		}
 	}
 
@@ -114,7 +119,7 @@ class RK4CharacterisationTest {
 
 		solver.initialize(0.25);
 		steps(solver, 10);
-		assertArrayEquals(new double[] {0x1.caeec70fdaf02p0, 0x1.bc2d003336ea7p-1, 0x1.1bf80b4128471p-2,
+		assertArrayEquals(new double[] {0x1.caeec70fdaf02p0, 0x1.bc2d003336ea8p-1, 0x1.1bf80b4128471p-2,
 				0x1.1aa4cb18ef84ep-4, 0x1.fd5b08572a66ep-7}, ode.state, 0);
 		assertEquals(0.25, solver.getStepSize(), 0);
 	}
