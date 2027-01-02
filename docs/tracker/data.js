@@ -21,7 +21,7 @@
 //   doneOn   when it was finished (ISO date);  pr  its pull request number
 //   ref      the plan section it comes from: a path under docs/, with an optional #anchor
 window.TRACKER_DATA = {
-  asOf: "2027-01-01",
+  asOf: "2027-01-02",
   repo: "https://github.com/neurocoglab/mgui",
 
   // The timetable's assumptions. The page lets you try 1, 1.5 or 2 days a week, and other buffers.
@@ -203,8 +203,8 @@ window.TRACKER_DATA = {
       notes: "The workflow *Build*, `.github/workflows/build.yml`: every pull request, every push to `main`, and by hand. Linux with JDK 21; the matrix is 1.5-3. Its first run passed all 102 tests in 34 seconds. Keeping the pins current is 1.3-5.", ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-3", phase: 1, section: "1.5", title: "Full CI matrix: Windows, macOS and Linux, OpenJDK 21 and 25", status: "done", doneOn: "2027-01-01", pr: 75, spent: 0.04, needs: ["1.5-1", "0.5-3"], effort: 0.25,
       notes: "Six jobs, free for a public repository; macOS is Apple Silicon. The first run found a test that pinned `Math.sin` to the bit (it now uses `StrictMath`), and that the wrapper can't install Maven in the Windows runners' Git Bash (1.3-8). All 102 tests pass in every job.", ref: "plan-phase-0-1.md#15-continuous-integration" },
-    { id: "1.5-4", phase: 1, section: "1.5", type: "ask", title: "Make the CI checks required in the `main` ruleset", status: "open", needs: ["1.5-1"], effort: 0.1,
-      notes: "A GitHub setting: update github.md in the same pull request. Code scanning's results can be required the same way.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-4", phase: 1, section: "1.5", type: "ask", title: "Make the CI checks required in the `main` ruleset", status: "done", doneOn: "2027-01-02", pr: 76, spent: 0.05, needs: ["1.5-1"], effort: 0.1,
+      notes: "The six *Build* jobs, each tied to GitHub Actions, and code scanning, which blocks a pull request that adds a security alert rated high or critical, or any error. The branch needn't be up to date with `main`. #76 was the first pull request they applied to.", ref: "github.md#required-checks-since-2027-01-02" },
     { id: "1.5-5", phase: 1, section: "1.5", title: "Build-status badge in the README", status: "open", needs: ["1.5-1"], effort: 0.1, ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-6", phase: 1, section: "1.5", title: "Fix Zip Slip, the security bug behind 3 of code scanning's first alerts: extracting an archive could write outside its folder", status: "done", doneOn: "2026-12-15", pr: 54, needs: ["dec-codeql"], effort: 0.25, spent: 0.05, prio: -1,
       notes: "Each extracting function in `IoFunctions` now refuses a name that leaves its folder. jarchivelib had the same bug, and its one use was a method nothing called: both removed. Tested with crafted zip and `.smodz` archives, also through the shape-model loader. A behaviour change under the exception for security, in the CHANGELOG.", ref: "plan-phase-0-1.md#15-continuous-integration" },

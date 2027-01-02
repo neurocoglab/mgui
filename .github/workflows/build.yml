@@ -4,6 +4,8 @@ name: Build
 
 on:
   # Every pull request, whatever its base: stacked pull requests target another branch.
+  # No path filters: main's ruleset requires these checks, and a required check that never
+  # runs leaves the pull request waiting.
   pull_request:
   # Each merge, so main's status (and the README badge, 1.5-5) shows the latest result.
   # A pull request can also reuse main's cached libraries, but not another pull request's.
@@ -24,6 +26,9 @@ concurrency:
 
 jobs:
   verify:
+    # Main's ruleset requires each job by this name, such as "verify (ubuntu-latest, JDK 21)".
+    # Renaming the job or changing the matrix means changing the ruleset's required checks
+    # too (docs/github.md), or pull requests wait for checks that never come.
     name: verify (${{ matrix.os }}, JDK ${{ matrix.java }})
     strategy:
       # Each system reports its own result, even when another fails.
