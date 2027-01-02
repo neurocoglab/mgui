@@ -50,6 +50,7 @@ One workflow of our own, **Build** ([`.github/workflows/build.yml`](../.github/w
   - On Windows it runs `.\mvnw.cmd` in PowerShell. The runners' Git Bash has no `unzip`, and without it the wrapper (3.3.4) downloads Maven as a `.tar.gz` and checks it against the `.zip`'s checksum, so it stops. Wrapper 3.4 doesn't need `unzip` (1.3-8).
   - Each job reports its own result, even when another fails.
   - All six must pass before a pull request can be merged ([Required checks](#required-checks-since-2027-01-02)).
+  - The badge at the top of the README shows the latest result on `main`, and links to `main`'s runs (1.5-5). It changes by itself with each run.
   - A new push to a pull request cancels that pull request's run in progress.
   - The libraries Maven downloads are cached between runs, keyed on the POMs. A pull request can use `main`'s cache, but not another pull request's.
   - A run that takes over 30 minutes is stopped. That would be a hung test, such as one waiting on a window.
@@ -82,6 +83,7 @@ While the repository was private, secret scanning and code scanning would have b
 CodeQL, GitHub's static analysis, reads the code without running it and raises an alert for code that looks like a known kind of bug, security bugs above all ([concepts.md](concepts.md#static-analysis-finding-bugs-without-running-the-code)). It is free for public repositories.
 - **GitHub's default setup:** GitHub keeps the configuration, so there is no workflow file in the repository. It is changed in the repository's settings, under code scanning.
   - It analyses the Java code (CodeQL's `java-kotlin`), the Python script that makes the convex-hull test cases (since 2026-12-16), and, since 2027-01-02, the workflows (`actions`).
+    - Nobody turned the workflows on: default setup added them by itself, the day after the first workflow reached `main` (1.5-1).
   - It needs no build: CodeQL reads the Java sources directly (build mode `none`). It asks Maven for the libraries the POMs list, so it sees their classes and understands calls into them. That started with the POMs (1.3-3): #56's scan ran the Maven wrapper and found every library, OSP from `third-party/` included. Before, it saw only ModelGUI's own sources.
   - It runs on every push to `main`, on every pull request into `main`, and once a week. The weekly run applies CodeQL's newest queries to code that hasn't changed.
   - **Queries:** the `default` suite, which gives few false alarms. The `security-extended` suite adds more queries, with more false alarms.
