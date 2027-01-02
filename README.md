@@ -1,5 +1,7 @@
 # ModelGUI
 
+[![Build status on main](https://github.com/neurocoglab/mgui/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/neurocoglab/mgui/actions/workflows/build.yml?query=branch%3Amain)
+
 ModelGUI (mgui) is a desktop application, written in Java, for viewing and analysing 3D models, with a focus on neuroimaging. It shows brain surfaces and volumes in linked 3D windows and 2D section windows, colours surfaces by the data on them, and works with graphs, networks and processing pipelines.
 
 **Status:** ModelGUI is being revived and reorganised in phases, starting in 2026. The plan, the decisions and the progress are in [docs/plan.md](docs/plan.md). Until phase 1 is done, use the last release (see below).
