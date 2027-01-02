@@ -87,4 +87,67 @@
       <scope>runtime</scope>
     </dependency>
   </dependencies>
+
+  <properties>
+    <!-- The init file for the run. Empty on Windows: with none given, the app
+         uses mgui.default.init, as 1.0.32's Windows launcher did. The profiles
+         below set Linux's and macOS's. Another can be given on the command
+         line, such as -Dmgui.init=volumeviewer.default.init -->
+    <mgui.init></mgui.init>
+  </properties>
+
+  <build>
+    <plugins>
+      <!-- Runs the application from a clone (1.4-2), from the repository's root:
+             ./mvnw -q -pl mgui-exec -am compile exec:exec
+           It runs in this folder, with the folder on the classpath, as the
+           1.0.32 launchers did with ".", so the app finds its init files,
+           colour maps, data sources and other assets here. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <configuration>
+          <skip>false</skip>
+          <workingDirectory>${project.basedir}</workingDirectory>
+          <!-- One string, not a list of arguments: only in this form does the
+               plugin fill in %classpath inside a longer argument.
+               - for JOGL, which can't create a 3D window without it:
+                   add-opens java.desktop/sun.awt
+               - for Foxtrot, which loads files in the background; without
+                 it, loading a surface kills Swing's event thread:
+                   add-opens java.desktop/java.awt
+               - JOGL loads native code, which JDK 24 and later warn about
+                 unless it is allowed: enable-native-access -->
+          <commandlineArgs>--add-opens=java.desktop/sun.awt=ALL-UNNAMED --add-opens=java.desktop/java.awt=ALL-UNNAMED --enable-native-access=ALL-UNNAMED -classpath "${project.basedir}${path.separator}%classpath" mgui.interfaces.exec.MguiStart ${mgui.init}</commandlineArgs>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <!-- The init file on Linux and on macOS, as 1.0.32's launchers chose it.
+         Each profile switches itself on, on its system. -->
+    <profile>
+      <id>run-linux</id>
+      <activation>
+        <os>
+          <name>Linux</name>
+        </os>
+      </activation>
+      <properties>
+        <mgui.init>mgui.linux.init</mgui.init>
+      </properties>
+    </profile>
+    <profile>
+      <id>run-mac</id>
+      <activation>
+        <os>
+          <family>mac</family>
+        </os>
+      </activation>
+      <properties>
+        <mgui.init>mgui.mac.init</mgui.init>
+      </properties>
+    </profile>
+  </profiles>
 </project>

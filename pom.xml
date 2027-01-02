@@ -273,6 +273,19 @@
           <artifactId>maven-site-plugin</artifactId>
           <version>3.22.0</version>
         </plugin>
+        <!-- Runs the application from a clone (1.4-2). Skipped in every module
+             but mgui-exec, which configures it. -->
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>3.8.0</version>
+          <configuration>
+            <skip>true</skip>
+            <!-- The JDK that runs Maven, not whichever java comes first on the
+                 PATH. Maven wants it set even where the plugin is skipped. -->
+            <executable>${java.home}/bin/java</executable>
+          </configuration>
+        </plugin>
       </plugins>
     </pluginManagement>
 
