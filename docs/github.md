@@ -56,7 +56,7 @@ One workflow of our own, **Build** ([`.github/workflows/build.yml`](../.github/w
   - A run that takes over 30 minutes is stopped. That would be a hung test, such as one waiting on a window.
 - Only GitHub's own actions (`actions/*` and `github/*`) may run. Any other action must be allowed by name.
 - Every action must be **pinned to a full commit ID**, not a tag such as `@v4`. A tag can be moved to other code; a commit ID can't. A comment after each pin gives its version.
-  - Dependabot will keep the pins up to date once `dependabot.yml` covers GitHub Actions (1.3-5). Until then, update them by hand: look up the new release's tag, and pin the commit it points to.
+  - Dependabot keeps the pins up to date (since 2027-01-02, 1.3-5): see [Dependabot](#dependabot). To update one sooner, look up the new release's tag, and pin the commit it points to.
   - The rule covers the workflows in the repository. Code scanning's workflow, which GitHub manages, names its actions by tag and still runs.
 - The token that workflows receive is **read-only** by default. A workflow that needs more asks for it in its own `permissions:` block.
 - Workflows can't approve pull requests.
@@ -67,7 +67,11 @@ One workflow of our own, **Build** ([`.github/workflows/build.yml`](../.github/w
   - **collections-generic's alert was dismissed** on 2026-12-16 as "vulnerable code is not used". It needs ModelGUI to read serialized Java objects from an untrusted source; the two places that could are never called, and phase 2 removes them (2-23). No fixed version exists: the library goes when JUNG is replaced (6-1).
   - **Its security-update pull requests (#57–#61) were closed,** with a comment on each. Library versions stay as they are through phase 1 (D6), and nothing builds pull requests until CI (1.5). Two of them didn't compile, and one needed a newer Commons IO than the parent POM sets ([concepts.md](concepts.md#security-alerts-on-libraries)). The alerts stay open until the planned upgrades land.
 - **It sees only the libraries the POMs name.** GitHub reads the POMs without running Maven, so the libraries that others bring along are missing: XMLBeans and dom4j, which POI brings, have published vulnerabilities too. GitHub's *automatic dependency submission* runs Maven on Actions and reports the full list (1.5-7).
-- **Version updates** need a `.github/dependabot.yml` covering Maven and GitHub Actions (1.3-5 and 1.5). Most of ModelGUI's libraries are years out of date, so it should group the updates, or limit them to security fixes, until each library's upgrade is planned.
+- **What it updates** is set in [`.github/dependabot.yml`](../.github/dependabot.yml) (since 2027-01-02, 1.3-5):
+  - **The workflows' actions:** once a month, one pull request moves every pin to its new release's commit, and updates the version comment. A release is proposed only once it is a week old (a *cooldown*, [concepts.md](concepts.md#let-a-new-release-settle-before-adopting-it)).
+  - **The libraries:** security updates only, one pull request per library. Version updates are off (`open-pull-requests-limit: 0`). D6 keeps the versions through phase 1, most are years behind, and each upgrade is planned on its own (2-21, 6-1). Turn them on once the libraries are current.
+  - **Not the Maven wrapper.** GitHub's documentation lists Gradle's wrapper, but not Maven's, so it is upgraded by hand (1.3-8).
+  - Its pull requests must pass the same [required checks](#required-checks-since-2027-01-02) as any other. Their titles start with `CI:` or `Deps:`.
 
 ## Security features (on since 2026-12-08)
 The repository went public on 2026-12-08, which makes these free.
