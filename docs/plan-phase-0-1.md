@@ -349,8 +349,15 @@ mgui/                      ← repository root (the base folder)
     - A `.tri` surface loads, and renders properly in 3D, with shading, lighting and highlights.
     - Found on the way, both older than the revision (phase 2), with a file that was not a surface (a web page saved as `.obj`): the MNI loader failed, with the error only in the log; and the Wavefront loader reported it loaded, with 0 nodes and 0 faces, without a warning. Neither tells the user the file holds no surface.
     - Once, closing the window hung: `System.exit` waited on AWT's shutdown, which waited on the Windows message thread, blocked in native code. It did not happen again in five more runs, including the same steps. Watch for it in 1.4-2; if it comes back, the likely fix is to free Java3D's resources before exiting.
-- [ ] Add a one-command run that uses mgui-exec's assets as the working directory, e.g. `mvnw -pl mgui-exec exec:exec`, or a `run` script that does the same.
+- [x] Add a one-command run that uses mgui-exec's assets as the working directory, e.g. `mvnw -pl mgui-exec exec:exec`, or a `run` script that does the same.
   - Also put that folder on the classpath, as the release launcher does with `.`. The init file is looked up on the classpath first, then in the working directory.
+  - **Done** on 2027-01-02 (1.4-2): `./mvnw -q -pl mgui-exec -am compile exec:exec`, from the repository's root ([README](../README.md#running-from-source)).
+    - The exec plugin (`exec-maven-plugin` 3.8.0) starts `MguiStart` in `mgui-exec/`, with that folder on the classpath. That matters beyond the init file: writing a data-source driver looks up `/data_sources/` on the classpath.
+    - It passes the spike's two `--add-opens` flags, and `--enable-native-access=ALL-UNNAMED`. Without that, JDK 24 warns when JOGL loads its native files ([concepts.md](concepts.md#native-code-in-a-java-program)).
+    - The init file is chosen per system, as 1.0.32's launchers chose it: none on Windows, so the app uses `mgui.default.init`; `mgui.linux.init` on Linux; `mgui.mac.init` on macOS. The three differ: macOS's sets Java's look and feel and the screen-capture snapshot mode. `-Dmgui.init=<file>` picks another.
+    - JOGL's native files are now dependencies of mgui-exec, for Windows, Linux (x64 and ARM) and macOS: 1.4 MB in all. JOGL finds the jar for its system next to its own, in the Maven cache as in a zip's `lib/`.
+    - Left to the zip (1.6-1): the memory. The run uses Java's default, a quarter of the computer's memory; 1.0.32's launchers set 2 to 5 GB. Also left out, as in the spike, is the Windows launcher's `-Dsun.java2d.dpiaware=false`: since Java 9, Swing scales to the screen by itself (JEP 263). The Windows smoke test (1.4-3) checks how it looks.
+    - **Checked on Windows** with Temurin 21.0.13: the main window opened and drew properly, and the log matched the earlier runs: no MySQL or PostgreSQL driver (1.2a-4), and no NimROD look and feel. Closing the window ended the app and the command, with no hang. A probe on the same classpath loaded JOGL's native files and got hardware OpenGL 4. `./mvnw verify` passes all 102 tests.
   - Moving the assets onto the classpath and into a per-user settings folder belongs to phase 3.
 - [ ] **Smoke checklist** (manual for now):
   1. The app starts and the main window and side panels appear.
@@ -399,6 +406,7 @@ mgui/                      ← repository root (the base folder)
 
 ### 1.6 Packaging (minimal)
 - [ ] The build produces a zip (maven-assembly) with `lib/`, the runtime assets and start scripts for Windows, macOS and Linux, including the JVM flags from 1.4.
+  - The flags and each system's init file are in mgui-exec's POM (1.4-2), and the native files for all four systems are its dependencies, so one zip can serve every system. The scripts also decide the memory.
   - This replaces `mgui.build.Build` and the hand-made bundles.
 - [ ] Attach the zip to a GitHub **pre-release** (`2.0.0-alpha.1`). This replaces `resources.modelgui.org`, which is offline.
   - Before publishing, check every library the build resolves against OSV, as [github.md](github.md#dependabot) describes (2027-01-02).
