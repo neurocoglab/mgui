@@ -62,7 +62,7 @@ Each jar of the 1.0.32 release was looked up on Maven Central by its SHA-1 check
 | Library | Source for phase 1 | Checked |
 |---|---|---|
 | Java 3D core, utils, vecmath | Central: `org.jogamp.java3d:java3d-core`, `java3d-utils`, `vecmath` 1.7.2 | Phase 1 moves from 1.7.0 to 1.7.2 (the 1.4 spike). The utilities bring JOAL 2.6.0. |
-| JOGL, GlueGen | Central: `org.jogamp.jogl:jogl-all`, `org.jogamp.gluegen:gluegen-rt` 2.6.0, and their `natives-*` jars | Java 3D 1.7.2's POM brings the Java jars of 2.6.0, but not the native files: the build adds those per platform. |
+| JOGL, GlueGen | Central: `org.jogamp.jogl:jogl-all`, `org.jogamp.gluegen:gluegen-rt` 2.6.0, and their `natives-*` jars | Java 3D 1.7.2's POM brings the Java jars of 2.6.0, but not the native files: mgui-exec adds those for Windows, Linux (x64 and ARM) and macOS, 1.4 MB in all (1.4-2). |
 | Jama | Central: `gov.nist.math:jama:1.0.2` | Same classes |
 | collections-generic | Central: `net.sourceforge.collections:collections-generic:4.01` | Identical |
 | Foxtrot | Central: `foxtrot:foxtrot-core:4.0` | Same classes |

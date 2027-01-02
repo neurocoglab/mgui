@@ -393,6 +393,12 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **The fix.** `--add-opens module/package=ALL-UNNAMED` opens one internal package to the code on the classpath. It is a startup flag, so it goes in the launcher, not in the code.
 - **Here.** The 1.4 spike (2026-12-13) found two. JOGL needs `--add-opens java.desktop/sun.awt=ALL-UNNAMED`, and Foxtrot, which runs file loading in the background, needs `--add-opens java.desktop/java.awt=ALL-UNNAMED`. Each flag opens a small gap in the JDK's protection, so the launcher lists only the flags a test showed are needed.
 
+### Native code in a Java program
+- **What it is.** Some libraries call code compiled for one system and processor, through JNI, the Java Native Interface. JOGL does, to reach OpenGL, which draws ModelGUI's 3D windows. The compiled files are `.dll` on Windows, `.so` on Linux and `.dylib` on macOS.
+- **How JOGL ships it.** Beside each Java jar, JOGL publishes one *natives* jar per system. At run time, JOGL finds the one for its system next to its own jar, unpacks it to a temporary folder and loads it. All four desktop systems' jars come to 1.4 MB, so ModelGUI includes them all, and one build runs everywhere (1.4-2).
+- **Java is tightening access.** Since JDK 24, loading native code prints a warning, and a later release will refuse it unless the program is started with `--enable-native-access` (JEP 472). As with [`--add-opens`](#strong-encapsulation-and---add-opens), the launcher says what the program needs, and the JDK can refuse everything else.
+- **The cost.** Native files must exist for each system. JOGL publishes none for Windows on ARM, for example, and HDF Java's were missing for Apple Silicon: one reason MINC volumes are now read in pure Java (1.2-6).
+
 ### A changelog for people, a history for developers
 - **What it is.** `CHANGELOG.md` lists, per release, what changed for the people who *use* ModelGUI: Added, Changed, Fixed, Removed, Security. The git history records every change for the people who *work on* it.
 - **Why both.** Someone deciding whether to upgrade wants "what changes for me?", not two hundred commit messages.

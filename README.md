@@ -38,7 +38,20 @@ On Windows, run `.\mvnw.cmd verify` in PowerShell, or `mvnw verify` in the Comma
 - The first run downloads Maven and the libraries, from Maven Central. Later runs reuse them.
 - The build compiles the five modules in order, runs their tests, and leaves each module's jar in its `target/` folder.
 
-Running from source comes with phase 1.4.
+## Running from source
+
+From the repository's root folder:
+
+```
+./mvnw -q -pl mgui-exec -am compile exec:exec
+```
+
+On Windows, run `.\mvnw.cmd -q -pl mgui-exec -am compile exec:exec` in PowerShell.
+
+- It compiles what has changed, then starts ModelGUI in `mgui-exec/`, where its init files, colour maps and other assets are. Closing ModelGUI ends the command.
+  - `-pl mgui-exec` picks the application's module, and `-am` ("also make") adds the modules it needs.
+- It runs on the JDK that runs Maven, with the flags that JOGL, the 3D library, needs on Java 21 and later.
+- It uses your system's init file, as the 1.0.32 launchers did: `mgui.default.init` on Windows, `mgui.linux.init` on Linux and `mgui.mac.init` on macOS. For another, add `-Dmgui.init=<file>`, such as `-Dmgui.init=volumeviewer.default.init` for the volume viewer.
 
 ## Contributing and security
 
