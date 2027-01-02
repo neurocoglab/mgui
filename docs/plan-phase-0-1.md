@@ -394,12 +394,14 @@ mgui/                      ← repository root (the base folder)
   - the six *Build* jobs, each reported by GitHub Actions. The branch needn't be up to date with `main` first.
   - code scanning: CodeQL blocks a pull request that adds a security alert rated high or critical, or any alert of severity "error". The 35 alerts already open block nothing.
 - [ ] Turn on GitHub's automatic dependency submission (1.5-7), so Dependabot sees the libraries that other libraries bring along. Today it sees only those the POMs name, and misses XMLBeans and dom4j, which POI brings and which have published vulnerabilities ([github.md](github.md#dependabot)). It runs Maven on Actions: check that its action fits the repository's rule on allowed actions. A settings change, so it needs the maintainer's go-ahead.
+  - **Postponed** on 2027-01-02 (the maintainer) until the libraries are upgraded (6-1), and moved to phase 6. For Maven it runs `advanced-security/maven-dependency-submission-action`, which the repository's rule on actions doesn't allow. And a check of all 37 libraries the build resolves found published vulnerabilities only in the two the POMs name, Gson and collections-generic. XMLBeans is now 5.4.1, and dom4j went with POI 6. Instead, the full list is checked against OSV before each release ([github.md](github.md#dependabot)).
 - [x] Add a build-status badge to the README. **Done** on 2027-01-02 (1.5-5): under the title, it shows the latest *Build* result on `main`, and links to `main`'s runs.
 
 ### 1.6 Packaging (minimal)
 - [ ] The build produces a zip (maven-assembly) with `lib/`, the runtime assets and start scripts for Windows, macOS and Linux, including the JVM flags from 1.4.
   - This replaces `mgui.build.Build` and the hand-made bundles.
 - [ ] Attach the zip to a GitHub **pre-release** (`2.0.0-alpha.1`). This replaces `resources.modelgui.org`, which is offline.
+  - Before publishing, check every library the build resolves against OSV, as [github.md](github.md#dependabot) describes (2027-01-02).
 - [ ] Later (phase 6): native installers with a bundled OpenJDK runtime via `jpackage`. OpenJDK's licence allows that; the installer ships the licence with it.
 
 ---

@@ -209,8 +209,8 @@ window.TRACKER_DATA = {
       notes: "Under the title: the latest *Build* result on `main`, linking to `main`'s runs. Pull requests don't change it.", ref: "plan-phase-0-1.md#15-continuous-integration" },
     { id: "1.5-6", phase: 1, section: "1.5", title: "Fix Zip Slip, the security bug behind 3 of code scanning's first alerts: extracting an archive could write outside its folder", status: "done", doneOn: "2026-12-15", pr: 54, needs: ["dec-codeql"], effort: 0.25, spent: 0.05, prio: -1,
       notes: "Each extracting function in `IoFunctions` now refuses a name that leaves its folder. jarchivelib had the same bug, and its one use was a method nothing called: both removed. Tested with crafted zip and `.smodz` archives, also through the shape-model loader. A behaviour change under the exception for security, in the CHANGELOG.", ref: "plan-phase-0-1.md#15-continuous-integration" },
-    { id: "1.5-7", phase: 1, section: "1.5", type: "ask", title: "Turn on automatic dependency submission, so Dependabot sees the libraries that other libraries bring along", status: "open", effort: 0.1,
-      notes: "Found on 2026-12-16: Dependabot sees only the libraries the POMs name, and misses XMLBeans and dom4j, which POI brings and which have published vulnerabilities. It runs Maven on Actions: check its action against the rule on allowed actions.", ref: "plan-phase-0-1.md#15-continuous-integration" },
+    { id: "1.5-7", phase: 6, section: "6", type: "ask", title: "Turn on automatic dependency submission, so Dependabot sees the libraries that other libraries bring along", status: "open", needs: ["6-1"], effort: 0.1,
+      notes: "Postponed from phase 1 on 2027-01-02 (the maintainer). For Maven it runs `advanced-security/maven-dependency-submission-action`, which the rule on actions doesn't allow, and it is switched on only in the settings. Of the 37 libraries the build resolves, only Gson and collections-generic have published vulnerabilities, and the POMs name both; XMLBeans is 5.4.1 and dom4j is gone. Until then, the full list is checked against OSV before each release (1.6-2).", ref: "github.md#dependabot" },
     { id: "1.6-1", phase: 1, section: "1.6", title: "Build a zip: `lib/`, the assets, and start scripts with the JVM flags", status: "open", needs: ["1.4-2", "dec-assets", "1.4-6", "1.2-13", "1.2-12", "1.2a-4"], effort: 1.5,
       notes: "maven-assembly. Replaces `mgui.build.Build`, which is then deleted, and the hand-made bundles.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
     { id: "1.6-3", phase: 1, section: "1.6", type: "you", title: "Find a copy of the files of `resources.modelgui.org`", status: "done", doneOn: "2026-12-14", effort: 0.25, spent: 0.1,
@@ -219,7 +219,7 @@ window.TRACKER_DATA = {
       notes: "The maintainer's own server, from a folder of its own, with HTTPS (Let's Encrypt). HTTP redirects to HTTPS, keeping the path.", ref: "plan.md#open-decisions" },
     { id: "1.6-2", phase: 1, section: "1.6", type: "ask", title: "Publish 2.0.0-alpha.1: a GitHub pre-release with the zip", status: "open",
       needs: ["1.6-1", "1.4-3", "1.4-4", "1.5-3", "1.2-17", "1.2-8", "1.2-9", "1.2-15", "2-22", "2-24"], effort: 0.25,
-      notes: "The licence questions are settled first. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
+      notes: "The licence questions are settled first. Before publishing, check every library the build resolves against OSV, as github.md's Dependabot section describes. Pushing the tag waits for your go-ahead.", ref: "plan-phase-0-1.md#16-packaging-minimal" },
 
     // ---------- Phase 2: safety net ----------
     { id: "2-1", phase: 2, section: "2", title: "Test setup: JUnit 6 in each module, and a folder of small sample files", status: "open", needs: ["1.3-3"], effort: 1,
