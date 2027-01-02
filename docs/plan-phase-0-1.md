@@ -328,7 +328,7 @@ mgui/                      ← repository root (the base folder)
   - They came in with the imported history. `.gitignore` already lists them, but an ignore rule doesn't remove files git already has ([concepts](concepts.md#generated-files-dont-belong-in-version-control)).
   - They described the old setup: Java 1.8, a `trunk/src` source folder and per-machine user libraries. Nothing in them was worth keeping.
   - Eclipse and VS Code then set the projects up from the POMs. `--cached` keeps the local copies on disk. `.gitignore` also gains `.factorypath`, which Eclipse writes.
-- [ ] Add `.github/dependabot.yml` for Maven and GitHub Actions, so Dependabot proposes library updates, and updates of the CI workflow's pinned actions, as pull requests. Its alerts are already on ([github.md](github.md#dependabot)).
+- [x] Add `.github/dependabot.yml` for Maven and GitHub Actions, so Dependabot proposes library updates, and updates of the CI workflow's pinned actions, as pull requests. Its alerts are already on ([github.md](github.md#dependabot)). **Done** on 2027-01-02 (1.3-5): the actions monthly, in one pull request, each release a week old; the libraries' security updates only, with version updates off until the libraries are current (6-1).
   - Most libraries are years out of date, and D6 keeps their versions through phase 1. So group the updates, or limit them to security fixes, until each library's upgrade is planned.
 - [ ] Generate javadoc in the build, replacing the committed HTML.
 - [ ] Add a check that **every class named in the init files exists**. It is a small test that reads the init files. A plain compile can't catch these, because they are loaded by name. A first manual check found only the 6 commented-out entries.
@@ -370,7 +370,7 @@ mgui/                      ← repository root (the base folder)
 - [x] GitHub Actions: `mvnw verify` on `windows-latest`, `macos-latest` and `ubuntu-latest`, with OpenJDK 21 and 25 (Temurin, through GitHub's own `actions/setup-java`). **Done** on 2027-01-01 (1.5-1, 1.5-3).
   - CI machines have no screen, so CI compiles and runs the non-GUI tests only.
   - A Linux startup smoke test under a virtual display (`xvfb`) can come later.
-  - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Add `github-actions` to `dependabot.yml`, so the pins stay current.
+  - Pin every action to a full commit ID; the repository requires it ([github.md](github.md)). Dependabot keeps the pins current (1.3-5).
   - This matrix is free once the repository is public (0.5). While it is private, CI time comes out of the Team plan's included $18 a month, and a macOS minute costs about 10 Linux minutes. So run only Linux on each pull request until then ([github.md](github.md#actions-minutes)). The repository went public on 2026-12-08, so the matrix is free.
   - **Linux with JDK 21 since 2027-01-01 (1.5-1):** the workflow *Build*, in `.github/workflows/build.yml` ([github.md](github.md#github-actions)). It runs on every pull request and every push to `main`, with its two actions pinned to commit IDs and a read-only token. Its first run built everything and passed all 102 tests, in 34 seconds. Windows, macOS and JDK 25 are 1.5-3.
   - **Windows, macOS and Linux, JDK 21 and 25, since 2027-01-01 (1.5-3):** six jobs, with macOS on Apple Silicon. The first run failed on Windows and macOS, with two findings:

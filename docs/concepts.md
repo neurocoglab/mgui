@@ -253,8 +253,16 @@ A running guide. Each entry says what the practice is, why it matters, and what 
 - **What they are.** Dependabot compares the libraries in the POMs with GitHub's database of published vulnerabilities, and raises an alert for each match. With *security updates* on, it also opens a pull request that raises the version.
 - **Check before merging.** An alert says a library has a flaw, not that ModelGUI is exposed to it. For each one, read the advisory and find whether ModelGUI's code reaches the flawed part. Here (2026-12-16), most of the first 14 concerned code ModelGUI never calls.
   - **An alert that doesn't apply** can be *dismissed*, with a reason that others can check, such as "vulnerable code is not used".
-  - **Dependabot's pull request raises one library at a time,** and nothing checks the result until CI builds pull requests. Two of its first five didn't compile, because POI 4 removed methods ModelGUI uses. A planned upgrade, with tests, does the code changes too.
+  - **Dependabot's pull request raises one library at a time,** and changes no code. Two of its first five didn't compile, because POI 4 removed methods ModelGUI uses; nothing built pull requests then. CI builds them now (1.5), so such a pull request shows red. A planned upgrade, with tests, does the code changes too.
 - **What it misses.** GitHub reads the POMs without running Maven, so it sees only the libraries they name, not those that libraries bring along. A vulnerability database such as [OSV](https://osv.dev) can be asked about the full list from `./mvnw dependency:list`. GitHub's *automatic dependency submission* does that on each push.
+
+### Let a new release settle before adopting it
+- **What it is.** Wait some days after a release before moving to it, unless it fixes a security problem that affects you.
+- **Why.** A release's problems are mostly found in its first days.
+  - **Bugs.** Maven Wrapper 3.4.0 came out on 2026-12-25, and 3.4.1 followed a week later with security fixes to its new installer. So ModelGUI's wrapper upgrade waits about a month (1.3-8).
+  - **Attacks.** Someone who takes over a project's account can publish a malicious release, and whoever updates first is hit. Such releases are often found and withdrawn quickly: in 2025, malicious releases of widely used packages on npm, JavaScript's registry, were withdrawn within hours.
+- **Security fixes don't wait.** There the risk is the other way round: the flaw is already published.
+- **Here.** Dependabot proposes a release of an action only once it is a week old (its `cooldown`, 1.3-5). Its security updates come straight away ([github.md](github.md#dependabot)).
 
 ### Build paths with the path API, not strings
 - **The problem.** Code that treats paths as text bakes in one system's conventions: "/" between folders on macOS and Linux, "\" on Windows, and a drive letter there too. `.smodz` saving made names relative by removing the folder followed by "/", which never matched on Windows, so its archives kept absolute paths and couldn't be opened (2-24, 2027-01-01).
