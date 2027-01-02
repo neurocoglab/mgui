@@ -25,5 +25,66 @@
       <groupId>org.modelgui</groupId>
       <artifactId>mgui-neuro</artifactId>
     </dependency>
+
+    <!-- JOGL's and GlueGen's native files, for the systems ModelGUI runs on:
+         Windows, Linux (x64 and ARM) and macOS (one jar for Intel and Apple
+         Silicon). At run time, each library finds the jar for its system
+         next to its own, and loads the files in it. -->
+    <dependency>
+      <groupId>org.jogamp.jogl</groupId>
+      <artifactId>jogl-all</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-windows-amd64</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.jogl</groupId>
+      <artifactId>jogl-all</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-linux-amd64</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.jogl</groupId>
+      <artifactId>jogl-all</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-linux-aarch64</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.jogl</groupId>
+      <artifactId>jogl-all</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-macosx-universal</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.gluegen</groupId>
+      <artifactId>gluegen-rt</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-windows-amd64</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.gluegen</groupId>
+      <artifactId>gluegen-rt</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-linux-amd64</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.gluegen</groupId>
+      <artifactId>gluegen-rt</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-linux-aarch64</classifier>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.jogamp.gluegen</groupId>
+      <artifactId>gluegen-rt</artifactId>
+      <version>${jogl.version}</version>
+      <classifier>natives-macosx-universal</classifier>
+      <scope>runtime</scope>
+    </dependency>
   </dependencies>
 </project>

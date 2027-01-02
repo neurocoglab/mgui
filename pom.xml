@@ -52,6 +52,9 @@
     <!-- Library versions: those of the 1.0.32 release where Central has them
          (decision D6), except Java 3D (1.7.2) and Commons Lang 3 (3.22.0). -->
     <java3d.version>1.7.2</java3d.version>
+    <!-- JOGL and GlueGen: Java 3D brings their Java jars, and mgui-exec adds
+         their native files at the same version. -->
+    <jogl.version>2.6.0</jogl.version>
     <poi.version>6.0.1</poi.version>
   </properties>
 
@@ -79,8 +82,8 @@
         <version>${project.version}</version>
       </dependency>
 
-      <!-- 3D graphics. Java 3D brings JOGL 2.6.0's Java jars; the native
-           files come with the launchers (phase 1.4). -->
+      <!-- 3D graphics. Java 3D brings JOGL 2.6.0's Java jars; mgui-exec adds
+           their native files. -->
       <dependency>
         <groupId>org.jogamp.java3d</groupId>
         <artifactId>java3d-core</artifactId>
