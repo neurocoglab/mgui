@@ -255,6 +255,7 @@ A running guide. Each entry says what the practice is, why it matters, and what 
   - **An alert that doesn't apply** can be *dismissed*, with a reason that others can check, such as "vulnerable code is not used".
   - **Dependabot's pull request raises one library at a time,** and changes no code. Two of its first five didn't compile, because POI 4 removed methods ModelGUI uses; nothing built pull requests then. CI builds them now (1.5), so such a pull request shows red. A planned upgrade, with tests, does the code changes too.
 - **What it misses.** GitHub reads the POMs without running Maven, so it sees only the libraries they name, not those that libraries bring along. A vulnerability database such as [OSV](https://osv.dev) can be asked about the full list from `./mvnw dependency:list`. GitHub's *automatic dependency submission* does that on each push.
+  - **Here,** the full list is checked against OSV before each release (2027-01-02). Automatic submission waits: for Maven it runs an action from outside the repository's allowed list, and turning it on would mean widening that rule. A new tool's permissions are part of its cost.
 
 ### Let a new release settle before adopting it
 - **What it is.** Wait some days after a release before moving to it, unless it fixes a security problem that affects you.
