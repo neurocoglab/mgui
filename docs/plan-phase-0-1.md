@@ -390,7 +390,9 @@ mgui/                      ← repository root (the base folder)
     - The application starts and closes as before.
   - Found while testing, for phase 2: `.smodz` files written on Windows hold full paths, so saving one fails when a path is long (2-14); and extraction reads each file with a single `read` call, which isn't promised to read it all (2-15).
   - The other 35 alerts are narrowing conversions, such as a `double` added to a `float`. They wait for phase 2 (2-13).
-- [ ] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass. Code scanning's results can be required the same way.
+- [x] Make the CI checks required in the `main` ruleset, so a pull request can't be merged until they pass. Code scanning's results can be required the same way. **Done** on 2027-01-02 (1.5-4), with both ([github.md](github.md#required-checks-since-2027-01-02)):
+  - the six *Build* jobs, each reported by GitHub Actions. The branch needn't be up to date with `main` first.
+  - code scanning: CodeQL blocks a pull request that adds a security alert rated high or critical, or any alert of severity "error". The 35 alerts already open block nothing.
 - [ ] Turn on GitHub's automatic dependency submission (1.5-7), so Dependabot sees the libraries that other libraries bring along. Today it sees only those the POMs name, and misses XMLBeans and dom4j, which POI brings and which have published vulnerabilities ([github.md](github.md#dependabot)). It runs Maven on Actions: check that its action fits the repository's rule on allowed actions. A settings change, so it needs the maintainer's go-ahead.
 - [ ] Add a build-status badge to the README.
 
